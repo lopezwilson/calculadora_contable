@@ -1,0 +1,14 @@
+[
+  "iva10 = monto / 11",
+  "iva5 = monto / 21",
+  "grava10 = monto / 1.1",
+  "grava5 = monto / 1.05",
+  "iva30 = (monto / 11) * 30%",
+  "venta1 = 10000",
+  "venta2 = 2000",
+  "venta3 = 3000",
+  "venta5 = 6000",
+  "venta6 = 60000",
+  "total = venta1 + venta2 + venta3 + venta4 + venta5 + venta6",
+  "total_ = 15000"
+]
