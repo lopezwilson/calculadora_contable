@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "id": 0,
+    "detail": "52555",
+    "value": 52555.0,
+    "kind": "calc",
+    "name": null
+  },
+  {
+    "id": 1,
+    "detail": "5556",
+    "value": 5556.0,
+    "kind": "calc",
+    "name": null
+  },
+  {
+    "id": 2,
+    "detail": "5+656568",
+    "value": 656573.0,
+    "kind": "calc",
+    "name": null
+  },
+  {
+    "id": 3,
+    "detail": "2556141554",
+    "value": 2556141554.0,
+    "kind": "calc",
+    "name": null
+  },
+  {
+    "id": 4,
+    "detail": "5+5+5",
+    "value": 15.0,
+    "kind": "calc",
+    "name": null
+  },
+  {
+    "id": 5,
+    "detail": "(5*5)/2",
+    "value": 12.5,
+    "kind": "calc",
+    "name": null
+  },
+  {
+    "id": 6,
+    "detail": "iva10(1000000)",
+    "value": 90909.09090909091,
+    "kind": "calc",
+    "name": null
+  },
+  {
+    "id": 7,
+    "detail": "total = 5 + 5 +5",
+    "value": 15.0,
+    "kind": "def",
+    "name": "total"
+  },
+  {
+    "id": 8,
+    "detail": "iva10(total)",
+    "value": 4545.454545454545,
+    "kind": "calc",
+    "name": null
+  },
+  {
+    "id": 9,
+    "detail": "iva10(total)",
+    "value": 1.3636363636363635,
+    "kind": "calc",
+    "name": null
+  }
+]

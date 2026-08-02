@@ -386,7 +386,7 @@ def setup_styles(root):
         "HeaderTitle.TLabel",
         background=ACCENT,
         foreground="#ffffff",
-        font=("Segoe UI", 15, "bold"),
+        font=("Segoe UI", 12, "bold"),
     )
     style.configure(
         "HeaderSub.TLabel",

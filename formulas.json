@@ -9,6 +9,6 @@
   "venta3 = 3000",
   "venta5 = 6000",
   "venta6 = 60000",
-  "total = venta1 + venta2 + venta3 + venta4 + venta5 + venta6",
+  "total = 5 + 5 +5",
   "total_ = 15000"
 ]
