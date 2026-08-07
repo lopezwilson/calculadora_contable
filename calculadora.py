@@ -253,6 +253,17 @@ def name_is_called(body, name):
     return re.search(r"\b" + re.escape(name) + r"\s*\(", body) is not None
 
 
+def find_implicit_params(body):
+    params = []
+    for match in re.finditer(NAME_RE, body):
+        name = match.group(0)
+        if name in FUNCS or name in CONSTS or name_is_called(body, name):
+            continue
+        if name not in params:
+            params.append(name)
+    return params
+
+
 def eval_formula(body, env):
     tokens = tokenize(body)
     return Parser(tokens, env).parse()
@@ -271,10 +282,8 @@ def formula_params_deps(formula):
     if formula.kind == "func":
         params = set(formula.params)
         return params, deps_raw - params
-    params = {
-        name for name in deps_raw if not name_is_called(formula.body, name)
-    }
-    return params, deps_raw - params
+    params = find_implicit_params(formula.body)
+    return params, deps_raw - set(params)
 
 
 def order_definitions(defs):
@@ -312,7 +321,7 @@ def compute_all(defs):
             if formula.kind == "func":
                 param_list = list(formula.params)
             else:
-                param_list = sorted(params)
+                param_list = list(params)
             env[name] = UserFunction(name, param_list, formula.body).bind(env)
         else:
             env[name] = eval_formula(formula.body, env)
@@ -403,6 +412,15 @@ def setup_styles(root):
         bordercolor=BORDER,
     )
     style.configure(
+        "Calc.TCombobox",
+        fieldbackground=SURFACE,
+        foreground=FG,
+        padding=(10, 8),
+        font=("Consolas", 13),
+        bordercolor=BORDER,
+        arrowcolor=ACCENT,
+    )
+    style.configure(
         "TCombobox",
         fieldbackground=SURFACE,
         foreground=FG,
@@ -479,6 +497,10 @@ class CalculatorApp:
         self.amount_ids = []
         self.hidden_defs = set()
         self.next_id = 0
+        self.calc_history = []
+        self.history_idx = -1
+        self.formula_search_window = None
+        self.parameter_window = None
         self.entry_text = tk.StringVar()
 
         setup_styles(root)
@@ -499,14 +521,23 @@ class CalculatorApp:
         # ---- Pestaña: Resultados ----
         res_tab = ttk.Frame(self.notebook, padding=14)
         self.notebook.add(res_tab, text="Resultados")
+        self.results_tab = res_tab
+        self.root.bind_all("<Control-k>", self.open_formula_search)
 
         calc_row = ttk.Frame(res_tab)
         calc_row.pack(fill=tk.X, pady=(0, 6))
         ttk.Label(calc_row, text="Calcular", style="Section.TLabel").pack(side=tk.LEFT)
         self.calc_text = tk.StringVar()
-        calc_entry = ttk.Entry(calc_row, textvariable=self.calc_text, style="Calc.TEntry")
-        calc_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(10, 8))
-        calc_entry.bind("<Return>", lambda e: self.do_calc())
+        self.calc_combo = ttk.Combobox(
+            calc_row,
+            textvariable=self.calc_text,
+            style="Calc.TCombobox",
+            state="normal",
+        )
+        self.calc_combo.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(10, 8))
+        self.calc_combo.bind("<Return>", lambda e: self.do_calc())
+        self.calc_combo.bind("<Down>", lambda e: self._history_next() or "break")
+        self.calc_combo.bind("<Up>", lambda e: self._history_prev() or "break")
         ttk.Button(calc_row, text="=", style="Accent.TButton", command=self.do_calc).pack(side=tk.LEFT)
         ttk.Button(calc_row, text="Limpiar montos", style="Danger.TButton", command=self.clear_amounts).pack(
             side=tk.LEFT, padx=(8, 0)
@@ -670,9 +701,13 @@ class CalculatorApp:
                     "name": name,
                 }
             )
+        data = {
+            "entries": entries,
+            "history": self.calc_history,
+        }
         try:
             with open(self.history_path, "w", encoding="utf-8") as fh:
-                json.dump(entries, fh, ensure_ascii=False, indent=2)
+                json.dump(data, fh, ensure_ascii=False, indent=2)
         except OSError:
             pass
 
@@ -681,9 +716,17 @@ class CalculatorApp:
             return
         try:
             with open(self.history_path, "r", encoding="utf-8") as fh:
-                entries = json.load(fh)
+                data = json.load(fh)
         except (OSError, ValueError):
             return
+        if isinstance(data, dict):
+            entries = data.get("entries", [])
+            self.calc_history = [
+                str(h) for h in data.get("history", []) if isinstance(h, str)
+            ]
+        else:
+            entries = data
+            self.calc_history = [e["detail"] for e in entries if e.get("kind") == "calc"]
         rows = {}
         row_names = {}
         amount_ids = []
@@ -718,6 +761,7 @@ class CalculatorApp:
             and name in env
             and isinstance(env[name], (int, float))
         }
+        self._sync_history()
         self.refresh()
 
     def add_row(self, detail, value, name=None):
@@ -761,12 +805,279 @@ class CalculatorApp:
         self.status.config(text=f"'{name}' agregada correctamente", foreground="green")
         return True
 
+    def _sync_history(self):
+        self.calc_combo["values"] = list(self.calc_history)
+
+    def _fill_history(self, text):
+        self.calc_text.set(text)
+        self.calc_combo.icursor(tk.END)
+        self.calc_combo.selection_range(0, tk.END)
+
+    def _history_next(self):
+        """Flecha abajo: recupera los valores calculados en orden cronológico."""
+        if not self.calc_history:
+            return
+        idx = self.history_idx
+        if (
+            idx < 0
+            or idx >= len(self.calc_history)
+            or self.calc_history[idx] != self.calc_text.get()
+        ):
+            idx = -1
+        if idx < len(self.calc_history) - 1:
+            self.history_idx = idx + 1
+            self._fill_history(self.calc_history[self.history_idx])
+        else:
+            self.history_idx = -1
+            self.calc_text.set("")
+
+    def _history_prev(self):
+        """Flecha arriba: recorre el historial hacia atrás (más reciente primero)."""
+        if not self.calc_history:
+            return
+        idx = self.history_idx
+        if (
+            idx < 0
+            or idx >= len(self.calc_history)
+            or self.calc_history[idx] != self.calc_text.get()
+        ):
+            idx = len(self.calc_history)
+        if idx > 0:
+            self.history_idx = idx - 1
+            self._fill_history(self.calc_history[self.history_idx])
+
+    def open_formula_search(self, _event=None):
+        if self.notebook.select() != str(self.results_tab):
+            return "break"
+        if self.formula_search_window is not None:
+            try:
+                self.formula_search_window.focus_force()
+                return "break"
+            except tk.TclError:
+                self.formula_search_window = None
+
+        window = tk.Toplevel(self.root)
+        self.formula_search_window = window
+        window.title("Buscar fórmula")
+        window.geometry("620x420")
+        window.minsize(480, 280)
+        window.transient(self.root)
+        window.protocol("WM_DELETE_WINDOW", self.close_formula_search)
+
+        body = ttk.Frame(window, padding=14)
+        body.pack(fill=tk.BOTH, expand=True)
+        ttk.Label(body, text="Buscar fórmula", style="Section.TLabel").pack(anchor=tk.W)
+        ttk.Label(
+            body,
+            text="Escribí un nombre o parte de la fórmula. Enter inserta la fórmula en Calcular.",
+            style="Muted.TLabel",
+        ).pack(anchor=tk.W, pady=(4, 8))
+
+        query = tk.StringVar()
+        search_entry = ttk.Entry(body, textvariable=query, style="Calc.TEntry")
+        search_entry.pack(fill=tk.X, pady=(0, 10))
+
+        tree_body = ttk.Frame(body)
+        tree_body.pack(fill=tk.BOTH, expand=True)
+        tree = ttk.Treeview(
+            tree_body,
+            columns=("name", "formula"),
+            show="headings",
+            selectmode="browse",
+        )
+        tree.heading("name", text="Nombre")
+        tree.column("name", width=150, anchor=tk.W)
+        tree.heading("formula", text="Fórmula")
+        tree.column("formula", width=400, anchor=tk.W)
+        scroll = ttk.Scrollbar(tree_body, orient=tk.VERTICAL, command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        scroll.pack(side=tk.RIGHT, fill=tk.Y)
+        tree.tag_configure("odd", background="#f8fafc")
+        tree.tag_configure("even", background=SURFACE)
+
+        names = list(self.defs)
+
+        def refresh_search(_event=None):
+            text = query.get().strip().casefold()
+            for item in tree.get_children():
+                tree.delete(item)
+            matches = []
+            for name in names:
+                formula_text = display_formula(name, self.defs[name])
+                if not text or text in name.casefold() or text in formula_text.casefold():
+                    matches.append((name, formula_text))
+            for idx, (name, formula_text) in enumerate(matches):
+                tree.insert(
+                    "",
+                    tk.END,
+                    iid=name,
+                    values=(name, formula_text),
+                    tags=("odd" if idx % 2 else "even",),
+                )
+            children = tree.get_children()
+            if children:
+                tree.selection_set(children[0])
+                tree.focus(children[0])
+
+        def move_to_results(_event=None):
+            children = tree.get_children()
+            if not children:
+                return "break"
+            tree.focus_set()
+            selected = tree.selection()
+            tree.selection_set(selected[0] if selected else children[0])
+            return "break"
+
+        def insert_selected(_event=None):
+            selected = tree.selection()
+            if not selected:
+                children = tree.get_children()
+                if not children:
+                    return "break"
+                selected = (children[0],)
+            name = tree.item(selected[0], "values")[0]
+            formula = self.defs.get(name)
+            if formula is not None:
+                params, _deps = formula_params_deps(formula)
+                parameter_names = list(formula.params) if formula.kind == "func" else list(params)
+            else:
+                parameter_names = []
+            if parameter_names:
+                self.close_formula_search()
+                self.open_parameter_form(name, parameter_names)
+                return "break"
+            self.calc_text.set(name)
+            self.history_idx = -1
+            self.calc_combo.focus_set()
+            self.calc_combo.icursor(tk.END)
+            self.close_formula_search()
+            return "break"
+
+        search_entry.bind("<KeyRelease>", refresh_search)
+        search_entry.bind("<Down>", move_to_results)
+        search_entry.bind("<Return>", insert_selected)
+        tree.bind("<Return>", insert_selected)
+        tree.bind("<Double-1>", insert_selected)
+        window.bind("<Escape>", self.close_formula_search)
+        refresh_search()
+        search_entry.focus_set()
+        window.grab_set()
+        return "break"
+
+    def close_formula_search(self, _event=None):
+        if self.formula_search_window is not None:
+            try:
+                self.formula_search_window.grab_release()
+                self.formula_search_window.destroy()
+            except tk.TclError:
+                pass
+        self.formula_search_window = None
+
+    def open_parameter_form(self, name, params):
+        if self.parameter_window is not None:
+            try:
+                self.parameter_window.focus_force()
+                return
+            except tk.TclError:
+                self.parameter_window = None
+
+        window = tk.Toplevel(self.root)
+        self.parameter_window = window
+        window.title(f"Parámetros de {name}")
+        window.geometry("420x280")
+        window.minsize(360, 220)
+        window.transient(self.root)
+        window.protocol("WM_DELETE_WINDOW", self.close_parameter_form)
+
+        body = ttk.Frame(window, padding=14)
+        body.pack(fill=tk.BOTH, expand=True)
+        ttk.Label(
+            body,
+            text=f"Cargar datos para {name}",
+            style="Section.TLabel",
+        ).pack(anchor=tk.W)
+        ttk.Label(
+            body,
+            text="Completá todos los parámetros para ejecutar el cálculo.",
+            style="Muted.TLabel",
+        ).pack(anchor=tk.W, pady=(4, 12))
+
+        values = {}
+        first_entry = None
+        for param in params:
+            row = ttk.Frame(body)
+            row.pack(fill=tk.X, pady=3)
+            ttk.Label(row, text=f"{param}:", width=16).pack(side=tk.LEFT)
+            value = tk.StringVar()
+            values[param] = value
+            entry = ttk.Entry(row, textvariable=value, style="Calc.TEntry")
+            entry.pack(side=tk.LEFT, fill=tk.X, expand=True)
+            if first_entry is None:
+                first_entry = entry
+
+        error_label = ttk.Label(body, text="", foreground=DANGER)
+        error_label.pack(anchor=tk.W, pady=(6, 0))
+
+        def submit(_event=None):
+            raw_values = [values[param].get().strip() for param in params]
+            if any(not value for value in raw_values):
+                error_label.config(text="Completá todos los parámetros.")
+                return "break"
+            try:
+                env, _missing = compute_all(self.defs)
+                args = [eval_formula(value, env) for value in raw_values]
+            except (ValueError, NameError, ZeroDivisionError, TypeError) as exc:
+                error_label.config(text=str(exc))
+                return "break"
+            except OverflowError:
+                error_label.config(text="Error: resultado demasiado grande")
+                return "break"
+            if not all(isinstance(value, (int, float)) for value in args):
+                error_label.config(text="Cada parámetro debe devolver un número.")
+                return "break"
+            expression = f"{name}({', '.join(raw_values)})"
+            self.close_parameter_form()
+            self.calc_text.set(expression)
+            self.do_calc()
+            self.root.after_idle(self._focus_calc)
+            self.root.after(50, self._focus_calc)
+            return "break"
+
+        ttk.Button(body, text="Calcular", style="Accent.TButton", command=submit).pack(
+            anchor=tk.E, pady=(12, 0)
+        )
+        window.bind("<Return>", submit)
+        window.bind("<Escape>", self.close_parameter_form)
+        window.grab_set()
+        if first_entry is not None:
+            first_entry.focus_set()
+
+    def close_parameter_form(self, _event=None):
+        if self.parameter_window is not None:
+            try:
+                self.parameter_window.grab_release()
+                self.parameter_window.destroy()
+            except tk.TclError:
+                pass
+            self.parameter_window = None
+
+    def _focus_calc(self):
+        try:
+            self.root.focus_force()
+            self.calc_combo.focus_force()
+            self.calc_combo.icursor(tk.END)
+        except tk.TclError:
+            pass
+
     def do_calc(self):
         text = self.calc_text.get().strip()
         if not text:
             return
         if "=" in text:
             if self.add_definition(text):
+                self.calc_history.append(text)
+                self._sync_history()
                 self.calc_text.set("")
             return
         try:
@@ -780,6 +1091,8 @@ class CalculatorApp:
             return
         if isinstance(value, (int, float)):
             self.amount_ids.append(self.add_row(text, value))
+            self.calc_history.append(text)
+            self._sync_history()
             self.calc_text.set("")
             self.refresh()
             self.save_history()
@@ -808,7 +1121,10 @@ class CalculatorApp:
         self.row_names.clear()
         self.amount_ids.clear()
         self.hidden_defs.clear()
+        self.calc_history.clear()
+        self.history_idx = -1
         self.next_id = 0
+        self._sync_history()
         self.refresh()
         self.save_defs()
         self.save_history()

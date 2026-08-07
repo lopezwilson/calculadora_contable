@@ -1,72 +1,118 @@
-[
-  {
-    "id": 0,
-    "detail": "52555",
-    "value": 52555.0,
-    "kind": "calc",
-    "name": null
-  },
-  {
-    "id": 1,
-    "detail": "5556",
-    "value": 5556.0,
-    "kind": "calc",
-    "name": null
-  },
-  {
-    "id": 2,
-    "detail": "5+656568",
-    "value": 656573.0,
-    "kind": "calc",
-    "name": null
-  },
-  {
-    "id": 3,
-    "detail": "2556141554",
-    "value": 2556141554.0,
-    "kind": "calc",
-    "name": null
-  },
-  {
-    "id": 4,
-    "detail": "5+5+5",
-    "value": 15.0,
-    "kind": "calc",
-    "name": null
-  },
-  {
-    "id": 5,
-    "detail": "(5*5)/2",
-    "value": 12.5,
-    "kind": "calc",
-    "name": null
-  },
-  {
-    "id": 6,
-    "detail": "iva10(1000000)",
-    "value": 90909.09090909091,
-    "kind": "calc",
-    "name": null
-  },
-  {
-    "id": 7,
-    "detail": "total = 5 + 5 +5",
-    "value": 15.0,
-    "kind": "def",
-    "name": "total"
-  },
-  {
-    "id": 8,
-    "detail": "iva10(total)",
-    "value": 4545.454545454545,
-    "kind": "calc",
-    "name": null
-  },
-  {
-    "id": 9,
-    "detail": "iva10(total)",
-    "value": 1.3636363636363635,
-    "kind": "calc",
-    "name": null
-  }
-]
+{
+  "entries": [
+    {
+      "id": 22,
+      "detail": "costoventa(1000, 500)",
+      "value": 500.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 23,
+      "detail": "costoventa(100, 100)",
+      "value": 0.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 24,
+      "detail": "costoventa(1000, 3000)",
+      "value": -2000.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 25,
+      "detail": "ips9(10000)",
+      "value": 900.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 26,
+      "detail": "ips9((10000))",
+      "value": 900.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 27,
+      "detail": "ips9(10000)",
+      "value": 900.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 28,
+      "detail": "costoventa(100000, 100000)",
+      "value": 0.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 29,
+      "detail": "ips9(100000)",
+      "value": 9000.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 30,
+      "detail": "ips9(100000)",
+      "value": 9000.0,
+      "kind": "calc",
+      "name": null
+    }
+  ],
+  "history": [
+    "5* 5",
+    "5* 5",
+    "5* 5",
+    "1",
+    "ips9(100000)",
+    "5",
+    "6",
+    "ips9(100000) * 2",
+    "ips9(100000) * 5",
+    "ips9(100000) * 9",
+    "cv022025 * 20000",
+    "cu = 1000",
+    "10000 -(cu*10)",
+    "1000 * 5",
+    "1000 * 6",
+    "1000 * 9",
+    "inr(10000)",
+    "ips9(200000)",
+    "ips9(10000)",
+    "ips9(10000)",
+    "cc022025 * 2000",
+    "ips9(100000)",
+    "ips9(100000)",
+    "ips9(10000)",
+    "inr(300000)",
+    "inr(3000)",
+    "costoventa(10000, 5000)",
+    "ips9(50000)",
+    "costoventa(1000, 10000)",
+    "inr(1000)",
+    "venta_costo",
+    "ips9(10000)",
+    "ips9(23423423)",
+    "ips9(10000)",
+    "costoventa(10000, 1000)",
+    "costoventa(5000, 2500)",
+    "costoventa(1000, 500)",
+    "cc012025",
+    "costoventa(1000, 2000)",
+    "inr(10000)",
+    "costoventa(1000, 500)",
+    "costoventa(100, 100)",
+    "costoventa(1000, 3000)",
+    "ips9(10000)",
+    "ips9((10000))",
+    "ips9(10000)",
+    "costoventa(100000, 100000)",
+    "ips9(100000)",
+    "ips9(100000)"
+  ]
+}
