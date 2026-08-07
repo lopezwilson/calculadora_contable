@@ -3,8 +3,9 @@ import math
 import os
 import re
 import tkinter as tk
+import unicodedata
 from collections import namedtuple
-from tkinter import ttk, messagebox
+from tkinter import filedialog, messagebox, ttk
 
 TOKEN_RE = re.compile(
     r"""
@@ -334,11 +335,11 @@ def compute_all(defs):
     return env, missing
 
 
-def format_number(value):
+def format_number(value, decimals=2):
     if isinstance(value, bool):
         return str(value)
     if isinstance(value, (int, float)):
-        return f"{value:,.2f}"
+        return f"{value:,.{decimals}f}"
     return "?"
 
 
@@ -501,6 +502,7 @@ class CalculatorApp:
         self.history_idx = -1
         self.formula_search_window = None
         self.parameter_window = None
+        self.decimals = 2
         self.entry_text = tk.StringVar()
 
         setup_styles(root)
@@ -557,6 +559,21 @@ class CalculatorApp:
         order_combo.current(0)
         order_combo.pack(side=tk.LEFT, padx=(8, 0))
         order_combo.bind("<<ComboboxSelected>>", lambda e: self.refresh())
+        ttk.Label(order_row, text="Decimales:", style="Muted.TLabel").pack(
+            side=tk.LEFT, padx=(18, 0)
+        )
+        self.decimals_var = tk.StringVar(value="2")
+        decimals_spin = ttk.Spinbox(
+            order_row,
+            from_=0,
+            to=10,
+            width=5,
+            textvariable=self.decimals_var,
+            command=self.apply_decimals,
+        )
+        decimals_spin.pack(side=tk.LEFT, padx=(8, 0))
+        decimals_spin.bind("<Return>", self.apply_decimals)
+        decimals_spin.bind("<FocusOut>", self.apply_decimals)
 
         res_body = ttk.Frame(res_tab)
         res_body.pack(fill=tk.BOTH, expand=True)
@@ -602,6 +619,18 @@ class CalculatorApp:
         ttk.Button(buttons, text="Limpiar todas", style="Danger.TButton", command=self.clear_all).pack(
             side=tk.LEFT, padx=(8, 0)
         )
+        ttk.Button(
+            buttons,
+            text="Importar Excel",
+            style="Secondary.TButton",
+            command=self.import_formulas,
+        ).pack(side=tk.LEFT, padx=(8, 0))
+        ttk.Button(
+            buttons,
+            text="Descargar plantilla",
+            style="Secondary.TButton",
+            command=self.download_formula_template,
+        ).pack(side=tk.LEFT, padx=(8, 0))
 
         ttk.Label(
             def_tab,
@@ -704,6 +733,7 @@ class CalculatorApp:
         data = {
             "entries": entries,
             "history": self.calc_history,
+            "decimals": self.decimals,
         }
         try:
             with open(self.history_path, "w", encoding="utf-8") as fh:
@@ -724,6 +754,12 @@ class CalculatorApp:
             self.calc_history = [
                 str(h) for h in data.get("history", []) if isinstance(h, str)
             ]
+            try:
+                decimals = int(data.get("decimals", 2))
+            except (TypeError, ValueError):
+                decimals = 2
+            self.decimals = max(0, min(10, decimals))
+            self.decimals_var.set(str(self.decimals))
         else:
             entries = data
             self.calc_history = [e["detail"] for e in entries if e.get("kind") == "calc"]
@@ -776,6 +812,142 @@ class CalculatorApp:
         if self.add_definition(self.entry_text.get().strip()):
             self.entry_text.set("")
 
+    def import_formulas(self):
+        path = filedialog.askopenfilename(
+            parent=self.root,
+            title="Importar fórmulas desde Excel",
+            filetypes=(
+                ("Archivos Excel", "*.xlsx *.xlsm"),
+                ("Todos los archivos", "*.*"),
+            ),
+        )
+        if not path:
+            return
+        try:
+            from openpyxl import load_workbook
+        except ImportError:
+            messagebox.showerror(
+                "Importar fórmulas",
+                "Falta la dependencia openpyxl para leer archivos Excel.",
+                parent=self.root,
+            )
+            return
+
+        workbook = None
+        try:
+            workbook = load_workbook(path, read_only=True, data_only=True)
+            sheet = workbook.active
+            rows = sheet.iter_rows(values_only=True)
+            headers = next(rows, None)
+            if not headers:
+                raise ValueError("El archivo no contiene una fila de encabezados.")
+
+            normalized_headers = {
+                self._normalize_excel_header(value): index
+                for index, value in enumerate(headers)
+            }
+            name_column = normalized_headers.get("nombre de formula")
+            definition_column = normalized_headers.get("definicion de formula")
+            if name_column is None or definition_column is None:
+                raise ValueError(
+                    "El Excel debe tener las columnas 'nombre de formula' y "
+                    "'definicion de formula'."
+                )
+
+            imported = {}
+            errors = []
+            for row_number, row in enumerate(rows, start=2):
+                name_value = row[name_column] if name_column < len(row) else None
+                definition_value = (
+                    row[definition_column] if definition_column < len(row) else None
+                )
+                if name_value is None and definition_value is None:
+                    continue
+                name = str(name_value or "").strip()
+                body = str(definition_value or "").strip()
+                if body.startswith("="):
+                    body = body[1:].strip()
+                try:
+                    parsed = parse_formula(f"{name} = {body}")
+                    if parsed is None:
+                        continue
+                    formula_name, formula = parsed
+                    tokenize(formula.body)
+                except ValueError as exc:
+                    errors.append(f"Fila {row_number}: {exc}")
+                    continue
+                imported[formula_name] = formula
+
+            if not imported:
+                detail = "No se encontraron fórmulas válidas para importar."
+                if errors:
+                    detail += f"\n{errors[0]}"
+                raise ValueError(detail)
+
+            new_defs = dict(self.defs)
+            new_defs.update(imported)
+            try:
+                compute_all(new_defs)
+            except (ValueError, NameError, ZeroDivisionError, TypeError) as exc:
+                raise ValueError(f"Las fórmulas importadas no son válidas: {exc}")
+            except OverflowError:
+                raise ValueError("Las fórmulas importadas generan un resultado demasiado grande.")
+
+            self.defs = new_defs
+            self.refresh()
+            self.save_defs()
+            self.save_history()
+            message = f"Se importaron {len(imported)} fórmula(s)."
+            if errors:
+                message += f" Se omitieron {len(errors)} fila(s) inválida(s)."
+            self.status.config(text=message, foreground="green")
+        except (OSError, ValueError) as exc:
+            self.status.config(text=str(exc), foreground="red")
+            messagebox.showerror("Importar fórmulas", str(exc), parent=self.root)
+        finally:
+            if workbook is not None:
+                workbook.close()
+
+    def download_formula_template(self):
+        path = filedialog.asksaveasfilename(
+            parent=self.root,
+            title="Descargar plantilla de fórmulas",
+            defaultextension=".xlsx",
+            initialfile="plantilla_formulas.xlsx",
+            filetypes=(
+                ("Archivo Excel", "*.xlsx"),
+                ("Todos los archivos", "*.*"),
+            ),
+        )
+        if not path:
+            return
+        try:
+            from openpyxl import Workbook
+
+            workbook = Workbook()
+            sheet = workbook.active
+            sheet.title = "Formulas"
+            sheet.append(("nombre de formula", "definicion de formula"))
+            sheet.column_dimensions["A"].width = 28
+            sheet.column_dimensions["B"].width = 55
+            sheet.freeze_panes = "A2"
+            workbook.save(path)
+            workbook.close()
+        except (ImportError, OSError) as exc:
+            self.status.config(text=str(exc), foreground="red")
+            messagebox.showerror("Descargar plantilla", str(exc), parent=self.root)
+            return
+        self.status.config(text=f"Plantilla guardada en: {path}", foreground="green")
+
+    @staticmethod
+    def _normalize_excel_header(value):
+        text = str(value or "").strip().lower()
+        return "".join(
+            char
+            for char in unicodedata.normalize("NFD", text)
+            if unicodedata.category(char) != "Mn"
+        )
+
     def add_definition(self, text):
         try:
             parsed = parse_formula(text)
@@ -807,6 +979,18 @@ class CalculatorApp:
 
     def _sync_history(self):
         self.calc_combo["values"] = list(self.calc_history)
+
+    def apply_decimals(self, _event=None):
+        try:
+            decimals = int(self.decimals_var.get().strip())
+        except (AttributeError, TypeError, ValueError):
+            self.decimals_var.set(str(self.decimals))
+            return "break"
+        self.decimals = max(0, min(10, decimals))
+        self.decimals_var.set(str(self.decimals))
+        self.refresh()
+        self.save_history()
+        return "break"
 
     def _fill_history(self, text):
         self.calc_text.set(text)
@@ -1096,7 +1280,7 @@ class CalculatorApp:
             self.calc_text.set("")
             self.refresh()
             self.save_history()
-            self.status.config(text=f"= {format_number(value)}", foreground="green")
+            self.status.config(text=f"= {format_number(value, self.decimals)}", foreground="green")
         else:
             self.status.config(text="Error: la expresión no devuelve un número", foreground="red")
 
@@ -1183,10 +1367,10 @@ class CalculatorApp:
             detail, value = self.rows[row_id]
             tag = "odd" if idx % 2 else "even"
             self.res_tree.insert(
-                "", tk.END, values=(detail, format_number(value)), tags=(tag,)
+                "", tk.END, values=(detail, format_number(value, self.decimals)), tags=(tag,)
             )
         total = sum(value for _detail, value in self.rows.values())
-        self.total_label.config(text=f"Total: {format_number(total)}")
+        self.total_label.config(text=f"Total: {format_number(total, self.decimals)}")
         if missing:
             first = next(iter(missing))
             deps = missing[first]
