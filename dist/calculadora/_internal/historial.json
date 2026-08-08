@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": 0,
+      "detail": "cc02012025 * 1000",
+      "value": 7845650.0,
+      "kind": "calc",
+      "name": null
+    }
+  ],
+  "history": [
+    "cc02012025 * 1000"
+  ],
+  "decimals": 2,
+  "palette": "Azul"
+}

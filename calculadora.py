@@ -363,6 +363,79 @@ DANGER = "#b91c1c"
 DANGER_SOFT = "#fef2f2"
 SUCCESS = "#15803d"
 
+PALETTES = {
+    "Índigo": {
+        "bg": BG_COLOR,
+        "surface": SURFACE,
+        "accent": ACCENT,
+        "accent_dark": ACCENT_DARK,
+        "accent_soft": ACCENT_SOFT,
+        "border": BORDER,
+        "fg": FG,
+        "muted": MUTED,
+        "header_sub": "#e0e7ff",
+        "status_bg": "#eef2f7",
+        "odd": "#f8fafc",
+        "even": SURFACE,
+    },
+    "Verde": {
+        "bg": "#f0fdf4",
+        "surface": "#ffffff",
+        "accent": "#15803d",
+        "accent_dark": "#166534",
+        "accent_soft": "#dcfce7",
+        "border": "#bbf7d0",
+        "fg": "#14532d",
+        "muted": "#4d7c5b",
+        "header_sub": "#dcfce7",
+        "status_bg": "#ecfdf5",
+        "odd": "#f0fdf4",
+        "even": "#ffffff",
+    },
+    "Azul": {
+        "bg": "#eff6ff",
+        "surface": "#ffffff",
+        "accent": "#2563eb",
+        "accent_dark": "#1d4ed8",
+        "accent_soft": "#dbeafe",
+        "border": "#bfdbfe",
+        "fg": "#172554",
+        "muted": "#526b9b",
+        "header_sub": "#dbeafe",
+        "status_bg": "#eff6ff",
+        "odd": "#f8fbff",
+        "even": "#ffffff",
+    },
+    "Ámbar": {
+        "bg": "#fffbeb",
+        "surface": "#ffffff",
+        "accent": "#b45309",
+        "accent_dark": "#92400e",
+        "accent_soft": "#fef3c7",
+        "border": "#fde68a",
+        "fg": "#451a03",
+        "muted": "#8a6a3a",
+        "header_sub": "#fef3c7",
+        "status_bg": "#fffbeb",
+        "odd": "#fffdf5",
+        "even": "#ffffff",
+    },
+    "Rosa": {
+        "bg": "#fff1f2",
+        "surface": "#ffffff",
+        "accent": "#be185d",
+        "accent_dark": "#9d174d",
+        "accent_soft": "#fce7f3",
+        "border": "#fbcfe8",
+        "fg": "#500724",
+        "muted": "#92506f",
+        "header_sub": "#fce7f3",
+        "status_bg": "#fff1f2",
+        "odd": "#fff7f9",
+        "even": "#ffffff",
+    },
+}
+
 
 def setup_styles(root):
     style = ttk.Style(root)
@@ -503,17 +576,18 @@ class CalculatorApp:
         self.formula_search_window = None
         self.parameter_window = None
         self.decimals = 2
+        self.palette_name = "Índigo"
         self.entry_text = tk.StringVar()
 
         setup_styles(root)
 
-        header = tk.Frame(root, bg=ACCENT, height=58)
-        header.pack(fill=tk.X)
-        header.pack_propagate(False)
-        ttk.Label(header, text="Calculadora de Fórmulas", style="HeaderTitle.TLabel").pack(
+        self.header = tk.Frame(root, bg=ACCENT, height=58)
+        self.header.pack(fill=tk.X)
+        self.header.pack_propagate(False)
+        ttk.Label(self.header, text="Calculadora de Fórmulas", style="HeaderTitle.TLabel").pack(
             side=tk.LEFT, padx=(18, 8), pady=18
         )
-        ttk.Label(header, text="Define fórmulas y aplica cálculos", style="HeaderSub.TLabel").pack(
+        ttk.Label(self.header, text="Define fórmulas y aplica cálculos", style="HeaderSub.TLabel").pack(
             side=tk.LEFT, pady=19
         )
 
@@ -574,6 +648,19 @@ class CalculatorApp:
         decimals_spin.pack(side=tk.LEFT, padx=(8, 0))
         decimals_spin.bind("<Return>", self.apply_decimals)
         decimals_spin.bind("<FocusOut>", self.apply_decimals)
+        ttk.Label(order_row, text="Paleta:", style="Muted.TLabel").pack(
+            side=tk.LEFT, padx=(18, 0)
+        )
+        self.palette_var = tk.StringVar(value=self.palette_name)
+        palette_combo = ttk.Combobox(
+            order_row,
+            state="readonly",
+            textvariable=self.palette_var,
+            width=12,
+            values=tuple(PALETTES),
+        )
+        palette_combo.pack(side=tk.LEFT, padx=(8, 0))
+        palette_combo.bind("<<ComboboxSelected>>", self.apply_palette)
 
         res_body = ttk.Frame(res_tab)
         res_body.pack(fill=tk.BOTH, expand=True)
@@ -589,10 +676,10 @@ class CalculatorApp:
         self.res_tree.tag_configure("odd", background="#f8fafc")
         self.res_tree.tag_configure("even", background=SURFACE)
 
-        total_card = tk.Frame(res_tab, bg=ACCENT_SOFT, padx=14, pady=9)
-        total_card.pack(fill=tk.X, pady=(10, 0))
+        self.total_card = tk.Frame(res_tab, bg=ACCENT_SOFT, padx=14, pady=9)
+        self.total_card.pack(fill=tk.X, pady=(10, 0))
         self.total_label = tk.Label(
-            total_card,
+            self.total_card,
             text="",
             bg=ACCENT_SOFT,
             fg=ACCENT_DARK,
@@ -619,14 +706,28 @@ class CalculatorApp:
         ttk.Button(buttons, text="Limpiar todas", style="Danger.TButton", command=self.clear_all).pack(
             side=tk.LEFT, padx=(8, 0)
         )
+        file_buttons = ttk.Frame(def_tab)
+        file_buttons.pack(fill=tk.X, pady=(8, 0))
         ttk.Button(
-            buttons,
+            file_buttons,
             text="Importar Excel",
             style="Secondary.TButton",
             command=self.import_formulas,
         ).pack(side=tk.LEFT, padx=(8, 0))
         ttk.Button(
-            buttons,
+            file_buttons,
+            text="Importar respaldo",
+            style="Secondary.TButton",
+            command=self.import_formula_backup,
+        ).pack(side=tk.LEFT, padx=(8, 0))
+        ttk.Button(
+            file_buttons,
+            text="Exportar respaldo",
+            style="Secondary.TButton",
+            command=self.export_formula_backup,
+        ).pack(side=tk.LEFT, padx=(8, 0))
+        ttk.Button(
+            file_buttons,
             text="Descargar plantilla",
             style="Secondary.TButton",
             command=self.download_formula_template,
@@ -656,11 +757,11 @@ class CalculatorApp:
         self.def_tree.tag_configure("odd", background="#f8fafc")
         self.def_tree.tag_configure("even", background=SURFACE)
 
-        status_frame = tk.Frame(root, bg="#eef2f7", height=30)
-        status_frame.pack(fill=tk.X, side=tk.BOTTOM)
-        status_frame.pack_propagate(False)
+        self.status_frame = tk.Frame(root, bg="#eef2f7", height=30)
+        self.status_frame.pack(fill=tk.X, side=tk.BOTTOM)
+        self.status_frame.pack_propagate(False)
         self.status = tk.Label(
-            status_frame,
+            self.status_frame,
             text="",
             anchor=tk.W,
             bg="#eef2f7",
@@ -734,6 +835,7 @@ class CalculatorApp:
             "entries": entries,
             "history": self.calc_history,
             "decimals": self.decimals,
+            "palette": self.palette_name,
         }
         try:
             with open(self.history_path, "w", encoding="utf-8") as fh:
@@ -760,6 +862,10 @@ class CalculatorApp:
                 decimals = 2
             self.decimals = max(0, min(10, decimals))
             self.decimals_var.set(str(self.decimals))
+            palette = data.get("palette", "Índigo")
+            if palette in PALETTES:
+                self.palette_name = palette
+                self.palette_var.set(palette)
         else:
             entries = data
             self.calc_history = [e["detail"] for e in entries if e.get("kind") == "calc"]
@@ -797,6 +903,7 @@ class CalculatorApp:
             and name in env
             and isinstance(env[name], (int, float))
         }
+        self.apply_palette(persist=False, refresh=False)
         self._sync_history()
         self.refresh()
 
@@ -811,6 +918,109 @@ class CalculatorApp:
     def add_formula(self):
         if self.add_definition(self.entry_text.get().strip()):
             self.entry_text.set("")
+
+    def export_formula_backup(self):
+        path = filedialog.asksaveasfilename(
+            parent=self.root,
+            title="Exportar respaldo de fórmulas",
+            defaultextension=".json",
+            initialfile="respaldo_formulas.json",
+            filetypes=(
+                ("Respaldo JSON", "*.json"),
+                ("Todos los archivos", "*.*"),
+            ),
+        )
+        if not path:
+            return
+
+        data = {
+            "format": "calculadora_contable_formulas",
+            "version": 1,
+            "formulas": [
+                display_formula(name, formula)
+                for name, formula in self.defs.items()
+            ],
+        }
+        try:
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(data, fh, ensure_ascii=False, indent=2)
+        except OSError as exc:
+            self.status.config(text=str(exc), foreground="red")
+            messagebox.showerror("Exportar respaldo", str(exc), parent=self.root)
+            return
+        self.status.config(
+            text=f"Respaldo exportado: {len(self.defs)} fórmula(s).", foreground="green"
+        )
+
+    def import_formula_backup(self):
+        path = filedialog.askopenfilename(
+            parent=self.root,
+            title="Importar respaldo de fórmulas",
+            filetypes=(
+                ("Respaldo JSON", "*.json"),
+                ("Todos los archivos", "*.*"),
+            ),
+        )
+        if not path:
+            return
+
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            if isinstance(data, dict):
+                formulas = data.get("formulas")
+                if data.get("format") not in (None, "calculadora_contable_formulas"):
+                    raise ValueError("El archivo no es un respaldo de fórmulas compatible.")
+            elif isinstance(data, list):
+                # Compatibilidad con el formato antiguo de formulas.json.
+                formulas = data
+            else:
+                formulas = None
+            if not isinstance(formulas, list):
+                raise ValueError("El respaldo no contiene una lista de fórmulas.")
+
+            imported = {}
+            for index, line in enumerate(formulas, start=1):
+                if not isinstance(line, str):
+                    raise ValueError(f"Fórmula {index}: debe ser texto.")
+                parsed = parse_formula(line)
+                if parsed is None:
+                    continue
+                name, formula = parsed
+                tokenize(formula.body)
+                imported[name] = formula
+            if not imported:
+                raise ValueError("El respaldo no contiene fórmulas válidas.")
+
+            conflicts = sorted(set(imported).intersection(self.defs))
+            if conflicts and not messagebox.askyesno(
+                "Sobrescribir fórmulas",
+                f"El respaldo contiene {len(conflicts)} fórmula(s) que ya existen.\n"
+                "¿Querés reemplazarlas?",
+                parent=self.root,
+            ):
+                return
+
+            new_defs = dict(self.defs)
+            new_defs.update(imported)
+            try:
+                compute_all(new_defs)
+            except (ValueError, NameError, ZeroDivisionError, TypeError) as exc:
+                raise ValueError(f"Las fórmulas importadas no son válidas: {exc}")
+            except OverflowError:
+                raise ValueError("Las fórmulas importadas generan un resultado demasiado grande.")
+
+            self.defs = new_defs
+            self.refresh()
+            self.save_defs()
+            self.save_history()
+            self.status.config(
+                text=f"Se importaron {len(imported)} fórmula(s) desde el respaldo.",
+                foreground="green",
+            )
+        except (OSError, TypeError, ValueError) as exc:
+            self.status.config(text=str(exc), foreground="red")
+            messagebox.showerror("Importar respaldo", str(exc), parent=self.root)
 
     def import_formulas(self):
         path = filedialog.askopenfilename(
@@ -990,6 +1200,106 @@ class CalculatorApp:
         self.decimals_var.set(str(self.decimals))
         self.refresh()
         self.save_history()
+        return "break"
+
+    def apply_palette(self, _event=None, persist=True, refresh=True):
+        name = self.palette_var.get()
+        if name not in PALETTES:
+            name = "Índigo"
+            self.palette_var.set(name)
+        self.palette_name = name
+        colors = PALETTES[name]
+        style = ttk.Style(self.root)
+        style.configure(".", background=colors["bg"], foreground=colors["fg"])
+        style.configure("TFrame", background=colors["bg"])
+        style.configure(
+            "TNotebook",
+            background=colors["bg"],
+        )
+        style.configure(
+            "TNotebook.Tab",
+            background=colors["border"],
+            foreground=colors["fg"],
+        )
+        style.map(
+            "TNotebook.Tab",
+            background=[("selected", colors["surface"])],
+            foreground=[("selected", colors["accent"])],
+        )
+        style.configure("TLabel", background=colors["bg"], foreground=colors["fg"])
+        style.configure("Muted.TLabel", foreground=colors["muted"])
+        style.configure("HeaderTitle.TLabel", background=colors["accent"])
+        style.configure("HeaderSub.TLabel", background=colors["accent"], foreground=colors["header_sub"])
+        style.configure(
+            "Calc.TEntry",
+            fieldbackground=colors["surface"],
+            foreground=colors["fg"],
+            bordercolor=colors["border"],
+        )
+        style.configure(
+            "Calc.TCombobox",
+            fieldbackground=colors["surface"],
+            foreground=colors["fg"],
+            bordercolor=colors["border"],
+            arrowcolor=colors["accent"],
+        )
+        style.configure(
+            "TCombobox",
+            fieldbackground=colors["surface"],
+            foreground=colors["fg"],
+            arrowcolor=colors["accent"],
+        )
+        style.configure(
+            "TSpinbox",
+            fieldbackground=colors["surface"],
+            foreground=colors["fg"],
+            arrowcolor=colors["accent"],
+        )
+        style.configure(
+            "Accent.TButton",
+            background=colors["accent"],
+            foreground="#ffffff",
+        )
+        style.map(
+            "Accent.TButton",
+            background=[("active", colors["accent_dark"]), ("pressed", colors["accent_dark"])],
+        )
+        style.configure(
+            "Secondary.TButton",
+            background=colors["surface"],
+            foreground=colors["fg"],
+            bordercolor=colors["border"],
+        )
+        style.configure(
+            "Treeview",
+            background=colors["surface"],
+            fieldbackground=colors["surface"],
+            foreground=colors["fg"],
+        )
+        style.configure(
+            "Treeview.Heading",
+            background=colors["border"],
+            foreground=colors["fg"],
+        )
+        style.map(
+            "Treeview",
+            background=[("selected", colors["accent"])],
+            foreground=[("selected", "#ffffff")],
+        )
+        self.root.configure(bg=colors["bg"])
+        self.header.configure(bg=colors["accent"])
+        self.total_card.configure(bg=colors["accent_soft"])
+        self.total_label.configure(bg=colors["accent_soft"], fg=colors["accent_dark"])
+        self.status_frame.configure(bg=colors["status_bg"])
+        self.status.configure(bg=colors["status_bg"], fg=colors["fg"])
+        self.res_tree.tag_configure("odd", background=colors["odd"])
+        self.res_tree.tag_configure("even", background=colors["even"])
+        self.def_tree.tag_configure("odd", background=colors["odd"])
+        self.def_tree.tag_configure("even", background=colors["even"])
+        if refresh:
+            self.refresh()
+        if persist:
+            self.save_history()
         return "break"
 
     def _fill_history(self, text):
@@ -1328,7 +1638,7 @@ class CalculatorApp:
             self.res_tree.delete(item)
         if not self.defs and not self.rows:
             self.total_label.config(text="")
-            self.status.config(text="", foreground="black")
+            self.status.config(text="", foreground=PALETTES[self.palette_name]["fg"])
             return
         try:
             env, missing = compute_all(self.defs)
@@ -1377,7 +1687,7 @@ class CalculatorApp:
             msg = f"Falta definir: {', '.join(deps)}" if deps else f"Dependencia circular en: {first}"
             self.status.config(text=msg, foreground="orange")
         else:
-            self.status.config(text="", foreground="black")
+            self.status.config(text="", foreground=PALETTES[self.palette_name]["fg"])
 
     def clear_amounts(self):
         for row_id in self.amount_ids:
