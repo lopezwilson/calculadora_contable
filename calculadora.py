@@ -7,6 +7,11 @@ import unicodedata
 from collections import namedtuple
 from tkinter import filedialog, messagebox, ttk
 
+try:
+    import customtkinter as ctk
+except Exception:  # pragma: no cover - dependencia de la GUI en Windows
+    ctk = None
+
 TOKEN_RE = re.compile(
     r"""
     \s*(?:
@@ -343,6 +348,24 @@ def format_number(value, decimals=2):
     return "?"
 
 
+def split_debe_haber_saldo(value, decimals=2):
+    """Reparte un valor con signo en Debe/Haber y su Saldo de fila.
+
+    Positivo va al Debe, negativo va al Haber (en valor absoluto) y cero
+    a ninguna de las dos. El Saldo es el valor resultante de la fila,
+    conservando el signo (Debe - Haber). Devuelve (debe, haber, saldo)
+    ya formateados; el lado que no aplica queda como cadena vacía.
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return "", "", format_number(value, decimals)
+    if value == 0:
+        value = 0.0
+    debe = format_number(value, decimals) if value > 0 else ""
+    haber = format_number(-value, decimals) if value < 0 else ""
+    saldo = format_number(value, decimals)
+    return debe, haber, saldo
+
+
 def display_formula(name, formula):
     if formula.kind == "func":
         params = ", ".join(formula.params)
@@ -351,88 +374,77 @@ def display_formula(name, formula):
     return f"{name} = {formula.body}"
 
 
-BG_COLOR = "#f1f5f9"
+# Estilo Fluent claro moderno (Windows 11), como la Calculadora nativa
+# de Windows en modo claro. Las paletas comparten superficies claras y
+# se diferencian por el color de acento (como la personalización de
+# Windows); CustomTkinter aporta los controles redondeados.
+BG_COLOR = "#f3f3f3"
 SURFACE = "#ffffff"
-ACCENT = "#4f46e5"
-ACCENT_DARK = "#4338ca"
-ACCENT_SOFT = "#eef2ff"
-BORDER = "#e2e8f0"
-FG = "#0f172a"
-MUTED = "#64748b"
-DANGER = "#b91c1c"
-DANGER_SOFT = "#fef2f2"
-SUCCESS = "#15803d"
+ACCENT = "#0067c0"
+ACCENT_DARK = "#005da6"
+ACCENT_SOFT = "#e5f1fb"
+BORDER = "#e0e0e0"
+FG = "#1b1b1b"
+MUTED = "#605e5c"
+DANGER = "#c50f1f"
+DANGER_SOFT = "#fde7e9"
+SUCCESS = "#0f7b0f"
+
+_LIGHT_SURFACE = {
+    "bg": "#f3f3f3",
+    "surface": "#ffffff",
+    "border": "#e0e0e0",
+    "fg": "#1b1b1b",
+    "muted": "#605e5c",
+    "header_sub": "#605e5c",
+    "status_bg": "#f3f3f3",
+    "odd": "#f9f9f9",
+    "even": "#ffffff",
+    "hover": "#f3f2f1",
+}
 
 PALETTES = {
+    "Windows 11": {
+        **_LIGHT_SURFACE,
+        "accent": "#0067c0",
+        "accent_dark": "#005da6",
+        "accent_soft": "#e5f1fb",
+        "accent_light": "#0067c0",
+    },
     "Índigo": {
-        "bg": BG_COLOR,
-        "surface": SURFACE,
-        "accent": ACCENT,
-        "accent_dark": ACCENT_DARK,
-        "accent_soft": ACCENT_SOFT,
-        "border": BORDER,
-        "fg": FG,
-        "muted": MUTED,
-        "header_sub": "#e0e7ff",
-        "status_bg": "#eef2f7",
-        "odd": "#f8fafc",
-        "even": SURFACE,
+        **_LIGHT_SURFACE,
+        "accent": "#4f46e5",
+        "accent_dark": "#4338ca",
+        "accent_soft": "#eef2ff",
+        "accent_light": "#4f46e5",
     },
     "Verde": {
-        "bg": "#f0fdf4",
-        "surface": "#ffffff",
-        "accent": "#15803d",
-        "accent_dark": "#166534",
-        "accent_soft": "#dcfce7",
-        "border": "#bbf7d0",
-        "fg": "#14532d",
-        "muted": "#4d7c5b",
-        "header_sub": "#dcfce7",
-        "status_bg": "#ecfdf5",
-        "odd": "#f0fdf4",
-        "even": "#ffffff",
+        **_LIGHT_SURFACE,
+        "accent": "#16a34a",
+        "accent_dark": "#15803d",
+        "accent_soft": "#e6f4ea",
+        "accent_light": "#15803d",
     },
     "Azul": {
-        "bg": "#eff6ff",
-        "surface": "#ffffff",
+        **_LIGHT_SURFACE,
         "accent": "#2563eb",
         "accent_dark": "#1d4ed8",
         "accent_soft": "#dbeafe",
-        "border": "#bfdbfe",
-        "fg": "#172554",
-        "muted": "#526b9b",
-        "header_sub": "#dbeafe",
-        "status_bg": "#eff6ff",
-        "odd": "#f8fbff",
-        "even": "#ffffff",
+        "accent_light": "#2563eb",
     },
     "Ámbar": {
-        "bg": "#fffbeb",
-        "surface": "#ffffff",
-        "accent": "#b45309",
-        "accent_dark": "#92400e",
+        **_LIGHT_SURFACE,
+        "accent": "#d97706",
+        "accent_dark": "#b45309",
         "accent_soft": "#fef3c7",
-        "border": "#fde68a",
-        "fg": "#451a03",
-        "muted": "#8a6a3a",
-        "header_sub": "#fef3c7",
-        "status_bg": "#fffbeb",
-        "odd": "#fffdf5",
-        "even": "#ffffff",
+        "accent_light": "#b45309",
     },
     "Rosa": {
-        "bg": "#fff1f2",
-        "surface": "#ffffff",
-        "accent": "#be185d",
-        "accent_dark": "#9d174d",
+        **_LIGHT_SURFACE,
+        "accent": "#db2777",
+        "accent_dark": "#be185d",
         "accent_soft": "#fce7f3",
-        "border": "#fbcfe8",
-        "fg": "#500724",
-        "muted": "#92506f",
-        "header_sub": "#fce7f3",
-        "status_bg": "#fff1f2",
-        "odd": "#fff7f9",
-        "even": "#ffffff",
+        "accent_light": "#be185d",
     },
 }
 
@@ -467,14 +479,14 @@ def setup_styles(root):
     style.configure("Section.TLabel", font=("Segoe UI", 12, "bold"))
     style.configure(
         "HeaderTitle.TLabel",
-        background=ACCENT,
-        foreground="#ffffff",
-        font=("Segoe UI", 12, "bold"),
+        background=BG_COLOR,
+        foreground=FG,
+        font=("Segoe UI", 14, "bold"),
     )
     style.configure(
         "HeaderSub.TLabel",
-        background=ACCENT,
-        foreground="#e0e7ff",
+        background=BG_COLOR,
+        foreground=MUTED,
         font=("Segoe UI", 10),
     )
     style.configure(
@@ -482,7 +494,7 @@ def setup_styles(root):
         fieldbackground=SURFACE,
         foreground=FG,
         padding=(10, 8),
-        font=("Consolas", 13),
+        font=("Segoe UI", 13),
         bordercolor=BORDER,
     )
     style.configure(
@@ -490,7 +502,7 @@ def setup_styles(root):
         fieldbackground=SURFACE,
         foreground=FG,
         padding=(10, 8),
-        font=("Consolas", 13),
+        font=("Segoe UI", 13),
         bordercolor=BORDER,
         arrowcolor=ACCENT,
     )
@@ -524,11 +536,11 @@ def setup_styles(root):
         bordercolor=BORDER,
         font=("Segoe UI", 10),
     )
-    style.map("Secondary.TButton", background=[("active", "#f8fafc")])
+    style.map("Secondary.TButton", background=[("active", "#f3f2f1")])
     style.configure(
         "Danger.TButton",
         background=DANGER_SOFT,
-        foreground=DANGER,
+        foreground="#c50f1f",
         padding=(14, 9),
         borderwidth=1,
         bordercolor="#fecaca",
@@ -540,12 +552,14 @@ def setup_styles(root):
         background=SURFACE,
         fieldbackground=SURFACE,
         foreground=FG,
-        rowheight=30,
-        font=("Consolas", 10),
+        rowheight=32,
+        font=("Segoe UI", 10),
+        bordercolor=BORDER,
+        borderwidth=1,
     )
     style.configure(
         "Treeview.Heading",
-        background="#eef2f7",
+        background="#f3f3f3",
         foreground=FG,
         font=("Segoe UI", 10, "bold"),
         relief="flat",
@@ -560,10 +574,21 @@ def setup_styles(root):
 
 class CalculatorApp:
     def __init__(self, root):
+        if ctk is None:
+            raise RuntimeError(
+                "Se necesita el paquete 'customtkinter' para la interfaz: "
+                "pip install customtkinter"
+            )
+        ctk.set_appearance_mode("light")
+        ctk.set_default_color_theme("blue")
         self.root = root
         self.root.title("Calculadora de Fórmulas")
-        self.root.geometry("740x640")
-        self.root.configure(bg=BG_COLOR)
+        self.root.geometry("820x680")
+        self.root.minsize(540, 620)
+        try:
+            self.root.configure(fg_color=BG_COLOR)
+        except Exception:
+            self.root.configure(bg=BG_COLOR)
 
         self.defs = {}
         self.rows = {}
@@ -576,66 +601,105 @@ class CalculatorApp:
         self.formula_search_window = None
         self.parameter_window = None
         self.decimals = 2
-        self.palette_name = "Índigo"
+        self.palette_name = "Windows 11"
+        self.topmost_var = tk.BooleanVar(value=False)
+        self.transparency = 0.0
+        self.transparency_var = tk.DoubleVar(value=0.0)
+        self._tree_font_size = 10
+        self._total_font_size = 15
+        self._total_width = 0
         self.entry_text = tk.StringVar()
+        self.def_search_var = tk.StringVar()
+        self.def_sort_var = tk.StringVar(value="Orden de creación")
+        self._ctk_lists()
 
         setup_styles(root)
 
-        self.header = tk.Frame(root, bg=ACCENT, height=58)
+        _colors = PALETTES[self.palette_name]
+        self.header = ctk.CTkFrame(root, fg_color=BG_COLOR, corner_radius=0, height=58)
         self.header.pack(fill=tk.X)
         self.header.pack_propagate(False)
-        ttk.Label(self.header, text="Calculadora de Fórmulas", style="HeaderTitle.TLabel").pack(
-            side=tk.LEFT, padx=(18, 8), pady=18
-        )
-        ttk.Label(self.header, text="Define fórmulas y aplica cálculos", style="HeaderSub.TLabel").pack(
+        self._fg_label(
+            self.header,
+            "Calculadora de Fórmulas",
+            font=("Segoe UI", 16, "bold"),
+        ).pack(side=tk.LEFT, padx=(18, 8), pady=16)
+        self._muted_label(self.header, "Define fórmulas y aplica cálculos").pack(
             side=tk.LEFT, pady=19
         )
+        # "Siempre visible": mantiene la ventana por encima de las demás
+        # (flotante, sin bloquearlas) para trabajar a la par con otros programas.
+        self.topmost_check = ctk.CTkCheckBox(
+            self.header,
+            text="Siempre visible",
+            variable=self.topmost_var,
+            command=self.apply_topmost,
+            fg_color=_colors["accent"],
+            hover_color=_colors["accent_dark"],
+            border_color=_colors["border"],
+            checkmark_color="#ffffff",
+            text_color=_colors["fg"],
+            corner_radius=4,
+            font=("Segoe UI", 12),
+        )
+        self.topmost_check.pack(side=tk.RIGHT, padx=(0, 18), pady=19)
 
-        self.notebook = ttk.Notebook(root)
+        self.notebook = ctk.CTkTabview(
+            root,
+            fg_color="transparent",
+            segmented_button_fg_color=_colors["surface"],
+            segmented_button_selected_color=_colors["accent"],
+            segmented_button_selected_hover_color=_colors["accent_dark"],
+            segmented_button_unselected_color=_colors["surface"],
+            segmented_button_unselected_hover_color=_colors.get("hover", "#f3f2f1"),
+            text_color=_colors["fg"],
+            segmented_button_font=("Segoe UI", 12, "bold"),
+        )
         self.notebook.pack(fill=tk.BOTH, expand=True, padx=12, pady=(10, 0))
 
         # ---- Pestaña: Resultados ----
-        res_tab = ttk.Frame(self.notebook, padding=14)
-        self.notebook.add(res_tab, text="Resultados")
+        res_tab = self.notebook.add("Resultados")
         self.results_tab = res_tab
         self.root.bind_all("<Control-k>", self.open_formula_search)
 
-        calc_row = ttk.Frame(res_tab)
-        calc_row.pack(fill=tk.X, pady=(0, 6))
-        ttk.Label(calc_row, text="Calcular", style="Section.TLabel").pack(side=tk.LEFT)
+        calc_row = ctk.CTkFrame(res_tab, fg_color="transparent")
+        calc_row.pack(fill=tk.X, padx=14, pady=(10, 6))
+        self._fg_label(calc_row, "Calcular", font=("Segoe UI", 16, "bold")).pack(side=tk.LEFT)
         self.calc_text = tk.StringVar()
-        self.calc_combo = ttk.Combobox(
+        self.calc_combo = self._ctk_combo(
             calc_row,
-            textvariable=self.calc_text,
-            style="Calc.TCombobox",
+            values=[],
+            variable=self.calc_text,
             state="normal",
+            width=300,
+            height=38,
         )
         self.calc_combo.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(10, 8))
-        self.calc_combo.bind("<Return>", lambda e: self.do_calc())
-        self.calc_combo.bind("<Down>", lambda e: self._history_next() or "break")
-        self.calc_combo.bind("<Up>", lambda e: self._history_prev() or "break")
-        ttk.Button(calc_row, text="=", style="Accent.TButton", command=self.do_calc).pack(side=tk.LEFT)
-        ttk.Button(calc_row, text="Limpiar montos", style="Danger.TButton", command=self.clear_amounts).pack(
-            side=tk.LEFT, padx=(8, 0)
-        )
+        _calc_entry = self._combo_entry()
+        if _calc_entry is not None:
+            _calc_entry.bind("<Return>", lambda e: self.do_calc())
+            _calc_entry.bind("<Down>", lambda e: self._history_next() or "break")
+            _calc_entry.bind("<Up>", lambda e: self._history_prev() or "break")
+        self._ctk_button(calc_row, "=", self.do_calc, width=48, height=38).pack(side=tk.LEFT)
+        self._ctk_button(
+            calc_row, "Limpiar montos", self.clear_amounts, kind="danger", width=130, height=38
+        ).pack(side=tk.LEFT, padx=(8, 0))
 
-        order_row = ttk.Frame(res_tab)
-        order_row.pack(fill=tk.X, pady=(0, 8))
-        ttk.Label(order_row, text="Orden:", style="Muted.TLabel").pack(side=tk.LEFT)
-        self.sort_var = tk.StringVar()
-        order_combo = ttk.Combobox(
+        order_row = ctk.CTkFrame(res_tab, fg_color="transparent")
+        order_row.pack(fill=tk.X, padx=14, pady=(0, 8))
+        self._muted_label(order_row, "Orden:").pack(side=tk.LEFT)
+        self.sort_var = tk.StringVar(value="Más nuevo → más viejo")
+        order_combo = self._ctk_combo(
             order_row,
+            values=("Más nuevo → más viejo", "Más viejo → más nuevo"),
+            variable=self.sort_var,
             state="readonly",
-            textvariable=self.sort_var,
-            width=26,
-            values=("Más viejo → más nuevo", "Más nuevo → más viejo"),
+            width=210,
+            height=32,
+            command=lambda _v=None: self.refresh(),
         )
-        order_combo.current(0)
         order_combo.pack(side=tk.LEFT, padx=(8, 0))
-        order_combo.bind("<<ComboboxSelected>>", lambda e: self.refresh())
-        ttk.Label(order_row, text="Decimales:", style="Muted.TLabel").pack(
-            side=tk.LEFT, padx=(18, 0)
-        )
+        self._muted_label(order_row, "Decimales:").pack(side=tk.LEFT, padx=(18, 0))
         self.decimals_var = tk.StringVar(value="2")
         decimals_spin = ttk.Spinbox(
             order_row,
@@ -648,105 +712,156 @@ class CalculatorApp:
         decimals_spin.pack(side=tk.LEFT, padx=(8, 0))
         decimals_spin.bind("<Return>", self.apply_decimals)
         decimals_spin.bind("<FocusOut>", self.apply_decimals)
-        ttk.Label(order_row, text="Paleta:", style="Muted.TLabel").pack(
-            side=tk.LEFT, padx=(18, 0)
-        )
+        self._muted_label(order_row, "Paleta:").pack(side=tk.LEFT, padx=(18, 0))
         self.palette_var = tk.StringVar(value=self.palette_name)
-        palette_combo = ttk.Combobox(
+        palette_combo = self._ctk_combo(
             order_row,
-            state="readonly",
-            textvariable=self.palette_var,
-            width=12,
             values=tuple(PALETTES),
+            variable=self.palette_var,
+            state="readonly",
+            width=150,
+            height=32,
+            command=self.apply_palette,
         )
         palette_combo.pack(side=tk.LEFT, padx=(8, 0))
-        palette_combo.bind("<<ComboboxSelected>>", self.apply_palette)
 
-        res_body = ttk.Frame(res_tab)
-        res_body.pack(fill=tk.BOTH, expand=True)
-        self.res_tree = ttk.Treeview(res_body, columns=("detalle", "monto"), show="headings")
+        window_row = ctk.CTkFrame(res_tab, fg_color="transparent")
+        window_row.pack(fill=tk.X, padx=14, pady=(0, 8))
+        self._muted_label(window_row, "Transparencia:").pack(side=tk.LEFT)
+        self.transparency_scale = ctk.CTkSlider(
+            window_row,
+            from_=0,
+            to=80,
+            variable=self.transparency_var,
+            command=lambda _value: self.apply_transparency(persist=True),
+            width=180,
+            progress_color=_colors["accent"],
+            button_color=_colors["accent"],
+            button_hover_color=_colors["accent_dark"],
+            fg_color=_colors["border"],
+        )
+        self.transparency_scale.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(8, 4))
+        self.transparency_value_label = self._muted_label(window_row, "0%")
+        self.transparency_value_label.pack(side=tk.LEFT)
+        self._muted_label(window_row, "(0% = ventana normal)").pack(side=tk.LEFT, padx=(6, 0))
+
+        res_body = ctk.CTkFrame(res_tab, fg_color="transparent")
+        res_body.pack(fill=tk.BOTH, expand=True, padx=14)
+        # height=5: altura pedida baja para que el CTkTabview no empuje
+        # a la tarjeta de totales fuera de la ventana; la tabla se expande
+        # con el tamano real disponible.
+        self.res_tree = ttk.Treeview(
+            res_body,
+            columns=("detalle", "debe", "haber", "saldo", "copiar"),
+            show="headings",
+            height=5,
+            selectmode="extended",
+        )
         self.res_tree.heading("detalle", text="Detalle")
-        self.res_tree.column("detalle", width=340, anchor=tk.W)
-        self.res_tree.heading("monto", text="Monto")
-        self.res_tree.column("monto", width=140, anchor=tk.E)
+        # Debe/Haber/Saldo siempre visibles: ancho minimo garantizado y
+        # reparto elastico (Detalle absorbe la mayor parte del ajuste).
+        self.res_tree.column("detalle", width=280, minwidth=130, stretch=True, anchor=tk.W)
+        self.res_tree.heading("debe", text="Debe")
+        self.res_tree.column("debe", width=130, minwidth=88, stretch=True, anchor=tk.E)
+        self.res_tree.heading("haber", text="Haber")
+        self.res_tree.column("haber", width=130, minwidth=88, stretch=True, anchor=tk.E)
+        self.res_tree.heading("saldo", text="Saldo")
+        self.res_tree.column("saldo", width=130, minwidth=88, stretch=True, anchor=tk.E)
+        self.res_tree.heading("copiar", text="⧉")
+        self.res_tree.column("copiar", width=38, minwidth=34, stretch=False, anchor=tk.CENTER)
         res_scroll = ttk.Scrollbar(res_body, orient=tk.VERTICAL, command=self.res_tree.yview)
         self.res_tree.configure(yscrollcommand=res_scroll.set)
         self.res_tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         res_scroll.pack(side=tk.RIGHT, fill=tk.Y)
-        self.res_tree.tag_configure("odd", background="#f8fafc")
+        self.res_tree.tag_configure("odd", background="#f9f9f9")
         self.res_tree.tag_configure("even", background=SURFACE)
+        self.res_tree.bind("<Configure>", self._adjust_tree_font)
+        self.res_tree.bind("<Button-1>", self.copy_row_amount)
+        self.res_tree.bind("<Motion>", self._copy_cursor)
+        self.res_tree.bind("<Delete>", self.delete_selected_rows)
+        self.res_tree.bind("<KP_Delete>", self.delete_selected_rows)
 
-        self.total_card = tk.Frame(res_tab, bg=ACCENT_SOFT, padx=14, pady=9)
-        self.total_card.pack(fill=tk.X, pady=(10, 0))
-        self.total_label = tk.Label(
-            self.total_card,
-            text="",
-            bg=ACCENT_SOFT,
-            fg=ACCENT_DARK,
-            font=("Segoe UI", 14, "bold"),
-            anchor=tk.E,
-        )
-        self.total_label.pack(fill=tk.X)
+        # La tarjeta de totales vive fuera de las pestanas (ver mas abajo,
+        # antes de la barra de estado) para verse siempre.
 
         # ---- Pestaña: Definición ----
-        def_tab = ttk.Frame(self.notebook, padding=14)
-        self.notebook.add(def_tab, text="Definición")
+        def_tab = self.notebook.add("Definición")
 
-        ttk.Label(def_tab, text="Definir nueva fórmula", style="Section.TLabel").pack(anchor=tk.W)
-        entry = ttk.Entry(def_tab, textvariable=self.entry_text, style="Calc.TEntry")
-        entry.pack(fill=tk.X, pady=(8, 8))
+        self._fg_label(
+            def_tab, "Definir nueva fórmula", font=("Segoe UI", 16, "bold")
+        ).pack(anchor=tk.W, padx=14, pady=(10, 0))
+        entry = self._ctk_entry(def_tab, textvariable=self.entry_text, height=38, font_size=14)
+        entry.pack(fill=tk.X, padx=14, pady=(8, 8))
         entry.bind("<Return>", lambda e: self.add_formula())
 
-        buttons = ttk.Frame(def_tab)
-        buttons.pack(fill=tk.X)
-        ttk.Button(buttons, text="Agregar", style="Accent.TButton", command=self.add_formula).pack(side=tk.LEFT)
-        ttk.Button(buttons, text="Eliminar seleccionada", style="Secondary.TButton", command=self.delete_selected).pack(
-            side=tk.LEFT, padx=(8, 0)
-        )
-        ttk.Button(buttons, text="Limpiar todas", style="Danger.TButton", command=self.clear_all).pack(
-            side=tk.LEFT, padx=(8, 0)
-        )
-        file_buttons = ttk.Frame(def_tab)
-        file_buttons.pack(fill=tk.X, pady=(8, 0))
-        ttk.Button(
-            file_buttons,
-            text="Importar Excel",
-            style="Secondary.TButton",
-            command=self.import_formulas,
+        buttons = ctk.CTkFrame(def_tab, fg_color="transparent")
+        buttons.pack(fill=tk.X, padx=14)
+        self._ctk_button(buttons, "Agregar", self.add_formula, width=110).pack(side=tk.LEFT)
+        self._ctk_button(
+            buttons, "Eliminar seleccionada", self.delete_selected, kind="secondary", width=170
         ).pack(side=tk.LEFT, padx=(8, 0))
-        ttk.Button(
-            file_buttons,
-            text="Importar respaldo",
-            style="Secondary.TButton",
-            command=self.import_formula_backup,
+        self._ctk_button(
+            buttons, "Limpiar todas", self.clear_all, kind="danger", width=130
         ).pack(side=tk.LEFT, padx=(8, 0))
-        ttk.Button(
-            file_buttons,
-            text="Exportar respaldo",
-            style="Secondary.TButton",
-            command=self.export_formula_backup,
+        file_buttons = ctk.CTkFrame(def_tab, fg_color="transparent")
+        file_buttons.pack(fill=tk.X, padx=14, pady=(8, 0))
+        self._ctk_button(
+            file_buttons, "Importar Excel", self.import_formulas, kind="secondary", width=130
         ).pack(side=tk.LEFT, padx=(8, 0))
-        ttk.Button(
+        self._ctk_button(
             file_buttons,
-            text="Descargar plantilla",
-            style="Secondary.TButton",
-            command=self.download_formula_template,
+            "Importar respaldo",
+            self.import_formula_backup,
+            kind="secondary",
+            width=150,
+        ).pack(side=tk.LEFT, padx=(8, 0))
+        self._ctk_button(
+            file_buttons,
+            "Exportar respaldo",
+            self.export_formula_backup,
+            kind="secondary",
+            width=150,
+        ).pack(side=tk.LEFT, padx=(8, 0))
+        self._ctk_button(
+            file_buttons,
+            "Descargar plantilla",
+            self.download_formula_template,
+            kind="secondary",
+            width=160,
         ).pack(side=tk.LEFT, padx=(8, 0))
 
-        ttk.Label(
+        self._muted_label(
             def_tab,
-            text="Ej: ips = salario * 9% | aguinaldo = salario / 12 | calc = lambda monto: monto/11",
-            style="Muted.TLabel",
-        ).pack(anchor=tk.W, pady=(10, 0))
-        ttk.Label(
+            "Ej: ips = salario * 9% | aguinaldo = salario / 12 | calc = lambda monto: monto/11",
+        ).pack(anchor=tk.W, padx=14, pady=(10, 0))
+        self._muted_label(
             def_tab,
-            text="Funciones: sqrt, sin, cos, tan, ln, log, exp, abs, floor, ceil, round | constantes: pi, e",
-            style="Muted.TLabel",
-        ).pack(anchor=tk.W)
+            "Funciones: sqrt, sin, cos, tan, ln, log, exp, abs, floor, ceil, round | constantes: pi, e",
+        ).pack(anchor=tk.W, padx=14)
 
-        def_body = ttk.Frame(def_tab)
-        def_body.pack(fill=tk.BOTH, expand=True, pady=(8, 0))
-        self.def_tree = ttk.Treeview(def_body, columns=("formula",), show="headings")
+        filter_row = ctk.CTkFrame(def_tab, fg_color="transparent")
+        filter_row.pack(fill=tk.X, padx=14, pady=(8, 0))
+        self._muted_label(filter_row, "Buscar:").pack(side=tk.LEFT)
+        def_search_entry = self._ctk_entry(
+            filter_row, textvariable=self.def_search_var, height=32, font_size=12
+        )
+        def_search_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(8, 14))
+        def_search_entry.bind("<KeyRelease>", lambda e: self.refresh())
+        self._muted_label(filter_row, "Orden:").pack(side=tk.LEFT)
+        def_sort_combo = self._ctk_combo(
+            filter_row,
+            values=("Orden de creación", "Nombre A → Z", "Nombre Z → A"),
+            variable=self.def_sort_var,
+            state="readonly",
+            width=170,
+            height=32,
+            command=lambda _v=None: self.refresh(),
+        )
+        def_sort_combo.pack(side=tk.LEFT, padx=(8, 0))
+
+        def_body = ctk.CTkFrame(def_tab, fg_color="transparent")
+        def_body.pack(fill=tk.BOTH, expand=True, padx=14, pady=(8, 14))
+        self.def_tree = ttk.Treeview(def_body, columns=("formula",), show="headings", height=3)
         self.def_tree.heading("formula", text="Fórmulas definidas")
         self.def_tree.column("formula", width=440, anchor=tk.W)
         def_scroll = ttk.Scrollbar(def_body, orient=tk.VERTICAL, command=self.def_tree.yview)
@@ -754,9 +869,12 @@ class CalculatorApp:
         self.def_tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         def_scroll.pack(side=tk.RIGHT, fill=tk.Y)
         self.def_tree.bind("<<TreeviewSelect>>", lambda e: self.load_selected())
-        self.def_tree.tag_configure("odd", background="#f8fafc")
+        self.def_tree.tag_configure("odd", background="#f9f9f9")
         self.def_tree.tag_configure("even", background=SURFACE)
 
+        # Barra de estado y totales Debe/Haber/Saldo: empaquetados abajo
+        # (side=BOTTOM) y fuera del tabview, asi se ven siempre (ambas
+        # pestanas y al achicar) aunque el tabview crezca con su contenido.
         self.status_frame = tk.Frame(root, bg="#eef2f7", height=30)
         self.status_frame.pack(fill=tk.X, side=tk.BOTTOM)
         self.status_frame.pack_propagate(False)
@@ -771,6 +889,21 @@ class CalculatorApp:
         )
         self.status.pack(fill=tk.BOTH, expand=True)
 
+        self.total_card = ctk.CTkFrame(
+            root, fg_color=ACCENT_SOFT, corner_radius=10
+        )
+        self.total_card.pack(fill=tk.X, side=tk.BOTTOM, padx=12, pady=(8, 10))
+        self.total_label = ctk.CTkLabel(
+            self.total_card,
+            text="",
+            fg_color="transparent",
+            text_color=ACCENT_DARK,
+            font=("Segoe UI", 15, "bold"),
+            anchor="e",
+        )
+        self.total_label.pack(fill=tk.X, padx=14, pady=10)
+        self.total_card.bind("<Configure>", self._adjust_total_label)
+
         self.save_path = os.path.join(
             os.path.dirname(os.path.abspath(__file__)), "formulas.json"
         )
@@ -779,6 +912,145 @@ class CalculatorApp:
         )
         self.load_defs()
         self.load_history()
+
+    # ---- Helpers CustomTkinter (registrados para recolorear por paleta) ----
+    def _ctk_lists(self):
+        for name in (
+            "_accent_buttons",
+            "_secondary_buttons",
+            "_danger_buttons",
+            "_muted_labels",
+            "_fg_labels",
+            "_ctk_entries",
+            "_ctk_combos",
+        ):
+            if not hasattr(self, name):
+                setattr(self, name, [])
+        return self._accent_buttons
+
+    def _ctk_button(self, parent, text, command, kind="accent", width=None, height=36):
+        self._ctk_lists()
+        colors = PALETTES[self.palette_name]
+        if kind == "danger":
+            kwargs = dict(
+                fg_color=DANGER_SOFT,
+                hover_color="#fadadd",
+                text_color="#c50f1f",
+                border_color="#f3b7be",
+                border_width=1,
+            )
+            registry = self._danger_buttons
+        elif kind == "secondary":
+            kwargs = dict(
+                fg_color=colors["surface"],
+                hover_color=colors.get("hover", "#f3f2f1"),
+                text_color=colors["fg"],
+                border_color=colors["border"],
+                border_width=1,
+            )
+            registry = self._secondary_buttons
+        else:
+            kwargs = dict(
+                fg_color=colors["accent"],
+                hover_color=colors["accent_dark"],
+                text_color="#ffffff",
+                border_width=0,
+            )
+            registry = self._accent_buttons
+        button = ctk.CTkButton(
+            parent,
+            text=text,
+            command=command,
+            width=width if width is not None else 140,
+            height=height,
+            corner_radius=8,
+            font=("Segoe UI", 12),
+            **kwargs,
+        )
+        registry.append(button)
+        return button
+
+    def _ctk_entry(self, parent, textvariable=None, height=38, font_size=13, justify="left", width=None):
+        self._ctk_lists()
+        colors = PALETTES[self.palette_name]
+        entry = ctk.CTkEntry(
+            parent,
+            textvariable=textvariable,
+            height=height,
+            width=width if width is not None else 140,
+            corner_radius=8,
+            border_width=1,
+            fg_color=colors["surface"],
+            border_color=colors["border"],
+            text_color=colors["fg"],
+            font=("Segoe UI", font_size),
+            justify=justify,
+        )
+        self._ctk_entries.append(entry)
+        return entry
+
+    def _ctk_combo(self, parent, values, variable, state="normal", width=200, height=34, command=None):
+        self._ctk_lists()
+        colors = PALETTES[self.palette_name]
+        combo = ctk.CTkComboBox(
+            parent,
+            values=list(values),
+            variable=variable,
+            state=state,
+            command=command,
+            width=width,
+            height=height,
+            corner_radius=8,
+            border_width=1,
+            fg_color=colors["surface"],
+            border_color=colors["border"],
+            button_color=colors["surface"],
+            button_hover_color=colors.get("hover", "#f3f2f1"),
+            dropdown_fg_color=colors["surface"],
+            dropdown_text_color=colors["fg"],
+            text_color=colors["fg"],
+            font=("Segoe UI", 12),
+            dropdown_font=("Segoe UI", 12),
+        )
+        self._ctk_combos.append(combo)
+        return combo
+
+    def _muted_label(self, parent, text):
+        self._ctk_lists()
+        label = ctk.CTkLabel(
+            parent,
+            text=text,
+            text_color=PALETTES[self.palette_name]["muted"],
+            font=("Segoe UI", 12),
+        )
+        self._muted_labels.append(label)
+        return label
+
+    def _fg_label(self, parent, text, font=("Segoe UI", 12), **kwargs):
+        self._ctk_lists()
+        label = ctk.CTkLabel(
+            parent,
+            text=text,
+            text_color=PALETTES[self.palette_name]["fg"],
+            font=font,
+            **kwargs,
+        )
+        self._fg_labels.append(label)
+        return label
+
+    def _combo_entry(self):
+        combo = getattr(self, "calc_combo", None)
+        if combo is None:
+            return None
+        return getattr(combo, "_entry", None) or getattr(combo, "entry", None) or combo
+
+    def _combo_cursor_end(self):
+        entry = self._combo_entry()
+        if entry is not None:
+            try:
+                entry.icursor(tk.END)
+            except Exception:
+                pass
 
     def load_defs(self):
         if not os.path.exists(self.save_path):
@@ -836,6 +1108,8 @@ class CalculatorApp:
             "history": self.calc_history,
             "decimals": self.decimals,
             "palette": self.palette_name,
+            "topmost": bool(self.topmost_var.get()),
+            "transparency": int(round(getattr(self, "transparency", 0.0))),
         }
         try:
             with open(self.history_path, "w", encoding="utf-8") as fh:
@@ -862,10 +1136,17 @@ class CalculatorApp:
                 decimals = 2
             self.decimals = max(0, min(10, decimals))
             self.decimals_var.set(str(self.decimals))
-            palette = data.get("palette", "Índigo")
+            palette = data.get("palette", "Windows 11")
             if palette in PALETTES:
                 self.palette_name = palette
                 self.palette_var.set(palette)
+            self.topmost_var.set(bool(data.get("topmost", False)))
+            try:
+                transparency = float(data.get("transparency", 0.0))
+            except (TypeError, ValueError):
+                transparency = 0.0
+            self.transparency = max(0.0, min(80.0, transparency))
+            self.transparency_var.set(self.transparency)
         else:
             entries = data
             self.calc_history = [e["detail"] for e in entries if e.get("kind") == "calc"]
@@ -904,6 +1185,8 @@ class CalculatorApp:
             and isinstance(env[name], (int, float))
         }
         self.apply_palette(persist=False, refresh=False)
+        self.apply_topmost(persist=False)
+        self.apply_transparency(persist=False)
         self._sync_history()
         self.refresh()
 
@@ -949,7 +1232,7 @@ class CalculatorApp:
             messagebox.showerror("Exportar respaldo", str(exc), parent=self.root)
             return
         self.status.config(
-            text=f"Respaldo exportado: {len(self.defs)} fórmula(s).", foreground="green"
+            text=f"Respaldo exportado: {len(self.defs)} fórmula(s).", foreground=SUCCESS
         )
 
     def import_formula_backup(self):
@@ -1016,7 +1299,7 @@ class CalculatorApp:
             self.save_history()
             self.status.config(
                 text=f"Se importaron {len(imported)} fórmula(s) desde el respaldo.",
-                foreground="green",
+                foreground=SUCCESS,
             )
         except (OSError, TypeError, ValueError) as exc:
             self.status.config(text=str(exc), foreground="red")
@@ -1110,7 +1393,7 @@ class CalculatorApp:
             message = f"Se importaron {len(imported)} fórmula(s)."
             if errors:
                 message += f" Se omitieron {len(errors)} fila(s) inválida(s)."
-            self.status.config(text=message, foreground="green")
+            self.status.config(text=message, foreground=SUCCESS)
         except (OSError, ValueError) as exc:
             self.status.config(text=str(exc), foreground="red")
             messagebox.showerror("Importar fórmulas", str(exc), parent=self.root)
@@ -1147,7 +1430,7 @@ class CalculatorApp:
             self.status.config(text=str(exc), foreground="red")
             messagebox.showerror("Descargar plantilla", str(exc), parent=self.root)
             return
-        self.status.config(text=f"Plantilla guardada en: {path}", foreground="green")
+        self.status.config(text=f"Plantilla guardada en: {path}", foreground=SUCCESS)
 
     @staticmethod
     def _normalize_excel_header(value):
@@ -1184,11 +1467,14 @@ class CalculatorApp:
         self.refresh()
         self.save_defs()
         self.save_history()
-        self.status.config(text=f"'{name}' agregada correctamente", foreground="green")
+        self.status.config(text=f"'{name}' agregada correctamente", foreground=SUCCESS)
         return True
 
     def _sync_history(self):
-        self.calc_combo["values"] = list(self.calc_history)
+        try:
+            self.calc_combo.configure(values=list(self.calc_history))
+        except Exception:
+            self.calc_combo["values"] = list(self.calc_history)
 
     def apply_decimals(self, _event=None):
         try:
@@ -1202,10 +1488,151 @@ class CalculatorApp:
         self.save_history()
         return "break"
 
+    def apply_topmost(self, _event=None, persist=True):
+        """Deja la ventana siempre por encima de las demás (o lo quita).
+
+        Es flotante, no modal: no bloquea el trabajo en otros programas.
+        """
+        try:
+            self.root.attributes("-topmost", bool(self.topmost_var.get()))
+        except tk.TclError:
+            pass
+        if persist:
+            self.save_history()
+        return "break"
+
+    def apply_transparency(self, _event=None, persist=True):
+        """Aplica el % de transparencia a la ventana (0% = opaca/normal).
+
+        El alfa es 1 - porcentaje/100; se limita a 80% de transparencia
+        para que la ventana nunca quede completamente invisible.
+        """
+        try:
+            pct = float(self.transparency_var.get())
+        except (AttributeError, TypeError, ValueError):
+            pct = float(getattr(self, "transparency", 0.0))
+        pct = max(0.0, min(80.0, pct))
+        self.transparency = pct
+        label = getattr(self, "transparency_value_label", None)
+        if label is not None:
+            try:
+                label.configure(text=f"{int(round(pct))}%")
+            except Exception:
+                pass
+        try:
+            self.root.attributes("-alpha", 1.0 - pct / 100.0)
+        except tk.TclError:
+            pass
+        if persist:
+            self.save_history()
+        return "break"
+
+    def _adjust_tree_font(self, _event=None):
+        """Achica la fuente de las tablas si la ventana se hace pequena.
+
+        Prioridad: que Debe/Haber/Saldo no queden tapados al achicar la
+        ventana. Tramos por ancho real de la tabla de Resultados.
+        """
+        tree = getattr(self, "res_tree", None)
+        if tree is None:
+            return
+        try:
+            width = tree.winfo_width()
+        except Exception:
+            return
+        if width <= 1:
+            return
+        if width >= 620:
+            size = 11
+        elif width >= 520:
+            size = 10
+        elif width >= 430:
+            size = 9
+        else:
+            size = 8
+        if size != getattr(self, "_tree_font_size", 10):
+            self._tree_font_size = size
+            try:
+                ttk.Style(self.root).configure("Treeview", font=("Segoe UI", size))
+            except Exception:
+                pass
+
+    def _adjust_total_label(self, _event=None):
+        """Que los totales Debe/Haber/Saldo nunca queden cortados.
+
+        Achica la fuente por tramos de ancho y, si aun no entra, ajusta
+        el wrap al ancho real de la tarjeta (puede ocupar dos lineas).
+        """
+        card = getattr(self, "total_card", None)
+        label = getattr(self, "total_label", None)
+        if card is None or label is None:
+            return
+        try:
+            width = card.winfo_width()
+        except Exception:
+            return
+        if width <= 1 or width == getattr(self, "_total_width", 0):
+            return
+        self._total_width = width
+        if width >= 560:
+            size = 15
+        elif width >= 440:
+            size = 13
+        else:
+            size = 11
+        try:
+            if size != getattr(self, "_total_font_size", 15):
+                self._total_font_size = size
+                label.configure(font=("Segoe UI", size, "bold"))
+            label.configure(wraplength=max(200, width - 28))
+        except Exception:
+            pass
+
+    def copy_row_amount(self, event=None):
+        """Copia el monto resultante (Saldo) de la fila clickeada."""
+        if event is None:
+            return
+        try:
+            if self.res_tree.identify_column(event.x) != "#5":
+                return
+            row_id = self.res_tree.identify_row(event.y)
+            if not row_id:
+                return
+            _detail, value = self.rows[int(row_id)]
+        except Exception:
+            return
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            text = str(value)
+        else:
+            # Mismo redondeo visible, sin separadores de miles.
+            text = f"{value:.{self.decimals}f}"
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(text)
+            self.root.update()
+        except tk.TclError:
+            return "break"
+        self.status.config(text=f"Copiado: {text}", foreground=SUCCESS)
+        return "break"
+
+    def _copy_cursor(self, event=None):
+        if event is None:
+            return
+        try:
+            over_copy = self.res_tree.identify_column(event.x) == "#5" and bool(
+                self.res_tree.identify_row(event.y)
+            )
+            self.res_tree.configure(cursor="hand2" if over_copy else "")
+        except Exception:
+            pass
+
     def apply_palette(self, _event=None, persist=True, refresh=True):
+        # CTkComboBox pasa el valor elegido como primer argumento.
+        if isinstance(_event, str) and _event in PALETTES:
+            self.palette_var.set(_event)
         name = self.palette_var.get()
         if name not in PALETTES:
-            name = "Índigo"
+            name = "Windows 11"
             self.palette_var.set(name)
         self.palette_name = name
         colors = PALETTES[name]
@@ -1224,12 +1651,12 @@ class CalculatorApp:
         style.map(
             "TNotebook.Tab",
             background=[("selected", colors["surface"])],
-            foreground=[("selected", colors["accent"])],
+            foreground=[("selected", colors.get("accent_light", colors["accent"]))],
         )
         style.configure("TLabel", background=colors["bg"], foreground=colors["fg"])
         style.configure("Muted.TLabel", foreground=colors["muted"])
-        style.configure("HeaderTitle.TLabel", background=colors["accent"])
-        style.configure("HeaderSub.TLabel", background=colors["accent"], foreground=colors["header_sub"])
+        style.configure("HeaderTitle.TLabel", background=colors["bg"], foreground=colors["fg"])
+        style.configure("HeaderSub.TLabel", background=colors["bg"], foreground=colors["muted"])
         style.configure(
             "Calc.TEntry",
             fieldbackground=colors["surface"],
@@ -1270,6 +1697,10 @@ class CalculatorApp:
             foreground=colors["fg"],
             bordercolor=colors["border"],
         )
+        style.map(
+            "Secondary.TButton",
+            background=[("active", colors.get("hover", "#f3f2f1"))],
+        )
         style.configure(
             "Treeview",
             background=colors["surface"],
@@ -1286,10 +1717,120 @@ class CalculatorApp:
             background=[("selected", colors["accent"])],
             foreground=[("selected", "#ffffff")],
         )
-        self.root.configure(bg=colors["bg"])
-        self.header.configure(bg=colors["accent"])
-        self.total_card.configure(bg=colors["accent_soft"])
-        self.total_label.configure(bg=colors["accent_soft"], fg=colors["accent_dark"])
+        try:
+            self.root.configure(fg_color=colors["bg"])
+        except Exception:
+            self.root.configure(bg=colors["bg"])
+        try:
+            self.header.configure(fg_color=colors["bg"])
+        except Exception:
+            self.header.configure(bg=colors["bg"])
+        topmost_check = getattr(self, "topmost_check", None)
+        if topmost_check is not None:
+            try:
+                topmost_check.configure(
+                    fg_color=colors["accent"],
+                    hover_color=colors["accent_dark"],
+                    border_color=colors["border"],
+                    text_color=colors["fg"],
+                    checkmark_color="#ffffff",
+                )
+            except Exception:
+                topmost_check.configure(
+                    bg=colors["bg"],
+                    fg=colors["fg"],
+                    activebackground=colors["bg"],
+                    activeforeground=colors["fg"],
+                    selectcolor=colors["surface"],
+                )
+        try:
+            self.total_card.configure(fg_color=colors["accent_soft"])
+        except Exception:
+            self.total_card.configure(bg=colors["accent_soft"])
+        try:
+            self.total_label.configure(
+                fg_color="transparent",
+                text_color=colors.get("accent_light", colors["accent_dark"]),
+            )
+        except Exception:
+            self.total_label.configure(
+                bg=colors["accent_soft"],
+                fg=colors.get("accent_light", colors["accent_dark"]),
+            )
+        # Recolorear los controles CustomTkinter registrados.
+        for button in getattr(self, "_accent_buttons", []):
+            try:
+                button.configure(
+                    fg_color=colors["accent"], hover_color=colors["accent_dark"]
+                )
+            except Exception:
+                pass
+        for button in getattr(self, "_secondary_buttons", []):
+            try:
+                button.configure(
+                    fg_color=colors["surface"],
+                    hover_color=colors.get("hover", "#f3f2f1"),
+                    text_color=colors["fg"],
+                    border_color=colors["border"],
+                )
+            except Exception:
+                pass
+        for label in getattr(self, "_muted_labels", []):
+            try:
+                label.configure(text_color=colors["muted"])
+            except Exception:
+                pass
+        for label in getattr(self, "_fg_labels", []):
+            try:
+                label.configure(text_color=colors["fg"])
+            except Exception:
+                pass
+        for entry in getattr(self, "_ctk_entries", []):
+            try:
+                entry.configure(
+                    fg_color=colors["surface"],
+                    border_color=colors["border"],
+                    text_color=colors["fg"],
+                )
+            except Exception:
+                pass
+        for combo in getattr(self, "_ctk_combos", []):
+            try:
+                combo.configure(
+                    fg_color=colors["surface"],
+                    border_color=colors["border"],
+                    button_color=colors["surface"],
+                    button_hover_color=colors.get("hover", "#f3f2f1"),
+                    dropdown_fg_color=colors["surface"],
+                    dropdown_text_color=colors["fg"],
+                    text_color=colors["fg"],
+                )
+            except Exception:
+                pass
+        slider = getattr(self, "transparency_scale", None)
+        if slider is not None:
+            try:
+                slider.configure(
+                    progress_color=colors["accent"],
+                    button_color=colors["accent"],
+                    button_hover_color=colors["accent_dark"],
+                    fg_color=colors["border"],
+                )
+            except Exception:
+                pass
+        notebook = getattr(self, "notebook", None)
+        if notebook is not None:
+            try:
+                notebook.configure(
+                    segmented_button_fg_color=colors["surface"],
+                    segmented_button_selected_color=colors["accent"],
+                    segmented_button_selected_hover_color=colors["accent_dark"],
+                    segmented_button_unselected_color=colors["surface"],
+                    segmented_button_unselected_hover_color=colors.get("hover", "#f3f2f1"),
+                    text_color=colors["fg"],
+                )
+            except Exception:
+                pass
         self.status_frame.configure(bg=colors["status_bg"])
         self.status.configure(bg=colors["status_bg"], fg=colors["fg"])
         self.res_tree.tag_configure("odd", background=colors["odd"])
@@ -1304,8 +1845,13 @@ class CalculatorApp:
 
     def _fill_history(self, text):
         self.calc_text.set(text)
-        self.calc_combo.icursor(tk.END)
-        self.calc_combo.selection_range(0, tk.END)
+        entry = self._combo_entry()
+        if entry is not None:
+            try:
+                entry.icursor(tk.END)
+                entry.selection_range(0, tk.END)
+            except Exception:
+                pass
 
     def _history_next(self):
         """Flecha abajo: recupera los valores calculados en orden cronológico."""
@@ -1341,7 +1887,11 @@ class CalculatorApp:
             self._fill_history(self.calc_history[self.history_idx])
 
     def open_formula_search(self, _event=None):
-        if self.notebook.select() != str(self.results_tab):
+        try:
+            current_tab = self.notebook.get()
+        except Exception:
+            current_tab = "Resultados" if self.notebook.select() == str(self.results_tab) else ""
+        if current_tab != "Resultados":
             return "break"
         if self.formula_search_window is not None:
             try:
@@ -1350,7 +1900,7 @@ class CalculatorApp:
             except tk.TclError:
                 self.formula_search_window = None
 
-        window = tk.Toplevel(self.root)
+        window = ctk.CTkToplevel(self.root)
         self.formula_search_window = window
         window.title("Buscar fórmula")
         window.geometry("620x420")
@@ -1358,20 +1908,19 @@ class CalculatorApp:
         window.transient(self.root)
         window.protocol("WM_DELETE_WINDOW", self.close_formula_search)
 
-        body = ttk.Frame(window, padding=14)
-        body.pack(fill=tk.BOTH, expand=True)
-        ttk.Label(body, text="Buscar fórmula", style="Section.TLabel").pack(anchor=tk.W)
-        ttk.Label(
+        body = ctk.CTkFrame(window, fg_color="transparent")
+        body.pack(fill=tk.BOTH, expand=True, padx=14, pady=14)
+        self._fg_label(body, "Buscar fórmula", font=("Segoe UI", 16, "bold")).pack(anchor=tk.W)
+        self._muted_label(
             body,
-            text="Escribí un nombre o parte de la fórmula. Enter inserta la fórmula en Calcular.",
-            style="Muted.TLabel",
+            "Escribí un nombre o parte de la fórmula. Enter inserta la fórmula en Calcular.",
         ).pack(anchor=tk.W, pady=(4, 8))
 
         query = tk.StringVar()
-        search_entry = ttk.Entry(body, textvariable=query, style="Calc.TEntry")
+        search_entry = self._ctk_entry(body, textvariable=query, height=38, font_size=14)
         search_entry.pack(fill=tk.X, pady=(0, 10))
 
-        tree_body = ttk.Frame(body)
+        tree_body = ctk.CTkFrame(body, fg_color="transparent")
         tree_body.pack(fill=tk.BOTH, expand=True)
         tree = ttk.Treeview(
             tree_body,
@@ -1387,8 +1936,9 @@ class CalculatorApp:
         tree.configure(yscrollcommand=scroll.set)
         tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         scroll.pack(side=tk.RIGHT, fill=tk.Y)
-        tree.tag_configure("odd", background="#f8fafc")
-        tree.tag_configure("even", background=SURFACE)
+        search_colors = PALETTES[self.palette_name]
+        tree.tag_configure("odd", background=search_colors["odd"])
+        tree.tag_configure("even", background=search_colors["even"])
 
         names = list(self.defs)
 
@@ -1444,7 +1994,7 @@ class CalculatorApp:
             self.calc_text.set(name)
             self.history_idx = -1
             self.calc_combo.focus_set()
-            self.calc_combo.icursor(tk.END)
+            self._combo_cursor_end()
             self.close_formula_search()
             return "break"
 
@@ -1476,7 +2026,7 @@ class CalculatorApp:
             except tk.TclError:
                 self.parameter_window = None
 
-        window = tk.Toplevel(self.root)
+        window = ctk.CTkToplevel(self.root)
         self.parameter_window = window
         window.title(f"Parámetros de {name}")
         window.geometry("420x280")
@@ -1484,51 +2034,50 @@ class CalculatorApp:
         window.transient(self.root)
         window.protocol("WM_DELETE_WINDOW", self.close_parameter_form)
 
-        body = ttk.Frame(window, padding=14)
-        body.pack(fill=tk.BOTH, expand=True)
-        ttk.Label(
+        body = ctk.CTkFrame(window, fg_color="transparent")
+        body.pack(fill=tk.BOTH, expand=True, padx=14, pady=14)
+        self._fg_label(
             body,
-            text=f"Cargar datos para {name}",
-            style="Section.TLabel",
+            f"Cargar datos para {name}",
+            font=("Segoe UI", 16, "bold"),
         ).pack(anchor=tk.W)
-        ttk.Label(
+        self._muted_label(
             body,
-            text="Completá todos los parámetros para ejecutar el cálculo.",
-            style="Muted.TLabel",
+            "Completá todos los parámetros para ejecutar el cálculo.",
         ).pack(anchor=tk.W, pady=(4, 12))
 
         values = {}
         first_entry = None
         for param in params:
-            row = ttk.Frame(body)
+            row = ctk.CTkFrame(body, fg_color="transparent")
             row.pack(fill=tk.X, pady=3)
-            ttk.Label(row, text=f"{param}:", width=16).pack(side=tk.LEFT)
+            self._fg_label(row, f"{param}:").pack(side=tk.LEFT, padx=(0, 8))
             value = tk.StringVar()
             values[param] = value
-            entry = ttk.Entry(row, textvariable=value, style="Calc.TEntry")
+            entry = self._ctk_entry(row, textvariable=value, height=36, font_size=14)
             entry.pack(side=tk.LEFT, fill=tk.X, expand=True)
             if first_entry is None:
                 first_entry = entry
 
-        error_label = ttk.Label(body, text="", foreground=DANGER)
+        error_label = ctk.CTkLabel(body, text="", text_color=DANGER)
         error_label.pack(anchor=tk.W, pady=(6, 0))
 
         def submit(_event=None):
             raw_values = [values[param].get().strip() for param in params]
             if any(not value for value in raw_values):
-                error_label.config(text="Completá todos los parámetros.")
+                error_label.configure(text="Completá todos los parámetros.")
                 return "break"
             try:
                 env, _missing = compute_all(self.defs)
                 args = [eval_formula(value, env) for value in raw_values]
             except (ValueError, NameError, ZeroDivisionError, TypeError) as exc:
-                error_label.config(text=str(exc))
+                error_label.configure(text=str(exc))
                 return "break"
             except OverflowError:
-                error_label.config(text="Error: resultado demasiado grande")
+                error_label.configure(text="Error: resultado demasiado grande")
                 return "break"
             if not all(isinstance(value, (int, float)) for value in args):
-                error_label.config(text="Cada parámetro debe devolver un número.")
+                error_label.configure(text="Cada parámetro debe devolver un número.")
                 return "break"
             expression = f"{name}({', '.join(raw_values)})"
             self.close_parameter_form()
@@ -1538,7 +2087,7 @@ class CalculatorApp:
             self.root.after(50, self._focus_calc)
             return "break"
 
-        ttk.Button(body, text="Calcular", style="Accent.TButton", command=submit).pack(
+        self._ctk_button(body, "Calcular", submit, width=120, height=38).pack(
             anchor=tk.E, pady=(12, 0)
         )
         window.bind("<Return>", submit)
@@ -1560,7 +2109,7 @@ class CalculatorApp:
         try:
             self.root.focus_force()
             self.calc_combo.focus_force()
-            self.calc_combo.icursor(tk.END)
+            self._combo_cursor_end()
         except tk.TclError:
             pass
 
@@ -1590,7 +2139,7 @@ class CalculatorApp:
             self.calc_text.set("")
             self.refresh()
             self.save_history()
-            self.status.config(text=f"= {format_number(value, self.decimals)}", foreground="green")
+            self.status.config(text=f"= {format_number(value, self.decimals)}", foreground=SUCCESS)
         else:
             self.status.config(text="Error: la expresión no devuelve un número", foreground="red")
 
@@ -1637,24 +2186,38 @@ class CalculatorApp:
         for item in self.res_tree.get_children():
             self.res_tree.delete(item)
         if not self.defs and not self.rows:
-            self.total_label.config(text="")
+            self.total_label.configure(text="")
             self.status.config(text="", foreground=PALETTES[self.palette_name]["fg"])
             return
         try:
             env, missing = compute_all(self.defs)
         except (ValueError, NameError, ZeroDivisionError, TypeError) as exc:
-            self.total_label.config(text="")
+            self.total_label.configure(text="")
             self.status.config(text=str(exc), foreground="red")
             return
         except OverflowError:
-            self.total_label.config(text="")
+            self.total_label.configure(text="")
             self.status.config(text="Error: resultado demasiado grande", foreground="red")
             return
-        for idx, (name, formula) in enumerate(self.defs.items()):
+        def_entries = list(self.defs.items())
+        query = self.def_search_var.get().strip().casefold()
+        if query:
+            def_entries = [
+                (name, formula)
+                for name, formula in def_entries
+                if query in name.casefold()
+            ]
+        sort_mode = self.def_sort_var.get()
+        if sort_mode == "Nombre A → Z":
+            def_entries.sort(key=lambda item: item[0].casefold())
+        elif sort_mode == "Nombre Z → A":
+            def_entries.sort(key=lambda item: item[0].casefold(), reverse=True)
+        for idx, (name, formula) in enumerate(def_entries):
             tag = "odd" if idx % 2 else "even"
             self.def_tree.insert(
                 "", tk.END, values=(display_formula(name, formula),), tags=(tag,)
             )
+        for name, formula in self.defs.items():
             if name in self.hidden_defs:
                 if name in self.row_names:
                     row_id = self.row_names.pop(name)
@@ -1676,11 +2239,28 @@ class CalculatorApp:
         for idx, row_id in enumerate(ordered_ids):
             detail, value = self.rows[row_id]
             tag = "odd" if idx % 2 else "even"
+            debe, haber, saldo = split_debe_haber_saldo(value, self.decimals)
             self.res_tree.insert(
-                "", tk.END, values=(detail, format_number(value, self.decimals)), tags=(tag,)
+                "",
+                tk.END,
+                iid=str(row_id),
+                values=(detail, debe, haber, saldo, "⧉"),
+                tags=(tag,),
             )
-        total = sum(value for _detail, value in self.rows.values())
-        self.total_label.config(text=f"Total: {format_number(total, self.decimals)}")
+        total_debe = sum(
+            value for _detail, value in self.rows.values() if value > 0
+        )
+        total_haber = sum(
+            -value for _detail, value in self.rows.values() if value < 0
+        )
+        total_saldo = total_debe - total_haber
+        self.total_label.configure(
+            text=(
+                f"Debe: {format_number(total_debe, self.decimals)}"
+                f"   |   Haber: {format_number(total_haber, self.decimals)}"
+                f"   |   Saldo: {format_number(total_saldo, self.decimals)}"
+            )
+        )
         if missing:
             first = next(iter(missing))
             deps = missing[first]
@@ -1688,6 +2268,33 @@ class CalculatorApp:
             self.status.config(text=msg, foreground="orange")
         else:
             self.status.config(text="", foreground=PALETTES[self.palette_name]["fg"])
+
+    def delete_selected_rows(self, _event=None):
+        """Elimina las filas seleccionadas de la tabla de resultados."""
+        try:
+            selected = self.res_tree.selection()
+        except Exception:
+            selected = ()
+        if not selected:
+            return "break"
+        selected_ids = set()
+        for item in selected:
+            try:
+                selected_ids.add(int(item))
+            except (TypeError, ValueError):
+                pass
+        if not selected_ids:
+            return "break"
+        for row_id in selected_ids:
+            self.rows.pop(row_id, None)
+            self.amount_ids = [rid for rid in self.amount_ids if rid != row_id]
+            for name, rid in list(self.row_names.items()):
+                if rid == row_id:
+                    self.row_names.pop(name, None)
+                    self.hidden_defs.add(name)
+        self.refresh()
+        self.save_history()
+        return "break"
 
     def clear_amounts(self):
         for row_id in self.amount_ids:
@@ -1702,7 +2309,19 @@ class CalculatorApp:
 
 
 def main():
-    root = tk.Tk()
+    if ctk is None:
+        root = tk.Tk()
+        root.withdraw()
+        messagebox.showerror(
+            "Falta CustomTkinter",
+            "Se necesita el paquete 'customtkinter' para mostrar la interfaz.\n"
+            "Instalalo con: pip install customtkinter",
+        )
+        root.destroy()
+        return
+    ctk.set_appearance_mode("light")
+    ctk.set_default_color_theme("blue")
+    root = ctk.CTk()
     app = CalculatorApp(root)
     root.mainloop()
 

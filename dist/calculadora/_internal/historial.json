@@ -1,15 +1,483 @@
 {
   "entries": [
     {
-      "id": 0,
-      "detail": "cc02012025 * 1000",
-      "value": 7845650.0,
+      "id": 7,
+      "detail": "38660026*2",
+      "value": 77320052.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 8,
+      "detail": "cc31122025*2400",
+      "value": 15773904.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 9,
+      "detail": "cc31122024 = 7812.22",
+      "value": 7812.22,
+      "kind": "def",
+      "name": "cc31122024"
+    },
+    {
+      "id": 10,
+      "detail": "cv31122024 = 7843.41",
+      "value": 7843.41,
+      "kind": "def",
+      "name": "cv31122024"
+    },
+    {
+      "id": 11,
+      "detail": "cc31122024*2400",
+      "value": 18749328.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 12,
+      "detail": "cc31012025*2400",
+      "value": 18890712.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 13,
+      "detail": "cc31012025*2400",
+      "value": 18890712.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 14,
+      "detail": "7871.13*2400",
+      "value": 18890712.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 15,
+      "detail": "cc31122024*2400",
+      "value": 18749328.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 16,
+      "detail": "cc31012025*2400",
+      "value": 18890712.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 17,
+      "detail": "10000*cc31122024",
+      "value": 78122200.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 18,
+      "detail": "cc31122024*10000",
+      "value": 78122200.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 19,
+      "detail": "800*cc31122024 - (13249661)",
+      "value": -6999885.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 20,
+      "detail": "(800*cc31122024) - (800*6506.53)",
+      "value": 1044552.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 21,
+      "detail": "3200*cc31122024",
+      "value": 24999104.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 22,
+      "detail": "833333*9",
+      "value": 7499997.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 23,
+      "detail": "(100000*cc31012026)-650653000",
+      "value": 13566000.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 24,
+      "detail": "(100000*cc31012026)-(100000*cc28022026)",
+      "value": 19189000.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 25,
+      "detail": "cc31012026",
+      "value": 6642.19,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 26,
+      "detail": "cc28022026",
+      "value": 6450.3,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 27,
+      "detail": "(100000*cc31012026)-(100000*cc28022026)",
+      "value": 19189000.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 28,
+      "detail": "(100000*cc31032026)-(100000*cc28022026)",
+      "value": 3034000.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 29,
+      "detail": "(65065300)-(10000*cc31012026)",
+      "value": -1356599.9999999925,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 30,
+      "detail": "(10000*cc31012026)-(10000*cc28022026)",
+      "value": 1918899.9999999925,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 31,
+      "detail": "(10000*cc28022026)-(10000*cc31032026)",
+      "value": -303400.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 32,
+      "detail": "(10000*cc31032026)",
+      "value": 64806400.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 33,
+      "detail": "35532650+35532650",
+      "value": 71065300.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 34,
+      "detail": "32532650*2",
+      "value": 65065300.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 35,
+      "detail": "32532650*2",
+      "value": 65065300.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 36,
+      "detail": "cc31012026 * 1000",
+      "value": 6642190.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 37,
+      "detail": "cc31032026 * 1000",
+      "value": 6480640.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 38,
+      "detail": "cce31032026 = 7468.29",
+      "value": 7468.29,
+      "kind": "def",
+      "name": "cce31032026"
+    },
+    {
+      "id": 39,
+      "detail": "cce31032026 * 1000",
+      "value": 7468290.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 40,
+      "detail": "(7728.55) * 100 - (7900.88 * 100)",
+      "value": -17233.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 41,
+      "detail": "(7728.55) * 100",
+      "value": 772855.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 42,
+      "detail": "7900.88 * 100",
+      "value": 790088.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 43,
+      "detail": "790088-772855",
+      "value": 17233.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 44,
+      "detail": "cce31032026 * 1000",
+      "value": 7468290.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 45,
+      "detail": "cce31032026 * 100",
+      "value": 746829.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 46,
+      "detail": "cce31032026 * 1000",
+      "value": 7468290.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 47,
+      "detail": "iva_diferenciado5(100000000)",
+      "value": 98950000.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 48,
+      "detail": "monto = 100000000",
+      "value": 100000000.0,
+      "kind": "def",
+      "name": "monto"
+    },
+    {
+      "id": 49,
+      "detail": "monto * (30%*5%)",
+      "value": 1500000.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 50,
+      "detail": "monto / (30%*5%)",
+      "value": 6666666666.666667,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 51,
+      "detail": "monto / (30%*5% *70%)",
+      "value": 9523809523.809525,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 52,
+      "detail": "monto / (30%*5%)*70%",
+      "value": 4666666666.666667,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 53,
+      "detail": "30%*5%",
+      "value": 0.015,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 54,
+      "detail": "monto / ((30%*5%)+1)*70%",
+      "value": 68965517.24137932,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 55,
+      "detail": "exenta_iva_diferenciado5(100000000)",
+      "value": 68965517.24137932,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 56,
+      "detail": "gravada_iva_diferenciado5(100000000)",
+      "value": 5751513.866308525,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 57,
+      "detail": "exenta_iva_diferenciado5(10000000000)",
+      "value": 6896551724.137932,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 58,
+      "detail": "exenta_iva_diferenciado5(1000000000)",
+      "value": 689655172.4137931,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 59,
+      "detail": "exenta_iva_diferenciado5(100000000)",
+      "value": 68965517.24137932,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 60,
+      "detail": "1000000000 - exenta_iva_diferenciado5(100000000)",
+      "value": 931034482.7586207,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 61,
+      "detail": "100000000 - exenta_iva_diferenciado5(100000000)",
+      "value": 31034482.75862068,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 62,
+      "detail": "exenta_iva_diferenciado10(100000000)",
+      "value": 67961165.04854368,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 63,
+      "detail": "exenta_iva_diferenciado10(100000000) - 100000000",
+      "value": -32038834.951456323,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 64,
+      "detail": "gravada10(32038834)",
+      "value": 29126212.727272727,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 65,
+      "detail": "iva10(32038834)",
+      "value": 2912621.272727273,
       "kind": "calc",
       "name": null
     }
   ],
   "history": [
-    "cc02012025 * 1000"
+    "definir_precio_sobre_porcentaje(32000, 30)",
+    "gravada10(41600)",
+    "120000+291200+36400",
+    "447600/11",
+    "-5555",
+    "280000/6388.65",
+    "32000/1.1",
+    "38660026*2",
+    "cc31122025*2400",
+    "cc31122024*2400",
+    "cc31012025*2400",
+    "cc31012025*2400",
+    "7871.13*2400",
+    "cc31122024*2400",
+    "cc31012025*2400",
+    "10000*cc31122024",
+    "cc31122024*10000",
+    "800*cc31122024 - (13249661)",
+    "(800*cc31122024) - (800*6506.53)",
+    "3200*cc31122024",
+    "833333*9",
+    "(100000*cc31012026)-650653000",
+    "(100000*cc31012026)-(100000*cc28022026)",
+    "cc31012026",
+    "cc28022026",
+    "(100000*cc31012026)-(100000*cc28022026)",
+    "(100000*cc31032026)-(100000*cc28022026)",
+    "(65065300)-(10000*cc31012026)",
+    "(10000*cc31012026)-(10000*cc28022026)",
+    "(10000*cc28022026)-(10000*cc31032026)",
+    "(10000*cc31032026)",
+    "35532650+35532650",
+    "32532650*2",
+    "32532650*2",
+    "cc31012026 * 1000",
+    "cc31032026 * 1000",
+    "cce31032026 * 1000",
+    "(7728.55) * 100 - (7900.88 * 100)",
+    "(7728.55) * 100",
+    "7900.88 * 100",
+    "790088-772855",
+    "cce31032026 * 1000",
+    "cce31032026 * 100",
+    "cce31032026 * 1000",
+    "iva_diferenciado5(100000000)",
+    "monto = 100000000",
+    "monto * (30%*5%)",
+    "monto / (30%*5%)",
+    "monto / (30%*5% *70%)",
+    "monto / (30%*5%)*70%",
+    "30%*5%",
+    "monto / ((30%*5%)+1)*70%",
+    "exenta_iva_diferenciado5(100000000)",
+    "gravada_iva_diferenciado5(100000000)",
+    "exenta_iva_diferenciado5(10000000000)",
+    "exenta_iva_diferenciado5(1000000000)",
+    "exenta_iva_diferenciado5(100000000)",
+    "1000000000 - exenta_iva_diferenciado5(100000000)",
+    "100000000 - exenta_iva_diferenciado5(100000000)",
+    "exenta_iva_diferenciado10(100000000)",
+    "exenta_iva_diferenciado10(100000000) - 100000000",
+    "gravada10(32038834)",
+    "iva10(32038834)"
   ],
   "decimals": 2,
   "palette": "Azul"
