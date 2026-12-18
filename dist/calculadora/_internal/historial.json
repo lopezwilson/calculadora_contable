@@ -1,484 +1,8174 @@
 {
   "entries": [
     {
-      "id": 7,
-      "detail": "38660026*2",
-      "value": 77320052.0,
+      "id": 1,
+      "detail": "iva10",
+      "value": 11.0,
       "kind": "calc",
       "name": null
+    },
+    {
+      "id": 2,
+      "detail": "a = 5",
+      "value": 5.0,
+      "kind": "def",
+      "name": "a"
+    },
+    {
+      "id": 3,
+      "detail": "b = 6",
+      "value": 6.0,
+      "kind": "def",
+      "name": "b"
+    },
+    {
+      "id": 4,
+      "detail": "c = 3",
+      "value": 3.0,
+      "kind": "def",
+      "name": "c"
+    },
+    {
+      "id": 5,
+      "detail": "aa = 3",
+      "value": 3.0,
+      "kind": "def",
+      "name": "aa"
+    },
+    {
+      "id": 6,
+      "detail": "salminimo = 3044000",
+      "value": 3044000.0,
+      "kind": "def",
+      "name": "salminimo"
+    },
+    {
+      "id": 7,
+      "detail": "cc02012025 = 7845.65",
+      "value": 7845.65,
+      "kind": "def",
+      "name": "cc02012025"
     },
     {
       "id": 8,
-      "detail": "cc31122025*2400",
-      "value": 15773904.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc03012025 = 7907.35",
+      "value": 7907.35,
+      "kind": "def",
+      "name": "cc03012025"
     },
     {
       "id": 9,
-      "detail": "cc31122024 = 7812.22",
+      "detail": "cc01012025 = 7812.22",
       "value": 7812.22,
       "kind": "def",
-      "name": "cc31122024"
+      "name": "cc01012025"
     },
     {
       "id": 10,
-      "detail": "cv31122024 = 7843.41",
-      "value": 7843.41,
+      "detail": "cc06012025 = 7909.15",
+      "value": 7909.15,
       "kind": "def",
-      "name": "cv31122024"
+      "name": "cc06012025"
     },
     {
       "id": 11,
-      "detail": "cc31122024*2400",
-      "value": 18749328.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc07012025 = 7886.24",
+      "value": 7886.24,
+      "kind": "def",
+      "name": "cc07012025"
     },
     {
       "id": 12,
-      "detail": "cc31012025*2400",
-      "value": 18890712.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc04012025 = 7907.35",
+      "value": 7907.35,
+      "kind": "def",
+      "name": "cc04012025"
     },
     {
       "id": 13,
-      "detail": "cc31012025*2400",
-      "value": 18890712.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc05012025 = 7907.35",
+      "value": 7907.35,
+      "kind": "def",
+      "name": "cc05012025"
     },
     {
       "id": 14,
-      "detail": "7871.13*2400",
-      "value": 18890712.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc09012025 = 7865.27",
+      "value": 7865.27,
+      "kind": "def",
+      "name": "cc09012025"
     },
     {
       "id": 15,
-      "detail": "cc31122024*2400",
-      "value": 18749328.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc10012025 = 7875.45",
+      "value": 7875.45,
+      "kind": "def",
+      "name": "cc10012025"
     },
     {
       "id": 16,
-      "detail": "cc31012025*2400",
-      "value": 18890712.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc08012025 = 7841.67",
+      "value": 7841.67,
+      "kind": "def",
+      "name": "cc08012025"
     },
     {
       "id": 17,
-      "detail": "10000*cc31122024",
-      "value": 78122200.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc13012025 = 7879.1",
+      "value": 7879.1,
+      "kind": "def",
+      "name": "cc13012025"
     },
     {
       "id": 18,
-      "detail": "cc31122024*10000",
-      "value": 78122200.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc11012025 = 7875.45",
+      "value": 7875.45,
+      "kind": "def",
+      "name": "cc11012025"
     },
     {
       "id": 19,
-      "detail": "800*cc31122024 - (13249661)",
-      "value": -6999885.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc12012025 = 7875.45",
+      "value": 7875.45,
+      "kind": "def",
+      "name": "cc12012025"
     },
     {
       "id": 20,
-      "detail": "(800*cc31122024) - (800*6506.53)",
-      "value": 1044552.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc15012025 = 7872.6",
+      "value": 7872.6,
+      "kind": "def",
+      "name": "cc15012025"
     },
     {
       "id": 21,
-      "detail": "3200*cc31122024",
-      "value": 24999104.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc16012025 = 7878.43",
+      "value": 7878.43,
+      "kind": "def",
+      "name": "cc16012025"
     },
     {
       "id": 22,
-      "detail": "833333*9",
-      "value": 7499997.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc17012025 = 7915.4",
+      "value": 7915.4,
+      "kind": "def",
+      "name": "cc17012025"
     },
     {
       "id": 23,
-      "detail": "(100000*cc31012026)-650653000",
-      "value": 13566000.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc14012025 = 7880.69",
+      "value": 7880.69,
+      "kind": "def",
+      "name": "cc14012025"
     },
     {
       "id": 24,
-      "detail": "(100000*cc31012026)-(100000*cc28022026)",
-      "value": 19189000.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc20012025 = 7904.32",
+      "value": 7904.32,
+      "kind": "def",
+      "name": "cc20012025"
     },
     {
       "id": 25,
-      "detail": "cc31012026",
-      "value": 6642.19,
-      "kind": "calc",
-      "name": null
+      "detail": "cc21012025 = 7903.63",
+      "value": 7903.63,
+      "kind": "def",
+      "name": "cc21012025"
     },
     {
       "id": 26,
-      "detail": "cc28022026",
-      "value": 6450.3,
-      "kind": "calc",
-      "name": null
+      "detail": "cc22012025 = 7910.63",
+      "value": 7910.63,
+      "kind": "def",
+      "name": "cc22012025"
     },
     {
       "id": 27,
-      "detail": "(100000*cc31012026)-(100000*cc28022026)",
-      "value": 19189000.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc23012025 = 7910.14",
+      "value": 7910.14,
+      "kind": "def",
+      "name": "cc23012025"
     },
     {
       "id": 28,
-      "detail": "(100000*cc31032026)-(100000*cc28022026)",
-      "value": 3034000.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc24012025 = 7899.25",
+      "value": 7899.25,
+      "kind": "def",
+      "name": "cc24012025"
     },
     {
       "id": 29,
-      "detail": "(65065300)-(10000*cc31012026)",
-      "value": -1356599.9999999925,
-      "kind": "calc",
-      "name": null
+      "detail": "cc18012025 = 7915.4",
+      "value": 7915.4,
+      "kind": "def",
+      "name": "cc18012025"
     },
     {
       "id": 30,
-      "detail": "(10000*cc31012026)-(10000*cc28022026)",
-      "value": 1918899.9999999925,
-      "kind": "calc",
-      "name": null
+      "detail": "cc19012025 = 7915.4",
+      "value": 7915.4,
+      "kind": "def",
+      "name": "cc19012025"
     },
     {
       "id": 31,
-      "detail": "(10000*cc28022026)-(10000*cc31032026)",
-      "value": -303400.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc26012025 = 7899.25",
+      "value": 7899.25,
+      "kind": "def",
+      "name": "cc26012025"
     },
     {
       "id": 32,
-      "detail": "(10000*cc31032026)",
-      "value": 64806400.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc27012025 = 7897.94",
+      "value": 7897.94,
+      "kind": "def",
+      "name": "cc27012025"
     },
     {
       "id": 33,
-      "detail": "35532650+35532650",
-      "value": 71065300.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc28012025 = 7883.24",
+      "value": 7883.24,
+      "kind": "def",
+      "name": "cc28012025"
     },
     {
       "id": 34,
-      "detail": "32532650*2",
-      "value": 65065300.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc29012025 = 7885.35",
+      "value": 7885.35,
+      "kind": "def",
+      "name": "cc29012025"
     },
     {
       "id": 35,
-      "detail": "32532650*2",
-      "value": 65065300.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc30012025 = 7878.81",
+      "value": 7878.81,
+      "kind": "def",
+      "name": "cc30012025"
     },
     {
       "id": 36,
-      "detail": "cc31012026 * 1000",
-      "value": 6642190.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc31012025 = 7871.13",
+      "value": 7871.13,
+      "kind": "def",
+      "name": "cc31012025"
     },
     {
       "id": 37,
-      "detail": "cc31032026 * 1000",
-      "value": 6480640.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc25012025 = 7899.25",
+      "value": 7899.25,
+      "kind": "def",
+      "name": "cc25012025"
     },
     {
       "id": 38,
-      "detail": "cce31032026 = 7468.29",
-      "value": 7468.29,
+      "detail": "cc03022025 = 7874.89",
+      "value": 7874.89,
       "kind": "def",
-      "name": "cce31032026"
+      "name": "cc03022025"
     },
     {
       "id": 39,
-      "detail": "cce31032026 * 1000",
-      "value": 7468290.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc04022025 = 7915.4",
+      "value": 7915.4,
+      "kind": "def",
+      "name": "cc04022025"
     },
     {
       "id": 40,
-      "detail": "(7728.55) * 100 - (7900.88 * 100)",
-      "value": -17233.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc01022025 = 7871.13",
+      "value": 7871.13,
+      "kind": "def",
+      "name": "cc01022025"
     },
     {
       "id": 41,
-      "detail": "(7728.55) * 100",
-      "value": 772855.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc05022025 = 7884.05",
+      "value": 7884.05,
+      "kind": "def",
+      "name": "cc05022025"
     },
     {
       "id": 42,
-      "detail": "7900.88 * 100",
-      "value": 790088.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc06022025 = 7879.38",
+      "value": 7879.38,
+      "kind": "def",
+      "name": "cc06022025"
     },
     {
       "id": 43,
-      "detail": "790088-772855",
-      "value": 17233.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc07022025 = 7879.84",
+      "value": 7879.84,
+      "kind": "def",
+      "name": "cc07022025"
     },
     {
       "id": 44,
-      "detail": "cce31032026 * 1000",
-      "value": 7468290.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc02022025 = 7871.13",
+      "value": 7871.13,
+      "kind": "def",
+      "name": "cc02022025"
     },
     {
       "id": 45,
-      "detail": "cce31032026 * 100",
-      "value": 746829.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc10022025 = 7866.34",
+      "value": 7866.34,
+      "kind": "def",
+      "name": "cc10022025"
     },
     {
       "id": 46,
-      "detail": "cce31032026 * 1000",
-      "value": 7468290.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc11022025 = 7865.26",
+      "value": 7865.26,
+      "kind": "def",
+      "name": "cc11022025"
     },
     {
       "id": 47,
-      "detail": "iva_diferenciado5(100000000)",
-      "value": 98950000.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc12022025 = 7873.26",
+      "value": 7873.26,
+      "kind": "def",
+      "name": "cc12022025"
     },
     {
       "id": 48,
-      "detail": "monto = 100000000",
-      "value": 100000000.0,
+      "detail": "cc13022025 = 7898.33",
+      "value": 7898.33,
       "kind": "def",
-      "name": "monto"
+      "name": "cc13022025"
     },
     {
       "id": 49,
-      "detail": "monto * (30%*5%)",
-      "value": 1500000.0,
-      "kind": "calc",
-      "name": null
+      "detail": "cc14022025 = 7890.98",
+      "value": 7890.98,
+      "kind": "def",
+      "name": "cc14022025"
     },
     {
       "id": 50,
-      "detail": "monto / (30%*5%)",
-      "value": 6666666666.666667,
-      "kind": "calc",
-      "name": null
+      "detail": "cc08022025 = 7879.84",
+      "value": 7879.84,
+      "kind": "def",
+      "name": "cc08022025"
     },
     {
       "id": 51,
-      "detail": "monto / (30%*5% *70%)",
-      "value": 9523809523.809525,
-      "kind": "calc",
-      "name": null
+      "detail": "cc09022025 = 7879.84",
+      "value": 7879.84,
+      "kind": "def",
+      "name": "cc09022025"
     },
     {
       "id": 52,
-      "detail": "monto / (30%*5%)*70%",
-      "value": 4666666666.666667,
-      "kind": "calc",
-      "name": null
+      "detail": "cc20022025 = 7892.99",
+      "value": 7892.99,
+      "kind": "def",
+      "name": "cc20022025"
     },
     {
       "id": 53,
-      "detail": "30%*5%",
-      "value": 0.015,
-      "kind": "calc",
-      "name": null
+      "detail": "cc21022025 = 7904.22",
+      "value": 7904.22,
+      "kind": "def",
+      "name": "cc21022025"
     },
     {
       "id": 54,
-      "detail": "monto / ((30%*5%)+1)*70%",
-      "value": 68965517.24137932,
-      "kind": "calc",
-      "name": null
+      "detail": "cc15022025 = 7890.98",
+      "value": 7890.98,
+      "kind": "def",
+      "name": "cc15022025"
     },
     {
       "id": 55,
-      "detail": "exenta_iva_diferenciado5(100000000)",
-      "value": 68965517.24137932,
-      "kind": "calc",
-      "name": null
+      "detail": "cc16022025 = 7890.98",
+      "value": 7890.98,
+      "kind": "def",
+      "name": "cc16022025"
     },
     {
       "id": 56,
-      "detail": "gravada_iva_diferenciado5(100000000)",
-      "value": 5751513.866308525,
-      "kind": "calc",
-      "name": null
+      "detail": "cc17022025 = 7904.43",
+      "value": 7904.43,
+      "kind": "def",
+      "name": "cc17022025"
     },
     {
       "id": 57,
-      "detail": "exenta_iva_diferenciado5(10000000000)",
-      "value": 6896551724.137932,
-      "kind": "calc",
-      "name": null
+      "detail": "cc18022025 = 7899.16",
+      "value": 7899.16,
+      "kind": "def",
+      "name": "cc18022025"
     },
     {
       "id": 58,
-      "detail": "exenta_iva_diferenciado5(1000000000)",
-      "value": 689655172.4137931,
-      "kind": "calc",
-      "name": null
+      "detail": "cc19022025 = 7877.12",
+      "value": 7877.12,
+      "kind": "def",
+      "name": "cc19022025"
     },
     {
       "id": 59,
-      "detail": "exenta_iva_diferenciado5(100000000)",
-      "value": 68965517.24137932,
-      "kind": "calc",
-      "name": null
+      "detail": "cc24022025 = 7917.49",
+      "value": 7917.49,
+      "kind": "def",
+      "name": "cc24022025"
     },
     {
       "id": 60,
-      "detail": "1000000000 - exenta_iva_diferenciado5(100000000)",
-      "value": 931034482.7586207,
-      "kind": "calc",
-      "name": null
+      "detail": "cc25022025 = 7923.91",
+      "value": 7923.91,
+      "kind": "def",
+      "name": "cc25022025"
     },
     {
       "id": 61,
-      "detail": "100000000 - exenta_iva_diferenciado5(100000000)",
-      "value": 31034482.75862068,
-      "kind": "calc",
-      "name": null
+      "detail": "cc26022025 = 7923.12",
+      "value": 7923.12,
+      "kind": "def",
+      "name": "cc26022025"
     },
     {
       "id": 62,
-      "detail": "exenta_iva_diferenciado10(100000000)",
-      "value": 67961165.04854368,
-      "kind": "calc",
-      "name": null
+      "detail": "cc27022025 = 7914.62",
+      "value": 7914.62,
+      "kind": "def",
+      "name": "cc27022025"
     },
     {
       "id": 63,
-      "detail": "exenta_iva_diferenciado10(100000000) - 100000000",
-      "value": -32038834.951456323,
-      "kind": "calc",
-      "name": null
+      "detail": "cc28022025 = 7910.91",
+      "value": 7910.91,
+      "kind": "def",
+      "name": "cc28022025"
     },
     {
       "id": 64,
-      "detail": "gravada10(32038834)",
-      "value": 29126212.727272727,
-      "kind": "calc",
-      "name": null
+      "detail": "cc22022025 = 7904.22",
+      "value": 7904.22,
+      "kind": "def",
+      "name": "cc22022025"
     },
     {
       "id": 65,
-      "detail": "iva10(32038834)",
-      "value": 2912621.272727273,
-      "kind": "calc",
-      "name": null
+      "detail": "cc23022025 = 7904.22",
+      "value": 7904.22,
+      "kind": "def",
+      "name": "cc23022025"
+    },
+    {
+      "id": 66,
+      "detail": "cc04032025 = 7900.54",
+      "value": 7900.54,
+      "kind": "def",
+      "name": "cc04032025"
+    },
+    {
+      "id": 67,
+      "detail": "cc05032025 = 7917.64",
+      "value": 7917.64,
+      "kind": "def",
+      "name": "cc05032025"
+    },
+    {
+      "id": 68,
+      "detail": "cc01032025 = 7910.91",
+      "value": 7910.91,
+      "kind": "def",
+      "name": "cc01032025"
+    },
+    {
+      "id": 69,
+      "detail": "cc02032025 = 7910.91",
+      "value": 7910.91,
+      "kind": "def",
+      "name": "cc02032025"
+    },
+    {
+      "id": 70,
+      "detail": "cc03032025 = 7910.91",
+      "value": 7910.91,
+      "kind": "def",
+      "name": "cc03032025"
+    },
+    {
+      "id": 71,
+      "detail": "cc06032025 = 7917.24",
+      "value": 7917.24,
+      "kind": "def",
+      "name": "cc06032025"
+    },
+    {
+      "id": 72,
+      "detail": "cc07032025 = 7929.87",
+      "value": 7929.87,
+      "kind": "def",
+      "name": "cc07032025"
+    },
+    {
+      "id": 73,
+      "detail": "cc08032025 = 7929.87",
+      "value": 7929.87,
+      "kind": "def",
+      "name": "cc08032025"
+    },
+    {
+      "id": 74,
+      "detail": "cc09032025 = 7929.87",
+      "value": 7929.87,
+      "kind": "def",
+      "name": "cc09032025"
+    },
+    {
+      "id": 75,
+      "detail": "cc11032025 = 7924.11",
+      "value": 7924.11,
+      "kind": "def",
+      "name": "cc11032025"
+    },
+    {
+      "id": 76,
+      "detail": "cc10032025 = 7928.62",
+      "value": 7928.62,
+      "kind": "def",
+      "name": "cc10032025"
+    },
+    {
+      "id": 77,
+      "detail": "cc12032025 = 7938.95",
+      "value": 7938.95,
+      "kind": "def",
+      "name": "cc12032025"
+    },
+    {
+      "id": 78,
+      "detail": "cc13032025 = 7943.73",
+      "value": 7943.73,
+      "kind": "def",
+      "name": "cc13032025"
+    },
+    {
+      "id": 79,
+      "detail": "cc14032025 = 7966.08",
+      "value": 7966.08,
+      "kind": "def",
+      "name": "cc14032025"
+    },
+    {
+      "id": 80,
+      "detail": "cc17032025 = 7967.86",
+      "value": 7967.86,
+      "kind": "def",
+      "name": "cc17032025"
+    },
+    {
+      "id": 81,
+      "detail": "cc18032025 = 7974.58",
+      "value": 7974.58,
+      "kind": "def",
+      "name": "cc18032025"
+    },
+    {
+      "id": 82,
+      "detail": "cc19032025 = 7990.51",
+      "value": 7990.51,
+      "kind": "def",
+      "name": "cc19032025"
+    },
+    {
+      "id": 83,
+      "detail": "cc15032025 = 7966.08",
+      "value": 7966.08,
+      "kind": "def",
+      "name": "cc15032025"
+    },
+    {
+      "id": 84,
+      "detail": "cc16032025 = 7966.08",
+      "value": 7966.08,
+      "kind": "def",
+      "name": "cc16032025"
+    },
+    {
+      "id": 85,
+      "detail": "cc20032025 = 7962.37",
+      "value": 7962.37,
+      "kind": "def",
+      "name": "cc20032025"
+    },
+    {
+      "id": 86,
+      "detail": "cc21032025 = 7982.77",
+      "value": 7982.77,
+      "kind": "def",
+      "name": "cc21032025"
+    },
+    {
+      "id": 87,
+      "detail": "cc25032025 = 8003.65",
+      "value": 8003.65,
+      "kind": "def",
+      "name": "cc25032025"
+    },
+    {
+      "id": 88,
+      "detail": "cc26032025 = 8005.9",
+      "value": 8005.9,
+      "kind": "def",
+      "name": "cc26032025"
+    },
+    {
+      "id": 89,
+      "detail": "cc27032025 = 7961.25",
+      "value": 7961.25,
+      "kind": "def",
+      "name": "cc27032025"
+    },
+    {
+      "id": 90,
+      "detail": "cc28032025 = 7970.59",
+      "value": 7970.59,
+      "kind": "def",
+      "name": "cc28032025"
+    },
+    {
+      "id": 91,
+      "detail": "cc22032025 = 7982.77",
+      "value": 7982.77,
+      "kind": "def",
+      "name": "cc22032025"
+    },
+    {
+      "id": 92,
+      "detail": "cc23032025 = 7982.77",
+      "value": 7982.77,
+      "kind": "def",
+      "name": "cc23032025"
+    },
+    {
+      "id": 93,
+      "detail": "cc24032025 = 8000.08",
+      "value": 8000.08,
+      "kind": "def",
+      "name": "cc24032025"
+    },
+    {
+      "id": 94,
+      "detail": "cc31032025 = 7973.54",
+      "value": 7973.54,
+      "kind": "def",
+      "name": "cc31032025"
+    },
+    {
+      "id": 95,
+      "detail": "cc01042025 = 8006.02",
+      "value": 8006.02,
+      "kind": "def",
+      "name": "cc01042025"
+    },
+    {
+      "id": 96,
+      "detail": "cc02042025 = 8015.54",
+      "value": 8015.54,
+      "kind": "def",
+      "name": "cc02042025"
+    },
+    {
+      "id": 97,
+      "detail": "cc03042025 = 8009.42",
+      "value": 8009.42,
+      "kind": "def",
+      "name": "cc03042025"
+    },
+    {
+      "id": 98,
+      "detail": "cc29032025 = 7970.59",
+      "value": 7970.59,
+      "kind": "def",
+      "name": "cc29032025"
+    },
+    {
+      "id": 99,
+      "detail": "cc30032025 = 7970.59",
+      "value": 7970.59,
+      "kind": "def",
+      "name": "cc30032025"
+    },
+    {
+      "id": 100,
+      "detail": "cc04042025 = 8000.53",
+      "value": 8000.53,
+      "kind": "def",
+      "name": "cc04042025"
+    },
+    {
+      "id": 101,
+      "detail": "cc07042025 = 8006.56",
+      "value": 8006.56,
+      "kind": "def",
+      "name": "cc07042025"
+    },
+    {
+      "id": 102,
+      "detail": "cc08042025 = 7997.88",
+      "value": 7997.88,
+      "kind": "def",
+      "name": "cc08042025"
+    },
+    {
+      "id": 103,
+      "detail": "cc09042025 = 8002.75",
+      "value": 8002.75,
+      "kind": "def",
+      "name": "cc09042025"
+    },
+    {
+      "id": 104,
+      "detail": "cc10042025 = 7997.32",
+      "value": 7997.32,
+      "kind": "def",
+      "name": "cc10042025"
+    },
+    {
+      "id": 105,
+      "detail": "cc11042025 = 7996.18",
+      "value": 7996.18,
+      "kind": "def",
+      "name": "cc11042025"
+    },
+    {
+      "id": 106,
+      "detail": "cc05042025 = 8000.53",
+      "value": 8000.53,
+      "kind": "def",
+      "name": "cc05042025"
+    },
+    {
+      "id": 107,
+      "detail": "cc06042025 = 8000.53",
+      "value": 8000.53,
+      "kind": "def",
+      "name": "cc06042025"
+    },
+    {
+      "id": 108,
+      "detail": "cc14042025 = 7986.08",
+      "value": 7986.08,
+      "kind": "def",
+      "name": "cc14042025"
+    },
+    {
+      "id": 109,
+      "detail": "cc15042025 = 7996.68",
+      "value": 7996.68,
+      "kind": "def",
+      "name": "cc15042025"
+    },
+    {
+      "id": 110,
+      "detail": "cc12042025 = 7996.18",
+      "value": 7996.18,
+      "kind": "def",
+      "name": "cc12042025"
+    },
+    {
+      "id": 111,
+      "detail": "cc13042025 = 7996.18",
+      "value": 7996.18,
+      "kind": "def",
+      "name": "cc13042025"
+    },
+    {
+      "id": 112,
+      "detail": "cc21042025 = 8004.17",
+      "value": 8004.17,
+      "kind": "def",
+      "name": "cc21042025"
+    },
+    {
+      "id": 113,
+      "detail": "cc22042025 = 7990.33",
+      "value": 7990.33,
+      "kind": "def",
+      "name": "cc22042025"
+    },
+    {
+      "id": 114,
+      "detail": "cc23042025 = 8002.13",
+      "value": 8002.13,
+      "kind": "def",
+      "name": "cc23042025"
+    },
+    {
+      "id": 115,
+      "detail": "cc24042025 = 7994.08",
+      "value": 7994.08,
+      "kind": "def",
+      "name": "cc24042025"
+    },
+    {
+      "id": 116,
+      "detail": "cc25042025 = 8001.75",
+      "value": 8001.75,
+      "kind": "def",
+      "name": "cc25042025"
+    },
+    {
+      "id": 117,
+      "detail": "cc16042025 = 8000.9",
+      "value": 8000.9,
+      "kind": "def",
+      "name": "cc16042025"
+    },
+    {
+      "id": 118,
+      "detail": "cc17042025 = 8000.9",
+      "value": 8000.9,
+      "kind": "def",
+      "name": "cc17042025"
+    },
+    {
+      "id": 119,
+      "detail": "cc18042025 = 8000.9",
+      "value": 8000.9,
+      "kind": "def",
+      "name": "cc18042025"
+    },
+    {
+      "id": 120,
+      "detail": "cc19042025 = 8000.9",
+      "value": 8000.9,
+      "kind": "def",
+      "name": "cc19042025"
+    },
+    {
+      "id": 121,
+      "detail": "cc20042025 = 8000.9",
+      "value": 8000.9,
+      "kind": "def",
+      "name": "cc20042025"
+    },
+    {
+      "id": 122,
+      "detail": "cc27042025 = 8001.75",
+      "value": 8001.75,
+      "kind": "def",
+      "name": "cc27042025"
+    },
+    {
+      "id": 123,
+      "detail": "cc28042025 = 8004.16",
+      "value": 8004.16,
+      "kind": "def",
+      "name": "cc28042025"
+    },
+    {
+      "id": 124,
+      "detail": "cc29042025 = 8003.58",
+      "value": 8003.58,
+      "kind": "def",
+      "name": "cc29042025"
+    },
+    {
+      "id": 125,
+      "detail": "cc30042025 = 7993.08",
+      "value": 7993.08,
+      "kind": "def",
+      "name": "cc30042025"
+    },
+    {
+      "id": 126,
+      "detail": "cc26042025 = 8001.75",
+      "value": 8001.75,
+      "kind": "def",
+      "name": "cc26042025"
+    },
+    {
+      "id": 127,
+      "detail": "cc02052025 = 7985.63",
+      "value": 7985.63,
+      "kind": "def",
+      "name": "cc02052025"
+    },
+    {
+      "id": 128,
+      "detail": "cc01052025 = 7993.08",
+      "value": 7993.08,
+      "kind": "def",
+      "name": "cc01052025"
+    },
+    {
+      "id": 129,
+      "detail": "cc05052025 = 7998.16",
+      "value": 7998.16,
+      "kind": "def",
+      "name": "cc05052025"
+    },
+    {
+      "id": 130,
+      "detail": "cc06052025 = 7986.94",
+      "value": 7986.94,
+      "kind": "def",
+      "name": "cc06052025"
+    },
+    {
+      "id": 131,
+      "detail": "cc07052025 = 7985.43",
+      "value": 7985.43,
+      "kind": "def",
+      "name": "cc07052025"
+    },
+    {
+      "id": 132,
+      "detail": "cc08052025 = 7995.03",
+      "value": 7995.03,
+      "kind": "def",
+      "name": "cc08052025"
+    },
+    {
+      "id": 133,
+      "detail": "cc09052025 = 7983.91",
+      "value": 7983.91,
+      "kind": "def",
+      "name": "cc09052025"
+    },
+    {
+      "id": 134,
+      "detail": "cc03052025 = 7985.63",
+      "value": 7985.63,
+      "kind": "def",
+      "name": "cc03052025"
+    },
+    {
+      "id": 135,
+      "detail": "cc04052025 = 7985.63",
+      "value": 7985.63,
+      "kind": "def",
+      "name": "cc04052025"
+    },
+    {
+      "id": 136,
+      "detail": "cc12052025 = 7983.37",
+      "value": 7983.37,
+      "kind": "def",
+      "name": "cc12052025"
+    },
+    {
+      "id": 137,
+      "detail": "cc13052025 = 7980.6",
+      "value": 7980.6,
+      "kind": "def",
+      "name": "cc13052025"
+    },
+    {
+      "id": 138,
+      "detail": "cc10052025 = 7983.91",
+      "value": 7983.91,
+      "kind": "def",
+      "name": "cc10052025"
+    },
+    {
+      "id": 139,
+      "detail": "cc11052025 = 7983.91",
+      "value": 7983.91,
+      "kind": "def",
+      "name": "cc11052025"
+    },
+    {
+      "id": 140,
+      "detail": "cc16052025 = 7982.95",
+      "value": 7982.95,
+      "kind": "def",
+      "name": "cc16052025"
+    },
+    {
+      "id": 141,
+      "detail": "cc14052025 = 7980.6",
+      "value": 7980.6,
+      "kind": "def",
+      "name": "cc14052025"
+    },
+    {
+      "id": 142,
+      "detail": "cc15052025 = 7980.6",
+      "value": 7980.6,
+      "kind": "def",
+      "name": "cc15052025"
+    },
+    {
+      "id": 143,
+      "detail": "cc19052025 = 7986.65",
+      "value": 7986.65,
+      "kind": "def",
+      "name": "cc19052025"
+    },
+    {
+      "id": 144,
+      "detail": "cc20052025 = 7987.73",
+      "value": 7987.73,
+      "kind": "def",
+      "name": "cc20052025"
+    },
+    {
+      "id": 145,
+      "detail": "cc21052025 = 7974.7",
+      "value": 7974.7,
+      "kind": "def",
+      "name": "cc21052025"
+    },
+    {
+      "id": 146,
+      "detail": "cc22052025 = 7976.11",
+      "value": 7976.11,
+      "kind": "def",
+      "name": "cc22052025"
+    },
+    {
+      "id": 147,
+      "detail": "cc23052025 = 7976.89",
+      "value": 7976.89,
+      "kind": "def",
+      "name": "cc23052025"
+    },
+    {
+      "id": 148,
+      "detail": "cc17052025 = 7982.95",
+      "value": 7982.95,
+      "kind": "def",
+      "name": "cc17052025"
+    },
+    {
+      "id": 149,
+      "detail": "cc18052025 = 7982.95",
+      "value": 7982.95,
+      "kind": "def",
+      "name": "cc18052025"
+    },
+    {
+      "id": 150,
+      "detail": "cc26052025 = 7984.71",
+      "value": 7984.71,
+      "kind": "def",
+      "name": "cc26052025"
+    },
+    {
+      "id": 151,
+      "detail": "cc27052025 = 7995.28",
+      "value": 7995.28,
+      "kind": "def",
+      "name": "cc27052025"
+    },
+    {
+      "id": 152,
+      "detail": "cc28052025 = 7988.49",
+      "value": 7988.49,
+      "kind": "def",
+      "name": "cc28052025"
+    },
+    {
+      "id": 153,
+      "detail": "cc29052025 = 7970.36",
+      "value": 7970.36,
+      "kind": "def",
+      "name": "cc29052025"
+    },
+    {
+      "id": 154,
+      "detail": "cc30052025 = 7951.76",
+      "value": 7951.76,
+      "kind": "def",
+      "name": "cc30052025"
+    },
+    {
+      "id": 155,
+      "detail": "cc24052025 = 7976.89",
+      "value": 7976.89,
+      "kind": "def",
+      "name": "cc24052025"
+    },
+    {
+      "id": 156,
+      "detail": "cc25052025 = 7976.89",
+      "value": 7976.89,
+      "kind": "def",
+      "name": "cc25052025"
+    },
+    {
+      "id": 157,
+      "detail": "cc02062025 = 7987.78",
+      "value": 7987.78,
+      "kind": "def",
+      "name": "cc02062025"
+    },
+    {
+      "id": 158,
+      "detail": "cc03062025 = 7987.01",
+      "value": 7987.01,
+      "kind": "def",
+      "name": "cc03062025"
+    },
+    {
+      "id": 159,
+      "detail": "cc31052025 = 7951.76",
+      "value": 7951.76,
+      "kind": "def",
+      "name": "cc31052025"
+    },
+    {
+      "id": 160,
+      "detail": "cc01062025 = 7951.76",
+      "value": 7951.76,
+      "kind": "def",
+      "name": "cc01062025"
+    },
+    {
+      "id": 161,
+      "detail": "cc04062025 = 7964.78",
+      "value": 7964.78,
+      "kind": "def",
+      "name": "cc04062025"
+    },
+    {
+      "id": 162,
+      "detail": "cc05062025 = 7956.83",
+      "value": 7956.83,
+      "kind": "def",
+      "name": "cc05062025"
+    },
+    {
+      "id": 163,
+      "detail": "cc06062025 = 7956.36",
+      "value": 7956.36,
+      "kind": "def",
+      "name": "cc06062025"
+    },
+    {
+      "id": 164,
+      "detail": "cc09062025 = 7953.2",
+      "value": 7953.2,
+      "kind": "def",
+      "name": "cc09062025"
+    },
+    {
+      "id": 165,
+      "detail": "cc10062025 = 7965.43",
+      "value": 7965.43,
+      "kind": "def",
+      "name": "cc10062025"
+    },
+    {
+      "id": 166,
+      "detail": "cc11062025 = 7969.24",
+      "value": 7969.24,
+      "kind": "def",
+      "name": "cc11062025"
+    },
+    {
+      "id": 167,
+      "detail": "cc12062025 = 7958.11",
+      "value": 7958.11,
+      "kind": "def",
+      "name": "cc12062025"
+    },
+    {
+      "id": 168,
+      "detail": "cc13062025 = 7958.53",
+      "value": 7958.53,
+      "kind": "def",
+      "name": "cc13062025"
+    },
+    {
+      "id": 169,
+      "detail": "cc07062025 = 7956.36",
+      "value": 7956.36,
+      "kind": "def",
+      "name": "cc07062025"
+    },
+    {
+      "id": 170,
+      "detail": "cc08062025 = 7956.36",
+      "value": 7956.36,
+      "kind": "def",
+      "name": "cc08062025"
+    },
+    {
+      "id": 171,
+      "detail": "cc17062025 = 7976.43",
+      "value": 7976.43,
+      "kind": "def",
+      "name": "cc17062025"
+    },
+    {
+      "id": 172,
+      "detail": "cc18062025 = 7976.07",
+      "value": 7976.07,
+      "kind": "def",
+      "name": "cc18062025"
+    },
+    {
+      "id": 173,
+      "detail": "cc19062025 = 7967.17",
+      "value": 7967.17,
+      "kind": "def",
+      "name": "cc19062025"
+    },
+    {
+      "id": 174,
+      "detail": "cc20062025 = 7961.4",
+      "value": 7961.4,
+      "kind": "def",
+      "name": "cc20062025"
+    },
+    {
+      "id": 175,
+      "detail": "cc14062025 = 7958.53",
+      "value": 7958.53,
+      "kind": "def",
+      "name": "cc14062025"
+    },
+    {
+      "id": 176,
+      "detail": "cc15062025 = 7958.53",
+      "value": 7958.53,
+      "kind": "def",
+      "name": "cc15062025"
+    },
+    {
+      "id": 177,
+      "detail": "cc16062025 = 7958.53",
+      "value": 7958.53,
+      "kind": "def",
+      "name": "cc16062025"
+    },
+    {
+      "id": 178,
+      "detail": "cc23062025 = 7970.4",
+      "value": 7970.4,
+      "kind": "def",
+      "name": "cc23062025"
+    },
+    {
+      "id": 179,
+      "detail": "cc24062025 = 7961.57",
+      "value": 7961.57,
+      "kind": "def",
+      "name": "cc24062025"
+    },
+    {
+      "id": 180,
+      "detail": "cc25062025 = 7949.16",
+      "value": 7949.16,
+      "kind": "def",
+      "name": "cc25062025"
+    },
+    {
+      "id": 181,
+      "detail": "cc26062025 = 7937.04",
+      "value": 7937.04,
+      "kind": "def",
+      "name": "cc26062025"
+    },
+    {
+      "id": 182,
+      "detail": "cc27062025 = 7889.01",
+      "value": 7889.01,
+      "kind": "def",
+      "name": "cc27062025"
+    },
+    {
+      "id": 183,
+      "detail": "cc21062025 = 7961.4",
+      "value": 7961.4,
+      "kind": "def",
+      "name": "cc21062025"
+    },
+    {
+      "id": 184,
+      "detail": "cc22062025 = 7961.4",
+      "value": 7961.4,
+      "kind": "def",
+      "name": "cc22062025"
+    },
+    {
+      "id": 185,
+      "detail": "cc30062025 = 7790.75",
+      "value": 7790.75,
+      "kind": "def",
+      "name": "cc30062025"
+    },
+    {
+      "id": 186,
+      "detail": "cc28062025 = 7889.01",
+      "value": 7889.01,
+      "kind": "def",
+      "name": "cc28062025"
+    },
+    {
+      "id": 187,
+      "detail": "cc29062025 = 7889.01",
+      "value": 7889.01,
+      "kind": "def",
+      "name": "cc29062025"
+    },
+    {
+      "id": 188,
+      "detail": "cc01072025 = 7668.45",
+      "value": 7668.45,
+      "kind": "def",
+      "name": "cc01072025"
+    },
+    {
+      "id": 189,
+      "detail": "cc02072025 = 7694.41",
+      "value": 7694.41,
+      "kind": "def",
+      "name": "cc02072025"
+    },
+    {
+      "id": 190,
+      "detail": "cc03072025 = 7793.11",
+      "value": 7793.11,
+      "kind": "def",
+      "name": "cc03072025"
+    },
+    {
+      "id": 191,
+      "detail": "cc04072025 = 7701.32",
+      "value": 7701.32,
+      "kind": "def",
+      "name": "cc04072025"
+    },
+    {
+      "id": 192,
+      "detail": "cc07072025 = 7703.16",
+      "value": 7703.16,
+      "kind": "def",
+      "name": "cc07072025"
+    },
+    {
+      "id": 193,
+      "detail": "cc08072025 = 7701.7",
+      "value": 7701.7,
+      "kind": "def",
+      "name": "cc08072025"
+    },
+    {
+      "id": 194,
+      "detail": "cc09072025 = 7679.27",
+      "value": 7679.27,
+      "kind": "def",
+      "name": "cc09072025"
+    },
+    {
+      "id": 195,
+      "detail": "cc10072025 = 7609.92",
+      "value": 7609.92,
+      "kind": "def",
+      "name": "cc10072025"
+    },
+    {
+      "id": 196,
+      "detail": "cc11072025 = 7610.67",
+      "value": 7610.67,
+      "kind": "def",
+      "name": "cc11072025"
+    },
+    {
+      "id": 197,
+      "detail": "cc05072025 = 7701.32",
+      "value": 7701.32,
+      "kind": "def",
+      "name": "cc05072025"
+    },
+    {
+      "id": 198,
+      "detail": "cc06072025 = 7701.32",
+      "value": 7701.32,
+      "kind": "def",
+      "name": "cc06072025"
+    },
+    {
+      "id": 199,
+      "detail": "cc14072025 = 7608.41",
+      "value": 7608.41,
+      "kind": "def",
+      "name": "cc14072025"
+    },
+    {
+      "id": 200,
+      "detail": "cc15072025 = 7562.55",
+      "value": 7562.55,
+      "kind": "def",
+      "name": "cc15072025"
+    },
+    {
+      "id": 201,
+      "detail": "cc12072025 = 7610.67",
+      "value": 7610.67,
+      "kind": "def",
+      "name": "cc12072025"
+    },
+    {
+      "id": 202,
+      "detail": "cc13072025 = 7610.67",
+      "value": 7610.67,
+      "kind": "def",
+      "name": "cc13072025"
+    },
+    {
+      "id": 203,
+      "detail": "cc16072025 = 7542.36",
+      "value": 7542.36,
+      "kind": "def",
+      "name": "cc16072025"
+    },
+    {
+      "id": 204,
+      "detail": "cc18072025 = 7430.76",
+      "value": 7430.76,
+      "kind": "def",
+      "name": "cc18072025"
+    },
+    {
+      "id": 205,
+      "detail": "cc17072025 = 7499.39",
+      "value": 7499.39,
+      "kind": "def",
+      "name": "cc17072025"
+    },
+    {
+      "id": 206,
+      "detail": "cc21072025 = 7362.13",
+      "value": 7362.13,
+      "kind": "def",
+      "name": "cc21072025"
+    },
+    {
+      "id": 207,
+      "detail": "cc22072025 = 7403.34",
+      "value": 7403.34,
+      "kind": "def",
+      "name": "cc22072025"
+    },
+    {
+      "id": 208,
+      "detail": "cc23072025 = 7485.21",
+      "value": 7485.21,
+      "kind": "def",
+      "name": "cc23072025"
+    },
+    {
+      "id": 209,
+      "detail": "cc24072025 = 7441.34",
+      "value": 7441.34,
+      "kind": "def",
+      "name": "cc24072025"
+    },
+    {
+      "id": 210,
+      "detail": "cc25072025 = 7445.19",
+      "value": 7445.19,
+      "kind": "def",
+      "name": "cc25072025"
+    },
+    {
+      "id": 211,
+      "detail": "cc19072025 = 7430.76",
+      "value": 7430.76,
+      "kind": "def",
+      "name": "cc19072025"
+    },
+    {
+      "id": 212,
+      "detail": "cc20072025 = 7430.76",
+      "value": 7430.76,
+      "kind": "def",
+      "name": "cc20072025"
+    },
+    {
+      "id": 213,
+      "detail": "cc26072025 = 7445.19",
+      "value": 7445.19,
+      "kind": "def",
+      "name": "cc26072025"
+    },
+    {
+      "id": 214,
+      "detail": "cc27072025 = 7445.19",
+      "value": 7445.19,
+      "kind": "def",
+      "name": "cc27072025"
+    },
+    {
+      "id": 215,
+      "detail": "cc28072025 = 7375.33",
+      "value": 7375.33,
+      "kind": "def",
+      "name": "cc28072025"
+    },
+    {
+      "id": 216,
+      "detail": "cc29072025 = 7358.51",
+      "value": 7358.51,
+      "kind": "def",
+      "name": "cc29072025"
+    },
+    {
+      "id": 217,
+      "detail": "cc30072025 = 7376.49",
+      "value": 7376.49,
+      "kind": "def",
+      "name": "cc30072025"
+    },
+    {
+      "id": 218,
+      "detail": "cc31072025 = 7387.06",
+      "value": 7387.06,
+      "kind": "def",
+      "name": "cc31072025"
+    },
+    {
+      "id": 219,
+      "detail": "cc01082025 = 7401.15",
+      "value": 7401.15,
+      "kind": "def",
+      "name": "cc01082025"
+    },
+    {
+      "id": 220,
+      "detail": "cc02082025 = 7401.15",
+      "value": 7401.15,
+      "kind": "def",
+      "name": "cc02082025"
+    },
+    {
+      "id": 221,
+      "detail": "cc03082025 = 7401.15",
+      "value": 7401.15,
+      "kind": "def",
+      "name": "cc03082025"
+    },
+    {
+      "id": 222,
+      "detail": "cc04082025 = 7365.53",
+      "value": 7365.53,
+      "kind": "def",
+      "name": "cc04082025"
+    },
+    {
+      "id": 223,
+      "detail": "cc05082025 = 7351.18",
+      "value": 7351.18,
+      "kind": "def",
+      "name": "cc05082025"
+    },
+    {
+      "id": 224,
+      "detail": "cc06082025 = 7327.41",
+      "value": 7327.41,
+      "kind": "def",
+      "name": "cc06082025"
+    },
+    {
+      "id": 225,
+      "detail": "cc07082025 = 7297.32",
+      "value": 7297.32,
+      "kind": "def",
+      "name": "cc07082025"
+    },
+    {
+      "id": 226,
+      "detail": "cc08082025 = 7257.08",
+      "value": 7257.08,
+      "kind": "def",
+      "name": "cc08082025"
+    },
+    {
+      "id": 227,
+      "detail": "cc11082025 = 7253.45",
+      "value": 7253.45,
+      "kind": "def",
+      "name": "cc11082025"
+    },
+    {
+      "id": 228,
+      "detail": "cc12082025 = 7258.59",
+      "value": 7258.59,
+      "kind": "def",
+      "name": "cc12082025"
+    },
+    {
+      "id": 229,
+      "detail": "cc13082025 = 7225.05",
+      "value": 7225.05,
+      "kind": "def",
+      "name": "cc13082025"
+    },
+    {
+      "id": 230,
+      "detail": "cc09082025 = 7257.08",
+      "value": 7257.08,
+      "kind": "def",
+      "name": "cc09082025"
+    },
+    {
+      "id": 231,
+      "detail": "cc10082025 = 7257.08",
+      "value": 7257.08,
+      "kind": "def",
+      "name": "cc10082025"
+    },
+    {
+      "id": 232,
+      "detail": "cc18082025 = 7195.33",
+      "value": 7195.33,
+      "kind": "def",
+      "name": "cc18082025"
+    },
+    {
+      "id": 233,
+      "detail": "cc19082025 = 7281.55",
+      "value": 7281.55,
+      "kind": "def",
+      "name": "cc19082025"
+    },
+    {
+      "id": 234,
+      "detail": "cc20082025 = 7358.08",
+      "value": 7358.08,
+      "kind": "def",
+      "name": "cc20082025"
+    },
+    {
+      "id": 235,
+      "detail": "cc21082025 = 7385.18",
+      "value": 7385.18,
+      "kind": "def",
+      "name": "cc21082025"
+    },
+    {
+      "id": 236,
+      "detail": "cc22082025 = 7395.69",
+      "value": 7395.69,
+      "kind": "def",
+      "name": "cc22082025"
+    },
+    {
+      "id": 237,
+      "detail": "cc14082025 = 7163.31",
+      "value": 7163.31,
+      "kind": "def",
+      "name": "cc14082025"
+    },
+    {
+      "id": 238,
+      "detail": "cc15082025 = 7163.31",
+      "value": 7163.31,
+      "kind": "def",
+      "name": "cc15082025"
+    },
+    {
+      "id": 239,
+      "detail": "cc16082025 = 7163.31",
+      "value": 7163.31,
+      "kind": "def",
+      "name": "cc16082025"
+    },
+    {
+      "id": 240,
+      "detail": "cc17082025 = 7163.31",
+      "value": 7163.31,
+      "kind": "def",
+      "name": "cc17082025"
+    },
+    {
+      "id": 241,
+      "detail": "cc25082025 = 7379.05",
+      "value": 7379.05,
+      "kind": "def",
+      "name": "cc25082025"
+    },
+    {
+      "id": 242,
+      "detail": "cc26082025 = 7313.14",
+      "value": 7313.14,
+      "kind": "def",
+      "name": "cc26082025"
+    },
+    {
+      "id": 243,
+      "detail": "cc27082025 = 7299",
+      "value": 7299.0,
+      "kind": "def",
+      "name": "cc27082025"
+    },
+    {
+      "id": 244,
+      "detail": "cc28082025 = 7314.35",
+      "value": 7314.35,
+      "kind": "def",
+      "name": "cc28082025"
+    },
+    {
+      "id": 245,
+      "detail": "cc29082025 = 7310.96",
+      "value": 7310.96,
+      "kind": "def",
+      "name": "cc29082025"
+    },
+    {
+      "id": 246,
+      "detail": "cc23082025 = 7395.69",
+      "value": 7395.69,
+      "kind": "def",
+      "name": "cc23082025"
+    },
+    {
+      "id": 247,
+      "detail": "cc24082025 = 7395.69",
+      "value": 7395.69,
+      "kind": "def",
+      "name": "cc24082025"
+    },
+    {
+      "id": 248,
+      "detail": "cc01092025 = 7290.88",
+      "value": 7290.88,
+      "kind": "def",
+      "name": "cc01092025"
+    },
+    {
+      "id": 249,
+      "detail": "cc30082025 = 7310.96",
+      "value": 7310.96,
+      "kind": "def",
+      "name": "cc30082025"
+    },
+    {
+      "id": 250,
+      "detail": "cc31082025 = 7310.96",
+      "value": 7310.96,
+      "kind": "def",
+      "name": "cc31082025"
+    },
+    {
+      "id": 251,
+      "detail": "cc02092025 = 7293.41",
+      "value": 7293.41,
+      "kind": "def",
+      "name": "cc02092025"
+    },
+    {
+      "id": 252,
+      "detail": "cc03092025 = 7281.33",
+      "value": 7281.33,
+      "kind": "def",
+      "name": "cc03092025"
+    },
+    {
+      "id": 253,
+      "detail": "cc04092025 = 7201.37",
+      "value": 7201.37,
+      "kind": "def",
+      "name": "cc04092025"
+    },
+    {
+      "id": 254,
+      "detail": "cc08092025 = 7125.44",
+      "value": 7125.44,
+      "kind": "def",
+      "name": "cc08092025"
+    },
+    {
+      "id": 255,
+      "detail": "cc09092025 = 7160.48",
+      "value": 7160.48,
+      "kind": "def",
+      "name": "cc09092025"
+    },
+    {
+      "id": 256,
+      "detail": "cc10092025 = 7178.71",
+      "value": 7178.71,
+      "kind": "def",
+      "name": "cc10092025"
+    },
+    {
+      "id": 257,
+      "detail": "cc11092025 = 7163.35",
+      "value": 7163.35,
+      "kind": "def",
+      "name": "cc11092025"
+    },
+    {
+      "id": 258,
+      "detail": "cc12092025 = 7194.06",
+      "value": 7194.06,
+      "kind": "def",
+      "name": "cc12092025"
+    },
+    {
+      "id": 259,
+      "detail": "cc05092025 = 7201.37",
+      "value": 7201.37,
+      "kind": "def",
+      "name": "cc05092025"
+    },
+    {
+      "id": 260,
+      "detail": "cc06092025 = 7201.37",
+      "value": 7201.37,
+      "kind": "def",
+      "name": "cc06092025"
+    },
+    {
+      "id": 261,
+      "detail": "cc07092025 = 7201.37",
+      "value": 7201.37,
+      "kind": "def",
+      "name": "cc07092025"
+    },
+    {
+      "id": 262,
+      "detail": "cc15092025 = 7210.37",
+      "value": 7210.37,
+      "kind": "def",
+      "name": "cc15092025"
+    },
+    {
+      "id": 263,
+      "detail": "cc16092025 = 7160.64",
+      "value": 7160.64,
+      "kind": "def",
+      "name": "cc16092025"
+    },
+    {
+      "id": 264,
+      "detail": "cc17092025 = 7163.07",
+      "value": 7163.07,
+      "kind": "def",
+      "name": "cc17092025"
+    },
+    {
+      "id": 265,
+      "detail": "cc18092025 = 7178.19",
+      "value": 7178.19,
+      "kind": "def",
+      "name": "cc18092025"
+    },
+    {
+      "id": 266,
+      "detail": "cc13092025 = 7194.06",
+      "value": 7194.06,
+      "kind": "def",
+      "name": "cc13092025"
+    },
+    {
+      "id": 267,
+      "detail": "cc14092025 = 7194.06",
+      "value": 7194.06,
+      "kind": "def",
+      "name": "cc14092025"
+    },
+    {
+      "id": 268,
+      "detail": "cc22092025 = 7101.14",
+      "value": 7101.14,
+      "kind": "def",
+      "name": "cc22092025"
+    },
+    {
+      "id": 269,
+      "detail": "cc19092025 = 7157.41",
+      "value": 7157.41,
+      "kind": "def",
+      "name": "cc19092025"
+    },
+    {
+      "id": 270,
+      "detail": "cc20092025 = 7157.41",
+      "value": 7157.41,
+      "kind": "def",
+      "name": "cc20092025"
+    },
+    {
+      "id": 271,
+      "detail": "cc21092025 = 7157.41",
+      "value": 7157.41,
+      "kind": "def",
+      "name": "cc21092025"
+    },
+    {
+      "id": 272,
+      "detail": "cc24092025 = 7051.56",
+      "value": 7051.56,
+      "kind": "def",
+      "name": "cc24092025"
+    },
+    {
+      "id": 273,
+      "detail": "cc23092025 = 7052.17",
+      "value": 7052.17,
+      "kind": "def",
+      "name": "cc23092025"
+    },
+    {
+      "id": 274,
+      "detail": "cc26092025 = 7055.2",
+      "value": 7055.2,
+      "kind": "def",
+      "name": "cc26092025"
+    },
+    {
+      "id": 275,
+      "detail": "cc25092025 = 7063.48",
+      "value": 7063.48,
+      "kind": "def",
+      "name": "cc25092025"
+    },
+    {
+      "id": 276,
+      "detail": "cc27092025 = 7055.2",
+      "value": 7055.2,
+      "kind": "def",
+      "name": "cc27092025"
+    },
+    {
+      "id": 277,
+      "detail": "cc28092025 = 7055.2",
+      "value": 7055.2,
+      "kind": "def",
+      "name": "cc28092025"
+    },
+    {
+      "id": 278,
+      "detail": "cc29092025 = 7055.2",
+      "value": 7055.2,
+      "kind": "def",
+      "name": "cc29092025"
+    },
+    {
+      "id": 279,
+      "detail": "cc30092025 = 6952.1",
+      "value": 6952.1,
+      "kind": "def",
+      "name": "cc30092025"
+    },
+    {
+      "id": 280,
+      "detail": "cc01102025 = 6995.58",
+      "value": 6995.58,
+      "kind": "def",
+      "name": "cc01102025"
+    },
+    {
+      "id": 281,
+      "detail": "cc02102025 = 6998.98",
+      "value": 6998.98,
+      "kind": "def",
+      "name": "cc02102025"
+    },
+    {
+      "id": 282,
+      "detail": "cc03102025 = 7032.16",
+      "value": 7032.16,
+      "kind": "def",
+      "name": "cc03102025"
+    },
+    {
+      "id": 283,
+      "detail": "cc06102025 = 7000.02",
+      "value": 7000.02,
+      "kind": "def",
+      "name": "cc06102025"
+    },
+    {
+      "id": 284,
+      "detail": "cc07102025 = 6979.6",
+      "value": 6979.6,
+      "kind": "def",
+      "name": "cc07102025"
+    },
+    {
+      "id": 285,
+      "detail": "cc08102025 = 6985.82",
+      "value": 6985.82,
+      "kind": "def",
+      "name": "cc08102025"
+    },
+    {
+      "id": 286,
+      "detail": "cc09102025 = 7009.93",
+      "value": 7009.93,
+      "kind": "def",
+      "name": "cc09102025"
+    },
+    {
+      "id": 287,
+      "detail": "cc10102025 = 7044.98",
+      "value": 7044.98,
+      "kind": "def",
+      "name": "cc10102025"
+    },
+    {
+      "id": 288,
+      "detail": "cc04102025 = 7032.16",
+      "value": 7032.16,
+      "kind": "def",
+      "name": "cc04102025"
+    },
+    {
+      "id": 289,
+      "detail": "cc05102025 = 7032.16",
+      "value": 7032.16,
+      "kind": "def",
+      "name": "cc05102025"
+    },
+    {
+      "id": 290,
+      "detail": "cc13102025 = 7029.11",
+      "value": 7029.11,
+      "kind": "def",
+      "name": "cc13102025"
+    },
+    {
+      "id": 291,
+      "detail": "cc14102025 = 7050.3",
+      "value": 7050.3,
+      "kind": "def",
+      "name": "cc14102025"
+    },
+    {
+      "id": 292,
+      "detail": "cc15102025 = 7065.8",
+      "value": 7065.8,
+      "kind": "def",
+      "name": "cc15102025"
+    },
+    {
+      "id": 293,
+      "detail": "cc16102025 = 7084.96",
+      "value": 7084.96,
+      "kind": "def",
+      "name": "cc16102025"
+    },
+    {
+      "id": 294,
+      "detail": "cc17102025 = 7078.2",
+      "value": 7078.2,
+      "kind": "def",
+      "name": "cc17102025"
+    },
+    {
+      "id": 295,
+      "detail": "cc11102025 = 7044.98",
+      "value": 7044.98,
+      "kind": "def",
+      "name": "cc11102025"
+    },
+    {
+      "id": 296,
+      "detail": "cc12102025 = 7044.98",
+      "value": 7044.98,
+      "kind": "def",
+      "name": "cc12102025"
+    },
+    {
+      "id": 297,
+      "detail": "cc20102025 = 7054.51",
+      "value": 7054.51,
+      "kind": "def",
+      "name": "cc20102025"
+    },
+    {
+      "id": 298,
+      "detail": "cc21102025 = 7077.01",
+      "value": 7077.01,
+      "kind": "def",
+      "name": "cc21102025"
+    },
+    {
+      "id": 299,
+      "detail": "cc18102025 = 7078.2",
+      "value": 7078.2,
+      "kind": "def",
+      "name": "cc18102025"
+    },
+    {
+      "id": 300,
+      "detail": "cc19102025 = 7078.2",
+      "value": 7078.2,
+      "kind": "def",
+      "name": "cc19102025"
+    },
+    {
+      "id": 301,
+      "detail": "cc22102025 = 7095.52",
+      "value": 7095.52,
+      "kind": "def",
+      "name": "cc22102025"
+    },
+    {
+      "id": 302,
+      "detail": "cc23102025 = 7070.54",
+      "value": 7070.54,
+      "kind": "def",
+      "name": "cc23102025"
+    },
+    {
+      "id": 303,
+      "detail": "cc24102025 = 7073.51",
+      "value": 7073.51,
+      "kind": "def",
+      "name": "cc24102025"
+    },
+    {
+      "id": 304,
+      "detail": "cc27102025 = 7093.41",
+      "value": 7093.41,
+      "kind": "def",
+      "name": "cc27102025"
+    },
+    {
+      "id": 305,
+      "detail": "cc28102025 = 7100.65",
+      "value": 7100.65,
+      "kind": "def",
+      "name": "cc28102025"
+    },
+    {
+      "id": 306,
+      "detail": "cc25102025 = 7073.51",
+      "value": 7073.51,
+      "kind": "def",
+      "name": "cc25102025"
+    },
+    {
+      "id": 307,
+      "detail": "cc26102025 = 7073.51",
+      "value": 7073.51,
+      "kind": "def",
+      "name": "cc26102025"
+    },
+    {
+      "id": 308,
+      "detail": "cc30102025 = 7068.62",
+      "value": 7068.62,
+      "kind": "def",
+      "name": "cc30102025"
+    },
+    {
+      "id": 309,
+      "detail": "cc31102025 = 7091.26",
+      "value": 7091.26,
+      "kind": "def",
+      "name": "cc31102025"
+    },
+    {
+      "id": 310,
+      "detail": "cc29102025 = 7071.97",
+      "value": 7071.97,
+      "kind": "def",
+      "name": "cc29102025"
+    },
+    {
+      "id": 311,
+      "detail": "cc01112025 = 7091.26",
+      "value": 7091.26,
+      "kind": "def",
+      "name": "cc01112025"
+    },
+    {
+      "id": 312,
+      "detail": "cc02112025 = 7091.26",
+      "value": 7091.26,
+      "kind": "def",
+      "name": "cc02112025"
+    },
+    {
+      "id": 313,
+      "detail": "cc03112025 = 7085.93",
+      "value": 7085.93,
+      "kind": "def",
+      "name": "cc03112025"
+    },
+    {
+      "id": 314,
+      "detail": "cc05112025 = 7080.35",
+      "value": 7080.35,
+      "kind": "def",
+      "name": "cc05112025"
+    },
+    {
+      "id": 315,
+      "detail": "cc06112025 = 7071.29",
+      "value": 7071.29,
+      "kind": "def",
+      "name": "cc06112025"
+    },
+    {
+      "id": 316,
+      "detail": "cc07112025 = 7081.26",
+      "value": 7081.26,
+      "kind": "def",
+      "name": "cc07112025"
+    },
+    {
+      "id": 317,
+      "detail": "cc04112025 = 7077.2",
+      "value": 7077.2,
+      "kind": "def",
+      "name": "cc04112025"
+    },
+    {
+      "id": 318,
+      "detail": "cc10112025 = 7067.29",
+      "value": 7067.29,
+      "kind": "def",
+      "name": "cc10112025"
+    },
+    {
+      "id": 319,
+      "detail": "cc11112025 = 7052.27",
+      "value": 7052.27,
+      "kind": "def",
+      "name": "cc11112025"
+    },
+    {
+      "id": 320,
+      "detail": "cc12112025 = 7038.83",
+      "value": 7038.83,
+      "kind": "def",
+      "name": "cc12112025"
+    },
+    {
+      "id": 321,
+      "detail": "cc08112025 = 7081.26",
+      "value": 7081.26,
+      "kind": "def",
+      "name": "cc08112025"
+    },
+    {
+      "id": 322,
+      "detail": "cc09112025 = 7081.26",
+      "value": 7081.26,
+      "kind": "def",
+      "name": "cc09112025"
+    },
+    {
+      "id": 323,
+      "detail": "cc14112025 = 7033.38",
+      "value": 7033.38,
+      "kind": "def",
+      "name": "cc14112025"
+    },
+    {
+      "id": 324,
+      "detail": "cc13112025 = 7046.93",
+      "value": 7046.93,
+      "kind": "def",
+      "name": "cc13112025"
+    },
+    {
+      "id": 325,
+      "detail": "cc18112025 = 7055.33",
+      "value": 7055.33,
+      "kind": "def",
+      "name": "cc18112025"
+    },
+    {
+      "id": 326,
+      "detail": "cc19112025 = 7019.05",
+      "value": 7019.05,
+      "kind": "def",
+      "name": "cc19112025"
+    },
+    {
+      "id": 327,
+      "detail": "cc20112025 = 7014.88",
+      "value": 7014.88,
+      "kind": "def",
+      "name": "cc20112025"
+    },
+    {
+      "id": 328,
+      "detail": "cc21112025 = 6995.16",
+      "value": 6995.16,
+      "kind": "def",
+      "name": "cc21112025"
+    },
+    {
+      "id": 329,
+      "detail": "cc15112025 = 7033.38",
+      "value": 7033.38,
+      "kind": "def",
+      "name": "cc15112025"
+    },
+    {
+      "id": 330,
+      "detail": "cc16112025 = 7033.38",
+      "value": 7033.38,
+      "kind": "def",
+      "name": "cc16112025"
+    },
+    {
+      "id": 331,
+      "detail": "cc17112025 = 7045.98",
+      "value": 7045.98,
+      "kind": "def",
+      "name": "cc17112025"
+    },
+    {
+      "id": 332,
+      "detail": "cc24112025 = 7005.39",
+      "value": 7005.39,
+      "kind": "def",
+      "name": "cc24112025"
+    },
+    {
+      "id": 333,
+      "detail": "cc22112025 = 6995.16",
+      "value": 6995.16,
+      "kind": "def",
+      "name": "cc22112025"
+    },
+    {
+      "id": 334,
+      "detail": "cc23112025 = 6995.16",
+      "value": 6995.16,
+      "kind": "def",
+      "name": "cc23112025"
+    },
+    {
+      "id": 335,
+      "detail": "cc25112025 = 6993.68",
+      "value": 6993.68,
+      "kind": "def",
+      "name": "cc25112025"
+    },
+    {
+      "id": 336,
+      "detail": "cc26112025 = 6971.7",
+      "value": 6971.7,
+      "kind": "def",
+      "name": "cc26112025"
+    },
+    {
+      "id": 337,
+      "detail": "cc28112025 = 6984.17",
+      "value": 6984.17,
+      "kind": "def",
+      "name": "cc28112025"
+    },
+    {
+      "id": 338,
+      "detail": "cc27112025 = 6975.66",
+      "value": 6975.66,
+      "kind": "def",
+      "name": "cc27112025"
+    },
+    {
+      "id": 339,
+      "detail": "cc01122025 = 6922.6",
+      "value": 6922.6,
+      "kind": "def",
+      "name": "cc01122025"
+    },
+    {
+      "id": 340,
+      "detail": "cc30112025 = 6984.17",
+      "value": 6984.17,
+      "kind": "def",
+      "name": "cc30112025"
+    },
+    {
+      "id": 341,
+      "detail": "cc29112025 = 6984.17",
+      "value": 6984.17,
+      "kind": "def",
+      "name": "cc29112025"
+    },
+    {
+      "id": 342,
+      "detail": "cc02122025 = 6870.38",
+      "value": 6870.38,
+      "kind": "def",
+      "name": "cc02122025"
+    },
+    {
+      "id": 343,
+      "detail": "cc03122025 = 6866.77",
+      "value": 6866.77,
+      "kind": "def",
+      "name": "cc03122025"
+    },
+    {
+      "id": 344,
+      "detail": "cc04122025 = 6874.3",
+      "value": 6874.3,
+      "kind": "def",
+      "name": "cc04122025"
+    },
+    {
+      "id": 345,
+      "detail": "cc05122025 = 6843.1",
+      "value": 6843.1,
+      "kind": "def",
+      "name": "cc05122025"
+    },
+    {
+      "id": 346,
+      "detail": "cc09122025 = 6807.6",
+      "value": 6807.6,
+      "kind": "def",
+      "name": "cc09122025"
+    },
+    {
+      "id": 347,
+      "detail": "cc10122025 = 6750.73",
+      "value": 6750.73,
+      "kind": "def",
+      "name": "cc10122025"
+    },
+    {
+      "id": 348,
+      "detail": "cc11122025 = 6700.04",
+      "value": 6700.04,
+      "kind": "def",
+      "name": "cc11122025"
+    },
+    {
+      "id": 349,
+      "detail": "cc12122025 = 6563.38",
+      "value": 6563.38,
+      "kind": "def",
+      "name": "cc12122025"
+    },
+    {
+      "id": 350,
+      "detail": "cc06122025 = 6843.1",
+      "value": 6843.1,
+      "kind": "def",
+      "name": "cc06122025"
+    },
+    {
+      "id": 351,
+      "detail": "cc07122025 = 6843.1",
+      "value": 6843.1,
+      "kind": "def",
+      "name": "cc07122025"
+    },
+    {
+      "id": 352,
+      "detail": "cc08122025 = 6843.1",
+      "value": 6843.1,
+      "kind": "def",
+      "name": "cc08122025"
+    },
+    {
+      "id": 353,
+      "detail": "cc15122025 = 6362.12",
+      "value": 6362.12,
+      "kind": "def",
+      "name": "cc15122025"
+    },
+    {
+      "id": 354,
+      "detail": "cc16122025 = 6630.55",
+      "value": 6630.55,
+      "kind": "def",
+      "name": "cc16122025"
+    },
+    {
+      "id": 355,
+      "detail": "cc17122025 = 6670.45",
+      "value": 6670.45,
+      "kind": "def",
+      "name": "cc17122025"
+    },
+    {
+      "id": 356,
+      "detail": "cc18122025 = 6704.7",
+      "value": 6704.7,
+      "kind": "def",
+      "name": "cc18122025"
+    },
+    {
+      "id": 357,
+      "detail": "cc19122025 = 6753.99",
+      "value": 6753.99,
+      "kind": "def",
+      "name": "cc19122025"
+    },
+    {
+      "id": 358,
+      "detail": "cc13122025 = 6563.38",
+      "value": 6563.38,
+      "kind": "def",
+      "name": "cc13122025"
+    },
+    {
+      "id": 359,
+      "detail": "cc14122025 = 6563.38",
+      "value": 6563.38,
+      "kind": "def",
+      "name": "cc14122025"
+    },
+    {
+      "id": 360,
+      "detail": "cc22122025 = 6810.72",
+      "value": 6810.72,
+      "kind": "def",
+      "name": "cc22122025"
+    },
+    {
+      "id": 361,
+      "detail": "cc23122025 = 6774.27",
+      "value": 6774.27,
+      "kind": "def",
+      "name": "cc23122025"
+    },
+    {
+      "id": 362,
+      "detail": "cc20122025 = 6753.99",
+      "value": 6753.99,
+      "kind": "def",
+      "name": "cc20122025"
+    },
+    {
+      "id": 363,
+      "detail": "cc21122025 = 6753.99",
+      "value": 6753.99,
+      "kind": "def",
+      "name": "cc21122025"
+    },
+    {
+      "id": 364,
+      "detail": "cc29122025 = 6554.61",
+      "value": 6554.61,
+      "kind": "def",
+      "name": "cc29122025"
+    },
+    {
+      "id": 365,
+      "detail": "cc30122025 = 6572.46",
+      "value": 6572.46,
+      "kind": "def",
+      "name": "cc30122025"
+    },
+    {
+      "id": 366,
+      "detail": "cc24122025 = 6590.05",
+      "value": 6590.05,
+      "kind": "def",
+      "name": "cc24122025"
+    },
+    {
+      "id": 367,
+      "detail": "cc25122025 = 6590.05",
+      "value": 6590.05,
+      "kind": "def",
+      "name": "cc25122025"
+    },
+    {
+      "id": 368,
+      "detail": "cc26122025 = 6590.05",
+      "value": 6590.05,
+      "kind": "def",
+      "name": "cc26122025"
+    },
+    {
+      "id": 369,
+      "detail": "cc27122025 = 6590.05",
+      "value": 6590.05,
+      "kind": "def",
+      "name": "cc27122025"
+    },
+    {
+      "id": 370,
+      "detail": "cc28122025 = 6590.05",
+      "value": 6590.05,
+      "kind": "def",
+      "name": "cc28122025"
+    },
+    {
+      "id": 371,
+      "detail": "cc02012026 = 6719.39",
+      "value": 6719.39,
+      "kind": "def",
+      "name": "cc02012026"
+    },
+    {
+      "id": 372,
+      "detail": "cc01012026 = 6572.46",
+      "value": 6572.46,
+      "kind": "def",
+      "name": "cc01012026"
+    },
+    {
+      "id": 373,
+      "detail": "cc31122025 = 6572.46",
+      "value": 6572.46,
+      "kind": "def",
+      "name": "cc31122025"
+    },
+    {
+      "id": 374,
+      "detail": "cc05012026 = 6746.68",
+      "value": 6746.68,
+      "kind": "def",
+      "name": "cc05012026"
+    },
+    {
+      "id": 375,
+      "detail": "cc06012026 = 6613.04",
+      "value": 6613.04,
+      "kind": "def",
+      "name": "cc06012026"
+    },
+    {
+      "id": 376,
+      "detail": "cc07012026 = 6498.87",
+      "value": 6498.87,
+      "kind": "def",
+      "name": "cc07012026"
+    },
+    {
+      "id": 377,
+      "detail": "cc08012026 = 6509.76",
+      "value": 6509.76,
+      "kind": "def",
+      "name": "cc08012026"
+    },
+    {
+      "id": 378,
+      "detail": "cc09012026 = 6610.24",
+      "value": 6610.24,
+      "kind": "def",
+      "name": "cc09012026"
+    },
+    {
+      "id": 379,
+      "detail": "cc03012026 = 6719.39",
+      "value": 6719.39,
+      "kind": "def",
+      "name": "cc03012026"
+    },
+    {
+      "id": 380,
+      "detail": "cc04012026 = 6719.39",
+      "value": 6719.39,
+      "kind": "def",
+      "name": "cc04012026"
+    },
+    {
+      "id": 381,
+      "detail": "cc12012026 = 6758.81",
+      "value": 6758.81,
+      "kind": "def",
+      "name": "cc12012026"
+    },
+    {
+      "id": 382,
+      "detail": "cc13012026 = 6784.17",
+      "value": 6784.17,
+      "kind": "def",
+      "name": "cc13012026"
+    },
+    {
+      "id": 383,
+      "detail": "cc14012026 = 6750.99",
+      "value": 6750.99,
+      "kind": "def",
+      "name": "cc14012026"
+    },
+    {
+      "id": 384,
+      "detail": "cc15012026 = 6702.55",
+      "value": 6702.55,
+      "kind": "def",
+      "name": "cc15012026"
+    },
+    {
+      "id": 385,
+      "detail": "cc16012026 = 6656.89",
+      "value": 6656.89,
+      "kind": "def",
+      "name": "cc16012026"
+    },
+    {
+      "id": 386,
+      "detail": "cc10012026 = 6610.24",
+      "value": 6610.24,
+      "kind": "def",
+      "name": "cc10012026"
+    },
+    {
+      "id": 387,
+      "detail": "cc11012026 = 6610.24",
+      "value": 6610.24,
+      "kind": "def",
+      "name": "cc11012026"
+    },
+    {
+      "id": 388,
+      "detail": "cc19012026 = 6674.95",
+      "value": 6674.95,
+      "kind": "def",
+      "name": "cc19012026"
+    },
+    {
+      "id": 389,
+      "detail": "cc20012026 = 6696.54",
+      "value": 6696.54,
+      "kind": "def",
+      "name": "cc20012026"
+    },
+    {
+      "id": 390,
+      "detail": "cc21012026 = 6730.37",
+      "value": 6730.37,
+      "kind": "def",
+      "name": "cc21012026"
+    },
+    {
+      "id": 391,
+      "detail": "cc22012026 = 6684.28",
+      "value": 6684.28,
+      "kind": "def",
+      "name": "cc22012026"
+    },
+    {
+      "id": 392,
+      "detail": "cc23012026 = 6714.14",
+      "value": 6714.14,
+      "kind": "def",
+      "name": "cc23012026"
+    },
+    {
+      "id": 393,
+      "detail": "cc17012026 = 6656.89",
+      "value": 6656.89,
+      "kind": "def",
+      "name": "cc17012026"
+    },
+    {
+      "id": 394,
+      "detail": "cc18012026 = 6656.89",
+      "value": 6656.89,
+      "kind": "def",
+      "name": "cc18012026"
+    },
+    {
+      "id": 395,
+      "detail": "cc26012026 = 6695.92",
+      "value": 6695.92,
+      "kind": "def",
+      "name": "cc26012026"
+    },
+    {
+      "id": 396,
+      "detail": "cc27012026 = 6714.98",
+      "value": 6714.98,
+      "kind": "def",
+      "name": "cc27012026"
+    },
+    {
+      "id": 397,
+      "detail": "cc28012026 = 6705.26",
+      "value": 6705.26,
+      "kind": "def",
+      "name": "cc28012026"
+    },
+    {
+      "id": 398,
+      "detail": "cc29012026 = 6689.78",
+      "value": 6689.78,
+      "kind": "def",
+      "name": "cc29012026"
+    },
+    {
+      "id": 399,
+      "detail": "cc30012026 = 6642.19",
+      "value": 6642.19,
+      "kind": "def",
+      "name": "cc30012026"
+    },
+    {
+      "id": 400,
+      "detail": "cc24012026 = 6714.14",
+      "value": 6714.14,
+      "kind": "def",
+      "name": "cc24012026"
+    },
+    {
+      "id": 401,
+      "detail": "cc25012026 = 6714.14",
+      "value": 6714.14,
+      "kind": "def",
+      "name": "cc25012026"
+    },
+    {
+      "id": 402,
+      "detail": "cc03022026 = 6615.58",
+      "value": 6615.58,
+      "kind": "def",
+      "name": "cc03022026"
+    },
+    {
+      "id": 403,
+      "detail": "cc31012026 = 6642.19",
+      "value": 6642.19,
+      "kind": "def",
+      "name": "cc31012026"
+    },
+    {
+      "id": 404,
+      "detail": "cc01022026 = 6642.19",
+      "value": 6642.19,
+      "kind": "def",
+      "name": "cc01022026"
+    },
+    {
+      "id": 405,
+      "detail": "cc02022026 = 6621.68",
+      "value": 6621.68,
+      "kind": "def",
+      "name": "cc02022026"
+    },
+    {
+      "id": 406,
+      "detail": "cc05022026 = 6600.21",
+      "value": 6600.21,
+      "kind": "def",
+      "name": "cc05022026"
+    },
+    {
+      "id": 407,
+      "detail": "cc06022026 = 6591.16",
+      "value": 6591.16,
+      "kind": "def",
+      "name": "cc06022026"
+    },
+    {
+      "id": 408,
+      "detail": "cc04022026 = 6602.09",
+      "value": 6602.09,
+      "kind": "def",
+      "name": "cc04022026"
+    },
+    {
+      "id": 409,
+      "detail": "cc09022026 = 6579.28",
+      "value": 6579.28,
+      "kind": "def",
+      "name": "cc09022026"
+    },
+    {
+      "id": 410,
+      "detail": "cc07022026 = 6591.16",
+      "value": 6591.16,
+      "kind": "def",
+      "name": "cc07022026"
+    },
+    {
+      "id": 411,
+      "detail": "cc08022026 = 6591.16",
+      "value": 6591.16,
+      "kind": "def",
+      "name": "cc08022026"
+    },
+    {
+      "id": 412,
+      "detail": "cc11022026 = 6575.56",
+      "value": 6575.56,
+      "kind": "def",
+      "name": "cc11022026"
+    },
+    {
+      "id": 413,
+      "detail": "cc12022026 = 6555.3",
+      "value": 6555.3,
+      "kind": "def",
+      "name": "cc12022026"
+    },
+    {
+      "id": 414,
+      "detail": "cc10022026 = 6596.99",
+      "value": 6596.99,
+      "kind": "def",
+      "name": "cc10022026"
+    },
+    {
+      "id": 415,
+      "detail": "cc13022026 = 6531.94",
+      "value": 6531.94,
+      "kind": "def",
+      "name": "cc13022026"
+    },
+    {
+      "id": 416,
+      "detail": "cc16022026 = 6435.21",
+      "value": 6435.21,
+      "kind": "def",
+      "name": "cc16022026"
+    },
+    {
+      "id": 417,
+      "detail": "cc17022026 = 6473.08",
+      "value": 6473.08,
+      "kind": "def",
+      "name": "cc17022026"
+    },
+    {
+      "id": 418,
+      "detail": "cc18022026 = 6478.93",
+      "value": 6478.93,
+      "kind": "def",
+      "name": "cc18022026"
+    },
+    {
+      "id": 419,
+      "detail": "cc19022026 = 6459.93",
+      "value": 6459.93,
+      "kind": "def",
+      "name": "cc19022026"
+    },
+    {
+      "id": 420,
+      "detail": "cc20022026 = 6451.46",
+      "value": 6451.46,
+      "kind": "def",
+      "name": "cc20022026"
+    },
+    {
+      "id": 421,
+      "detail": "cc14022026 = 6531.94",
+      "value": 6531.94,
+      "kind": "def",
+      "name": "cc14022026"
+    },
+    {
+      "id": 422,
+      "detail": "cc15022026 = 6531.94",
+      "value": 6531.94,
+      "kind": "def",
+      "name": "cc15022026"
+    },
+    {
+      "id": 423,
+      "detail": "cc23022026 = 6449.65",
+      "value": 6449.65,
+      "kind": "def",
+      "name": "cc23022026"
+    },
+    {
+      "id": 424,
+      "detail": "cc24022026 = 6435.48",
+      "value": 6435.48,
+      "kind": "def",
+      "name": "cc24022026"
+    },
+    {
+      "id": 425,
+      "detail": "cc25022026 = 6454.42",
+      "value": 6454.42,
+      "kind": "def",
+      "name": "cc25022026"
+    },
+    {
+      "id": 426,
+      "detail": "cc21022026 = 6451.46",
+      "value": 6451.46,
+      "kind": "def",
+      "name": "cc21022026"
+    },
+    {
+      "id": 427,
+      "detail": "cc22022026 = 6451.46",
+      "value": 6451.46,
+      "kind": "def",
+      "name": "cc22022026"
+    },
+    {
+      "id": 428,
+      "detail": "cc26022026 = 6447.21",
+      "value": 6447.21,
+      "kind": "def",
+      "name": "cc26022026"
+    },
+    {
+      "id": 429,
+      "detail": "cc27022026 = 6450.3",
+      "value": 6450.3,
+      "kind": "def",
+      "name": "cc27022026"
+    },
+    {
+      "id": 430,
+      "detail": "cc03032026 = 6498.07",
+      "value": 6498.07,
+      "kind": "def",
+      "name": "cc03032026"
+    },
+    {
+      "id": 431,
+      "detail": "cc04032026 = 6542.67",
+      "value": 6542.67,
+      "kind": "def",
+      "name": "cc04032026"
+    },
+    {
+      "id": 432,
+      "detail": "cc05032026 = 6539.45",
+      "value": 6539.45,
+      "kind": "def",
+      "name": "cc05032026"
+    },
+    {
+      "id": 433,
+      "detail": "cc28022026 = 6450.3",
+      "value": 6450.3,
+      "kind": "def",
+      "name": "cc28022026"
+    },
+    {
+      "id": 434,
+      "detail": "cc06032026 = 6426.62",
+      "value": 6426.62,
+      "kind": "def",
+      "name": "cc06032026"
+    },
+    {
+      "id": 435,
+      "detail": "cc01032026 = 6450.3",
+      "value": 6450.3,
+      "kind": "def",
+      "name": "cc01032026"
+    },
+    {
+      "id": 436,
+      "detail": "cc02032026 = 6450.3",
+      "value": 6450.3,
+      "kind": "def",
+      "name": "cc02032026"
+    },
+    {
+      "id": 437,
+      "detail": "cc10032026 = 6487.9",
+      "value": 6487.9,
+      "kind": "def",
+      "name": "cc10032026"
+    },
+    {
+      "id": 438,
+      "detail": "cc11032026 = 6469.6",
+      "value": 6469.6,
+      "kind": "def",
+      "name": "cc11032026"
+    },
+    {
+      "id": 439,
+      "detail": "cc12032026 = 6446.15",
+      "value": 6446.15,
+      "kind": "def",
+      "name": "cc12032026"
+    },
+    {
+      "id": 440,
+      "detail": "cc07032026 = 6426.62",
+      "value": 6426.62,
+      "kind": "def",
+      "name": "cc07032026"
+    },
+    {
+      "id": 441,
+      "detail": "cc08032026 = 6426.62",
+      "value": 6426.62,
+      "kind": "def",
+      "name": "cc08032026"
+    },
+    {
+      "id": 442,
+      "detail": "cc09032026 = 6505.02",
+      "value": 6505.02,
+      "kind": "def",
+      "name": "cc09032026"
+    },
+    {
+      "id": 443,
+      "detail": "cc16032026 = 6473.5",
+      "value": 6473.5,
+      "kind": "def",
+      "name": "cc16032026"
+    },
+    {
+      "id": 444,
+      "detail": "cc17032026 = 6460.05",
+      "value": 6460.05,
+      "kind": "def",
+      "name": "cc17032026"
+    },
+    {
+      "id": 445,
+      "detail": "cc18032026 = 6493.97",
+      "value": 6493.97,
+      "kind": "def",
+      "name": "cc18032026"
+    },
+    {
+      "id": 446,
+      "detail": "cc19032026 = 6521.39",
+      "value": 6521.39,
+      "kind": "def",
+      "name": "cc19032026"
+    },
+    {
+      "id": 447,
+      "detail": "cc20032026 = 6531.28",
+      "value": 6531.28,
+      "kind": "def",
+      "name": "cc20032026"
+    },
+    {
+      "id": 448,
+      "detail": "cc13032026 = 6486.67",
+      "value": 6486.67,
+      "kind": "def",
+      "name": "cc13032026"
+    },
+    {
+      "id": 449,
+      "detail": "cc14032026 = 6486.67",
+      "value": 6486.67,
+      "kind": "def",
+      "name": "cc14032026"
+    },
+    {
+      "id": 450,
+      "detail": "cc15032026 = 6486.67",
+      "value": 6486.67,
+      "kind": "def",
+      "name": "cc15032026"
+    },
+    {
+      "id": 451,
+      "detail": "cc23032026 = 6534.34",
+      "value": 6534.34,
+      "kind": "def",
+      "name": "cc23032026"
+    },
+    {
+      "id": 452,
+      "detail": "cc24032026 = 6504.46",
+      "value": 6504.46,
+      "kind": "def",
+      "name": "cc24032026"
+    },
+    {
+      "id": 453,
+      "detail": "cc25032026 = 6535.74",
+      "value": 6535.74,
+      "kind": "def",
+      "name": "cc25032026"
+    },
+    {
+      "id": 454,
+      "detail": "cc21032026 = 6531.28",
+      "value": 6531.28,
+      "kind": "def",
+      "name": "cc21032026"
+    },
+    {
+      "id": 455,
+      "detail": "cc22032026 = 6531.28",
+      "value": 6531.28,
+      "kind": "def",
+      "name": "cc22032026"
+    },
+    {
+      "id": 456,
+      "detail": "cc26032026 = 6533.62",
+      "value": 6533.62,
+      "kind": "def",
+      "name": "cc26032026"
+    },
+    {
+      "id": 457,
+      "detail": "cc27032026 = 6515.21",
+      "value": 6515.21,
+      "kind": "def",
+      "name": "cc27032026"
+    },
+    {
+      "id": 458,
+      "detail": "cc31032026 = 6480.64",
+      "value": 6480.64,
+      "kind": "def",
+      "name": "cc31032026"
+    },
+    {
+      "id": 459,
+      "detail": "cc30032026 = 6470.78",
+      "value": 6470.78,
+      "kind": "def",
+      "name": "cc30032026"
+    },
+    {
+      "id": 460,
+      "detail": "cc28032026 = 6515.21",
+      "value": 6515.21,
+      "kind": "def",
+      "name": "cc28032026"
+    },
+    {
+      "id": 461,
+      "detail": "cc29032026 = 6515.21",
+      "value": 6515.21,
+      "kind": "def",
+      "name": "cc29032026"
+    },
+    {
+      "id": 462,
+      "detail": "cc06042026 = 6479.63",
+      "value": 6479.63,
+      "kind": "def",
+      "name": "cc06042026"
+    },
+    {
+      "id": 463,
+      "detail": "cc07042026 = 6485.16",
+      "value": 6485.16,
+      "kind": "def",
+      "name": "cc07042026"
+    },
+    {
+      "id": 464,
+      "detail": "cc08042026 = 6449.97",
+      "value": 6449.97,
+      "kind": "def",
+      "name": "cc08042026"
+    },
+    {
+      "id": 465,
+      "detail": "cc09042026 = 6465.73",
+      "value": 6465.73,
+      "kind": "def",
+      "name": "cc09042026"
+    },
+    {
+      "id": 466,
+      "detail": "cc10042026 = 6400.31",
+      "value": 6400.31,
+      "kind": "def",
+      "name": "cc10042026"
+    },
+    {
+      "id": 467,
+      "detail": "cc01042026 = 6475.64",
+      "value": 6475.64,
+      "kind": "def",
+      "name": "cc01042026"
+    },
+    {
+      "id": 468,
+      "detail": "cc02042026 = 6475.64",
+      "value": 6475.64,
+      "kind": "def",
+      "name": "cc02042026"
+    },
+    {
+      "id": 469,
+      "detail": "cc03042026 = 6475.64",
+      "value": 6475.64,
+      "kind": "def",
+      "name": "cc03042026"
+    },
+    {
+      "id": 470,
+      "detail": "cc04042026 = 6475.64",
+      "value": 6475.64,
+      "kind": "def",
+      "name": "cc04042026"
+    },
+    {
+      "id": 471,
+      "detail": "cc05042026 = 6475.64",
+      "value": 6475.64,
+      "kind": "def",
+      "name": "cc05042026"
+    },
+    {
+      "id": 472,
+      "detail": "cc13042026 = 6394.21",
+      "value": 6394.21,
+      "kind": "def",
+      "name": "cc13042026"
+    },
+    {
+      "id": 473,
+      "detail": "cc14042026 = 6385.52",
+      "value": 6385.52,
+      "kind": "def",
+      "name": "cc14042026"
+    },
+    {
+      "id": 474,
+      "detail": "cc15042026 = 6377.76",
+      "value": 6377.76,
+      "kind": "def",
+      "name": "cc15042026"
+    },
+    {
+      "id": 475,
+      "detail": "cc16042026 = 6368.9",
+      "value": 6368.9,
+      "kind": "def",
+      "name": "cc16042026"
+    },
+    {
+      "id": 476,
+      "detail": "cc17042026 = 6371.8",
+      "value": 6371.8,
+      "kind": "def",
+      "name": "cc17042026"
+    },
+    {
+      "id": 477,
+      "detail": "cc11042026 = 6400.31",
+      "value": 6400.31,
+      "kind": "def",
+      "name": "cc11042026"
+    },
+    {
+      "id": 478,
+      "detail": "cc12042026 = 6400.31",
+      "value": 6400.31,
+      "kind": "def",
+      "name": "cc12042026"
+    },
+    {
+      "id": 479,
+      "detail": "cc18042026 = 6371.8",
+      "value": 6371.8,
+      "kind": "def",
+      "name": "cc18042026"
+    },
+    {
+      "id": 480,
+      "detail": "cc19042026 = 6371.8",
+      "value": 6371.8,
+      "kind": "def",
+      "name": "cc19042026"
+    },
+    {
+      "id": 481,
+      "detail": "cc20042026 = 6355.07",
+      "value": 6355.07,
+      "kind": "def",
+      "name": "cc20042026"
+    },
+    {
+      "id": 482,
+      "detail": "cc21042026 = 6274.14",
+      "value": 6274.14,
+      "kind": "def",
+      "name": "cc21042026"
+    },
+    {
+      "id": 483,
+      "detail": "cc22042026 = 6324.25",
+      "value": 6324.25,
+      "kind": "def",
+      "name": "cc22042026"
+    },
+    {
+      "id": 484,
+      "detail": "cc23042026 = 6334.88",
+      "value": 6334.88,
+      "kind": "def",
+      "name": "cc23042026"
+    },
+    {
+      "id": 485,
+      "detail": "cc24042026 = 6300.15",
+      "value": 6300.15,
+      "kind": "def",
+      "name": "cc24042026"
+    },
+    {
+      "id": 486,
+      "detail": "cc25042026 = 6300.15",
+      "value": 6300.15,
+      "kind": "def",
+      "name": "cc25042026"
+    },
+    {
+      "id": 487,
+      "detail": "cc26042026 = 6300.15",
+      "value": 6300.15,
+      "kind": "def",
+      "name": "cc26042026"
+    },
+    {
+      "id": 488,
+      "detail": "cc29042026 = 6135.86",
+      "value": 6135.86,
+      "kind": "def",
+      "name": "cc29042026"
+    },
+    {
+      "id": 489,
+      "detail": "cc27042026 = 6252.39",
+      "value": 6252.39,
+      "kind": "def",
+      "name": "cc27042026"
+    },
+    {
+      "id": 490,
+      "detail": "cc28042026 = 6210.67",
+      "value": 6210.67,
+      "kind": "def",
+      "name": "cc28042026"
+    },
+    {
+      "id": 491,
+      "detail": "cc30042026 = 5981.47",
+      "value": 5981.47,
+      "kind": "def",
+      "name": "cc30042026"
+    },
+    {
+      "id": 492,
+      "detail": "cc04052026 = 6046.87",
+      "value": 6046.87,
+      "kind": "def",
+      "name": "cc04052026"
+    },
+    {
+      "id": 493,
+      "detail": "cc05052026 = 6179.09",
+      "value": 6179.09,
+      "kind": "def",
+      "name": "cc05052026"
+    },
+    {
+      "id": 494,
+      "detail": "cc01052026 = 5981.47",
+      "value": 5981.47,
+      "kind": "def",
+      "name": "cc01052026"
+    },
+    {
+      "id": 495,
+      "detail": "cc02052026 = 5981.47",
+      "value": 5981.47,
+      "kind": "def",
+      "name": "cc02052026"
+    },
+    {
+      "id": 496,
+      "detail": "cc03052026 = 5981.47",
+      "value": 5981.47,
+      "kind": "def",
+      "name": "cc03052026"
+    },
+    {
+      "id": 497,
+      "detail": "cc06052026 = 6240.84",
+      "value": 6240.84,
+      "kind": "def",
+      "name": "cc06052026"
+    },
+    {
+      "id": 498,
+      "detail": "cc07052026 = 6163.84",
+      "value": 6163.84,
+      "kind": "def",
+      "name": "cc07052026"
+    },
+    {
+      "id": 499,
+      "detail": "cc08052026 = 6147.68",
+      "value": 6147.68,
+      "kind": "def",
+      "name": "cc08052026"
+    },
+    {
+      "id": 500,
+      "detail": "cc11052026 = 6096.45",
+      "value": 6096.45,
+      "kind": "def",
+      "name": "cc11052026"
+    },
+    {
+      "id": 501,
+      "detail": "cc09052026 = 6147.68",
+      "value": 6147.68,
+      "kind": "def",
+      "name": "cc09052026"
+    },
+    {
+      "id": 502,
+      "detail": "cc10052026 = 6147.68",
+      "value": 6147.68,
+      "kind": "def",
+      "name": "cc10052026"
+    },
+    {
+      "id": 503,
+      "detail": "cc13052026 = 6086.81",
+      "value": 6086.81,
+      "kind": "def",
+      "name": "cc13052026"
+    },
+    {
+      "id": 504,
+      "detail": "cc12052026 = 6107.31",
+      "value": 6107.31,
+      "kind": "def",
+      "name": "cc12052026"
+    },
+    {
+      "id": 505,
+      "detail": "cc18052026 = 6118.61",
+      "value": 6118.61,
+      "kind": "def",
+      "name": "cc18052026"
+    },
+    {
+      "id": 506,
+      "detail": "cc19052026 = 6153.29",
+      "value": 6153.29,
+      "kind": "def",
+      "name": "cc19052026"
+    },
+    {
+      "id": 507,
+      "detail": "cc14052026 = 6086.81",
+      "value": 6086.81,
+      "kind": "def",
+      "name": "cc14052026"
+    },
+    {
+      "id": 508,
+      "detail": "cc15052026 = 6086.81",
+      "value": 6086.81,
+      "kind": "def",
+      "name": "cc15052026"
+    },
+    {
+      "id": 509,
+      "detail": "cc16052026 = 6086.81",
+      "value": 6086.81,
+      "kind": "def",
+      "name": "cc16052026"
+    },
+    {
+      "id": 510,
+      "detail": "cc17052026 = 6086.81",
+      "value": 6086.81,
+      "kind": "def",
+      "name": "cc17052026"
+    },
+    {
+      "id": 511,
+      "detail": "cc20052026 = 6161.01",
+      "value": 6161.01,
+      "kind": "def",
+      "name": "cc20052026"
+    },
+    {
+      "id": 512,
+      "detail": "cc21052026 = 6086.27",
+      "value": 6086.27,
+      "kind": "def",
+      "name": "cc21052026"
+    },
+    {
+      "id": 513,
+      "detail": "cc22052026 = 6198.85",
+      "value": 6198.85,
+      "kind": "def",
+      "name": "cc22052026"
+    },
+    {
+      "id": 514,
+      "detail": "cc25052026 = 6130.98",
+      "value": 6130.98,
+      "kind": "def",
+      "name": "cc25052026"
+    },
+    {
+      "id": 515,
+      "detail": "cc23052026 = 6198.85",
+      "value": 6198.85,
+      "kind": "def",
+      "name": "cc23052026"
+    },
+    {
+      "id": 516,
+      "detail": "cc24052026 = 6198.85",
+      "value": 6198.85,
+      "kind": "def",
+      "name": "cc24052026"
+    },
+    {
+      "id": 517,
+      "detail": "cc26052026 = 6114.13",
+      "value": 6114.13,
+      "kind": "def",
+      "name": "cc26052026"
+    },
+    {
+      "id": 518,
+      "detail": "cc27052026 = 6057.46",
+      "value": 6057.46,
+      "kind": "def",
+      "name": "cc27052026"
+    },
+    {
+      "id": 519,
+      "detail": "cc28052026 = 6014.13",
+      "value": 6014.13,
+      "kind": "def",
+      "name": "cc28052026"
+    },
+    {
+      "id": 520,
+      "detail": "cc01062026 = 6059.02",
+      "value": 6059.02,
+      "kind": "def",
+      "name": "cc01062026"
+    },
+    {
+      "id": 521,
+      "detail": "cc29052026 = 6011.46",
+      "value": 6011.46,
+      "kind": "def",
+      "name": "cc29052026"
+    },
+    {
+      "id": 522,
+      "detail": "cc30052026 = 6011.46",
+      "value": 6011.46,
+      "kind": "def",
+      "name": "cc30052026"
+    },
+    {
+      "id": 523,
+      "detail": "cc31052026 = 6011.46",
+      "value": 6011.46,
+      "kind": "def",
+      "name": "cc31052026"
+    },
+    {
+      "id": 524,
+      "detail": "cc02062026 = 6114.46",
+      "value": 6114.46,
+      "kind": "def",
+      "name": "cc02062026"
+    },
+    {
+      "id": 525,
+      "detail": "cc03062026 = 6096.49",
+      "value": 6096.49,
+      "kind": "def",
+      "name": "cc03062026"
+    },
+    {
+      "id": 526,
+      "detail": "cc04062026 = 6106.41",
+      "value": 6106.41,
+      "kind": "def",
+      "name": "cc04062026"
+    },
+    {
+      "id": 527,
+      "detail": "cc05062026 = 6147.25",
+      "value": 6147.25,
+      "kind": "def",
+      "name": "cc05062026"
+    },
+    {
+      "id": 528,
+      "detail": "cc08062026 = 6150.29",
+      "value": 6150.29,
+      "kind": "def",
+      "name": "cc08062026"
+    },
+    {
+      "id": 529,
+      "detail": "cc06062026 = 6147.25",
+      "value": 6147.25,
+      "kind": "def",
+      "name": "cc06062026"
+    },
+    {
+      "id": 530,
+      "detail": "cc07062026 = 6147.25",
+      "value": 6147.25,
+      "kind": "def",
+      "name": "cc07062026"
+    },
+    {
+      "id": 531,
+      "detail": "cc09062026 = 6171.61",
+      "value": 6171.61,
+      "kind": "def",
+      "name": "cc09062026"
+    },
+    {
+      "id": 532,
+      "detail": "cc10062026 = 6147.11",
+      "value": 6147.11,
+      "kind": "def",
+      "name": "cc10062026"
+    },
+    {
+      "id": 533,
+      "detail": "cc11062026 = 6121.55",
+      "value": 6121.55,
+      "kind": "def",
+      "name": "cc11062026"
+    },
+    {
+      "id": 534,
+      "detail": "cc15062026 = 6095.98",
+      "value": 6095.98,
+      "kind": "def",
+      "name": "cc15062026"
+    },
+    {
+      "id": 535,
+      "detail": "cc16062026 = 6110.26",
+      "value": 6110.26,
+      "kind": "def",
+      "name": "cc16062026"
+    },
+    {
+      "id": 536,
+      "detail": "cc12062026 = 6121.55",
+      "value": 6121.55,
+      "kind": "def",
+      "name": "cc12062026"
+    },
+    {
+      "id": 537,
+      "detail": "cc13062026 = 6121.55",
+      "value": 6121.55,
+      "kind": "def",
+      "name": "cc13062026"
+    },
+    {
+      "id": 538,
+      "detail": "cc14062026 = 6121.55",
+      "value": 6121.55,
+      "kind": "def",
+      "name": "cc14062026"
+    },
+    {
+      "id": 539,
+      "detail": "cc17062026 = 6086.48",
+      "value": 6086.48,
+      "kind": "def",
+      "name": "cc17062026"
+    },
+    {
+      "id": 540,
+      "detail": "cc18062026 = 6128.28",
+      "value": 6128.28,
+      "kind": "def",
+      "name": "cc18062026"
+    },
+    {
+      "id": 541,
+      "detail": "cc19062026 = 6093.57",
+      "value": 6093.57,
+      "kind": "def",
+      "name": "cc19062026"
+    },
+    {
+      "id": 542,
+      "detail": "cc23062026 = 6102.75",
+      "value": 6102.75,
+      "kind": "def",
+      "name": "cc23062026"
+    },
+    {
+      "id": 543,
+      "detail": "cc20062026 = 6093.57",
+      "value": 6093.57,
+      "kind": "def",
+      "name": "cc20062026"
+    },
+    {
+      "id": 544,
+      "detail": "cc21062026 = 6093.57",
+      "value": 6093.57,
+      "kind": "def",
+      "name": "cc21062026"
+    },
+    {
+      "id": 545,
+      "detail": "cc22062026 = 6093.57",
+      "value": 6093.57,
+      "kind": "def",
+      "name": "cc22062026"
+    },
+    {
+      "id": 546,
+      "detail": "cc24062026 = 6108.32",
+      "value": 6108.32,
+      "kind": "def",
+      "name": "cc24062026"
+    },
+    {
+      "id": 547,
+      "detail": "cc26062026 = 6085.03",
+      "value": 6085.03,
+      "kind": "def",
+      "name": "cc26062026"
+    },
+    {
+      "id": 548,
+      "detail": "cc25062026 = 6095.89",
+      "value": 6095.89,
+      "kind": "def",
+      "name": "cc25062026"
+    },
+    {
+      "id": 549,
+      "detail": "cc29062026 = 6069.32",
+      "value": 6069.32,
+      "kind": "def",
+      "name": "cc29062026"
+    },
+    {
+      "id": 550,
+      "detail": "cc27062026 = 6085.03",
+      "value": 6085.03,
+      "kind": "def",
+      "name": "cc27062026"
+    },
+    {
+      "id": 551,
+      "detail": "cc28062026 = 6085.03",
+      "value": 6085.03,
+      "kind": "def",
+      "name": "cc28062026"
+    },
+    {
+      "id": 552,
+      "detail": "cc30062026 = 6069.32",
+      "value": 6069.32,
+      "kind": "def",
+      "name": "cc30062026"
+    },
+    {
+      "id": 553,
+      "detail": "cc01072026 = 6069.7",
+      "value": 6069.7,
+      "kind": "def",
+      "name": "cc01072026"
+    },
+    {
+      "id": 554,
+      "detail": "cc02072026 = 6079.9",
+      "value": 6079.9,
+      "kind": "def",
+      "name": "cc02072026"
+    },
+    {
+      "id": 555,
+      "detail": "cc03072026 = 6062.29",
+      "value": 6062.29,
+      "kind": "def",
+      "name": "cc03072026"
+    },
+    {
+      "id": 556,
+      "detail": "cc06072026 = 6079.43",
+      "value": 6079.43,
+      "kind": "def",
+      "name": "cc06072026"
+    },
+    {
+      "id": 557,
+      "detail": "cc07072026 = 6074.31",
+      "value": 6074.31,
+      "kind": "def",
+      "name": "cc07072026"
+    },
+    {
+      "id": 558,
+      "detail": "cc08072026 = 6079.48",
+      "value": 6079.48,
+      "kind": "def",
+      "name": "cc08072026"
+    },
+    {
+      "id": 559,
+      "detail": "cc09072026 = 6073.68",
+      "value": 6073.68,
+      "kind": "def",
+      "name": "cc09072026"
+    },
+    {
+      "id": 560,
+      "detail": "cc10072026 = 6070.81",
+      "value": 6070.81,
+      "kind": "def",
+      "name": "cc10072026"
+    },
+    {
+      "id": 561,
+      "detail": "cc04072026 = 6062.29",
+      "value": 6062.29,
+      "kind": "def",
+      "name": "cc04072026"
+    },
+    {
+      "id": 562,
+      "detail": "cc05072026 = 6062.29",
+      "value": 6062.29,
+      "kind": "def",
+      "name": "cc05072026"
+    },
+    {
+      "id": 563,
+      "detail": "cc13072026 = 6058.65",
+      "value": 6058.65,
+      "kind": "def",
+      "name": "cc13072026"
+    },
+    {
+      "id": 564,
+      "detail": "cc14072026 = 6061.49",
+      "value": 6061.49,
+      "kind": "def",
+      "name": "cc14072026"
+    },
+    {
+      "id": 565,
+      "detail": "cc15072026 = 6057.47",
+      "value": 6057.47,
+      "kind": "def",
+      "name": "cc15072026"
+    },
+    {
+      "id": 566,
+      "detail": "cc16072026 = 6059.05",
+      "value": 6059.05,
+      "kind": "def",
+      "name": "cc16072026"
+    },
+    {
+      "id": 567,
+      "detail": "cc17072026 = 6055.73",
+      "value": 6055.73,
+      "kind": "def",
+      "name": "cc17072026"
+    },
+    {
+      "id": 568,
+      "detail": "cc11072026 = 6070.81",
+      "value": 6070.81,
+      "kind": "def",
+      "name": "cc11072026"
+    },
+    {
+      "id": 569,
+      "detail": "cc12072026 = 6070.81",
+      "value": 6070.81,
+      "kind": "def",
+      "name": "cc12072026"
+    },
+    {
+      "id": 570,
+      "detail": "cc20072026 = 6066.26",
+      "value": 6066.26,
+      "kind": "def",
+      "name": "cc20072026"
+    },
+    {
+      "id": 571,
+      "detail": "cc21072026 = 6058.7",
+      "value": 6058.7,
+      "kind": "def",
+      "name": "cc21072026"
+    },
+    {
+      "id": 572,
+      "detail": "cc18072026 = 6055.73",
+      "value": 6055.73,
+      "kind": "def",
+      "name": "cc18072026"
+    },
+    {
+      "id": 573,
+      "detail": "cc19072026 = 6055.73",
+      "value": 6055.73,
+      "kind": "def",
+      "name": "cc19072026"
+    },
+    {
+      "id": 574,
+      "detail": "cc22072026 = 6049.27",
+      "value": 6049.27,
+      "kind": "def",
+      "name": "cc22072026"
+    },
+    {
+      "id": 575,
+      "detail": "cc23072026 = 6042.02",
+      "value": 6042.02,
+      "kind": "def",
+      "name": "cc23072026"
+    },
+    {
+      "id": 576,
+      "detail": "cc24072026 = 6043.31",
+      "value": 6043.31,
+      "kind": "def",
+      "name": "cc24072026"
+    },
+    {
+      "id": 577,
+      "detail": "cc27072026 = 6005.69",
+      "value": 6005.69,
+      "kind": "def",
+      "name": "cc27072026"
+    },
+    {
+      "id": 578,
+      "detail": "cc28072026 = 6002.32",
+      "value": 6002.32,
+      "kind": "def",
+      "name": "cc28072026"
+    },
+    {
+      "id": 579,
+      "detail": "cc29072026 = 5964.91",
+      "value": 5964.91,
+      "kind": "def",
+      "name": "cc29072026"
+    },
+    {
+      "id": 580,
+      "detail": "cc25072026 = 6043.31",
+      "value": 6043.31,
+      "kind": "def",
+      "name": "cc25072026"
+    },
+    {
+      "id": 581,
+      "detail": "cc26072026 = 6043.31",
+      "value": 6043.31,
+      "kind": "def",
+      "name": "cc26072026"
+    },
+    {
+      "id": 582,
+      "detail": "cc30072026 = 5951.47",
+      "value": 5951.47,
+      "kind": "def",
+      "name": "cc30072026"
+    },
+    {
+      "id": 583,
+      "detail": "cc31072026 = 5959.05",
+      "value": 5959.05,
+      "kind": "def",
+      "name": "cc31072026"
+    },
+    {
+      "id": 584,
+      "detail": "cc03082026 = 5955.41",
+      "value": 5955.41,
+      "kind": "def",
+      "name": "cc03082026"
+    },
+    {
+      "id": 585,
+      "detail": "cc01082026 = 5959.05",
+      "value": 5959.05,
+      "kind": "def",
+      "name": "cc01082026"
+    },
+    {
+      "id": 586,
+      "detail": "cc02082026 = 5959.05",
+      "value": 5959.05,
+      "kind": "def",
+      "name": "cc02082026"
+    },
+    {
+      "id": 587,
+      "detail": "cv02012025 = 7889.38",
+      "value": 7889.38,
+      "kind": "def",
+      "name": "cv02012025"
+    },
+    {
+      "id": 588,
+      "detail": "cv03012025 = 7910.82",
+      "value": 7910.82,
+      "kind": "def",
+      "name": "cv03012025"
+    },
+    {
+      "id": 589,
+      "detail": "cv01012025 = 7843.41",
+      "value": 7843.41,
+      "kind": "def",
+      "name": "cv01012025"
+    },
+    {
+      "id": 590,
+      "detail": "cv06012025 = 7918.86",
+      "value": 7918.86,
+      "kind": "def",
+      "name": "cv06012025"
+    },
+    {
+      "id": 591,
+      "detail": "cv07012025 = 7889.98",
+      "value": 7889.98,
+      "kind": "def",
+      "name": "cv07012025"
+    },
+    {
+      "id": 592,
+      "detail": "cv04012025 = 7910.82",
+      "value": 7910.82,
+      "kind": "def",
+      "name": "cv04012025"
+    },
+    {
+      "id": 593,
+      "detail": "cv05012025 = 7910.82",
+      "value": 7910.82,
+      "kind": "def",
+      "name": "cv05012025"
+    },
+    {
+      "id": 594,
+      "detail": "cv09012025 = 7881.12",
+      "value": 7881.12,
+      "kind": "def",
+      "name": "cv09012025"
+    },
+    {
+      "id": 595,
+      "detail": "cv10012025 = 7883.92",
+      "value": 7883.92,
+      "kind": "def",
+      "name": "cv10012025"
+    },
+    {
+      "id": 596,
+      "detail": "cv08012025 = 7863.39",
+      "value": 7863.39,
+      "kind": "def",
+      "name": "cv08012025"
+    },
+    {
+      "id": 597,
+      "detail": "cv13012025 = 7901.96",
+      "value": 7901.96,
+      "kind": "def",
+      "name": "cv13012025"
+    },
+    {
+      "id": 598,
+      "detail": "cv11012025 = 7883.92",
+      "value": 7883.92,
+      "kind": "def",
+      "name": "cv11012025"
+    },
+    {
+      "id": 599,
+      "detail": "cv12012025 = 7883.92",
+      "value": 7883.92,
+      "kind": "def",
+      "name": "cv12012025"
+    },
+    {
+      "id": 600,
+      "detail": "cv15012025 = 7882.42",
+      "value": 7882.42,
+      "kind": "def",
+      "name": "cv15012025"
+    },
+    {
+      "id": 601,
+      "detail": "cv16012025 = 7889.07",
+      "value": 7889.07,
+      "kind": "def",
+      "name": "cv16012025"
+    },
+    {
+      "id": 602,
+      "detail": "cv17012025 = 7938.49",
+      "value": 7938.49,
+      "kind": "def",
+      "name": "cv17012025"
+    },
+    {
+      "id": 603,
+      "detail": "cv14012025 = 7882.21",
+      "value": 7882.21,
+      "kind": "def",
+      "name": "cv14012025"
+    },
+    {
+      "id": 604,
+      "detail": "cv20012025 = 7914.19",
+      "value": 7914.19,
+      "kind": "def",
+      "name": "cv20012025"
+    },
+    {
+      "id": 605,
+      "detail": "cv21012025 = 7909.91",
+      "value": 7909.91,
+      "kind": "def",
+      "name": "cv21012025"
+    },
+    {
+      "id": 606,
+      "detail": "cv22012025 = 7914.48",
+      "value": 7914.48,
+      "kind": "def",
+      "name": "cv22012025"
+    },
+    {
+      "id": 607,
+      "detail": "cv23012025 = 7921.46",
+      "value": 7921.46,
+      "kind": "def",
+      "name": "cv23012025"
+    },
+    {
+      "id": 608,
+      "detail": "cv24012025 = 7913.93",
+      "value": 7913.93,
+      "kind": "def",
+      "name": "cv24012025"
+    },
+    {
+      "id": 609,
+      "detail": "cv18012025 = 7938.49",
+      "value": 7938.49,
+      "kind": "def",
+      "name": "cv18012025"
+    },
+    {
+      "id": 610,
+      "detail": "cv19012025 = 7938.49",
+      "value": 7938.49,
+      "kind": "def",
+      "name": "cv19012025"
+    },
+    {
+      "id": 611,
+      "detail": "cv26012025 = 7913.93",
+      "value": 7913.93,
+      "kind": "def",
+      "name": "cv26012025"
+    },
+    {
+      "id": 612,
+      "detail": "cv27012025 = 7906.75",
+      "value": 7906.75,
+      "kind": "def",
+      "name": "cv27012025"
+    },
+    {
+      "id": 613,
+      "detail": "cv28012025 = 7905.87",
+      "value": 7905.87,
+      "kind": "def",
+      "name": "cv28012025"
+    },
+    {
+      "id": 614,
+      "detail": "cv29012025 = 7889.82",
+      "value": 7889.82,
+      "kind": "def",
+      "name": "cv29012025"
+    },
+    {
+      "id": 615,
+      "detail": "cv30012025 = 7892.07",
+      "value": 7892.07,
+      "kind": "def",
+      "name": "cv30012025"
+    },
+    {
+      "id": 616,
+      "detail": "cv31012025 = 7876.59",
+      "value": 7876.59,
+      "kind": "def",
+      "name": "cv31012025"
+    },
+    {
+      "id": 617,
+      "detail": "cv25012025 = 7913.93",
+      "value": 7913.93,
+      "kind": "def",
+      "name": "cv25012025"
+    },
+    {
+      "id": 618,
+      "detail": "cv03022025 = 7883.4",
+      "value": 7883.4,
+      "kind": "def",
+      "name": "cv03022025"
+    },
+    {
+      "id": 619,
+      "detail": "cv04022025 = 7938.49",
+      "value": 7938.49,
+      "kind": "def",
+      "name": "cv04022025"
+    },
+    {
+      "id": 620,
+      "detail": "cv01022025 = 7876.59",
+      "value": 7876.59,
+      "kind": "def",
+      "name": "cv01022025"
+    },
+    {
+      "id": 621,
+      "detail": "cv05022025 = 7889.67",
+      "value": 7889.67,
+      "kind": "def",
+      "name": "cv05022025"
+    },
+    {
+      "id": 622,
+      "detail": "cv06022025 = 7884.99",
+      "value": 7884.99,
+      "kind": "def",
+      "name": "cv06022025"
+    },
+    {
+      "id": 623,
+      "detail": "cv07022025 = 7884.99",
+      "value": 7884.99,
+      "kind": "def",
+      "name": "cv07022025"
+    },
+    {
+      "id": 624,
+      "detail": "cv02022025 = 7876.59",
+      "value": 7876.59,
+      "kind": "def",
+      "name": "cv02022025"
+    },
+    {
+      "id": 625,
+      "detail": "cv10022025 = 7871.09",
+      "value": 7871.09,
+      "kind": "def",
+      "name": "cv10022025"
+    },
+    {
+      "id": 626,
+      "detail": "cv11022025 = 7865.55",
+      "value": 7865.55,
+      "kind": "def",
+      "name": "cv11022025"
+    },
+    {
+      "id": 627,
+      "detail": "cv12022025 = 7885.22",
+      "value": 7885.22,
+      "kind": "def",
+      "name": "cv12022025"
+    },
+    {
+      "id": 628,
+      "detail": "cv13022025 = 7908.07",
+      "value": 7908.07,
+      "kind": "def",
+      "name": "cv13022025"
+    },
+    {
+      "id": 629,
+      "detail": "cv14022025 = 7912.94",
+      "value": 7912.94,
+      "kind": "def",
+      "name": "cv14022025"
+    },
+    {
+      "id": 630,
+      "detail": "cv08022025 = 7884.99",
+      "value": 7884.99,
+      "kind": "def",
+      "name": "cv08022025"
+    },
+    {
+      "id": 631,
+      "detail": "cv09022025 = 7884.99",
+      "value": 7884.99,
+      "kind": "def",
+      "name": "cv09022025"
+    },
+    {
+      "id": 632,
+      "detail": "cv20022025 = 7902.49",
+      "value": 7902.49,
+      "kind": "def",
+      "name": "cv20022025"
+    },
+    {
+      "id": 633,
+      "detail": "cv21022025 = 7917.59",
+      "value": 7917.59,
+      "kind": "def",
+      "name": "cv21022025"
+    },
+    {
+      "id": 634,
+      "detail": "cv15022025 = 7912.94",
+      "value": 7912.94,
+      "kind": "def",
+      "name": "cv15022025"
+    },
+    {
+      "id": 635,
+      "detail": "cv16022025 = 7912.94",
+      "value": 7912.94,
+      "kind": "def",
+      "name": "cv16022025"
+    },
+    {
+      "id": 636,
+      "detail": "cv17022025 = 7908.93",
+      "value": 7908.93,
+      "kind": "def",
+      "name": "cv17022025"
+    },
+    {
+      "id": 637,
+      "detail": "cv18022025 = 7902.33",
+      "value": 7902.33,
+      "kind": "def",
+      "name": "cv18022025"
+    },
+    {
+      "id": 638,
+      "detail": "cv19022025 = 7904.42",
+      "value": 7904.42,
+      "kind": "def",
+      "name": "cv19022025"
+    },
+    {
+      "id": 639,
+      "detail": "cv24022025 = 7927.54",
+      "value": 7927.54,
+      "kind": "def",
+      "name": "cv24022025"
+    },
+    {
+      "id": 640,
+      "detail": "cv25022025 = 7934.54",
+      "value": 7934.54,
+      "kind": "def",
+      "name": "cv25022025"
+    },
+    {
+      "id": 641,
+      "detail": "cv26022025 = 7929.55",
+      "value": 7929.55,
+      "kind": "def",
+      "name": "cv26022025"
+    },
+    {
+      "id": 642,
+      "detail": "cv27022025 = 7931.41",
+      "value": 7931.41,
+      "kind": "def",
+      "name": "cv27022025"
+    },
+    {
+      "id": 643,
+      "detail": "cv28022025 = 7926.43",
+      "value": 7926.43,
+      "kind": "def",
+      "name": "cv28022025"
+    },
+    {
+      "id": 644,
+      "detail": "cv22022025 = 7917.59",
+      "value": 7917.59,
+      "kind": "def",
+      "name": "cv22022025"
+    },
+    {
+      "id": 645,
+      "detail": "cv23022025 = 7917.59",
+      "value": 7917.59,
+      "kind": "def",
+      "name": "cv23022025"
+    },
+    {
+      "id": 646,
+      "detail": "cv04032025 = 7912.14",
+      "value": 7912.14,
+      "kind": "def",
+      "name": "cv04032025"
+    },
+    {
+      "id": 647,
+      "detail": "cv05032025 = 7919.95",
+      "value": 7919.95,
+      "kind": "def",
+      "name": "cv05032025"
+    },
+    {
+      "id": 648,
+      "detail": "cv01032025 = 7926.43",
+      "value": 7926.43,
+      "kind": "def",
+      "name": "cv01032025"
+    },
+    {
+      "id": 649,
+      "detail": "cv02032025 = 7926.43",
+      "value": 7926.43,
+      "kind": "def",
+      "name": "cv02032025"
+    },
+    {
+      "id": 650,
+      "detail": "cv03032025 = 7926.43",
+      "value": 7926.43,
+      "kind": "def",
+      "name": "cv03032025"
+    },
+    {
+      "id": 651,
+      "detail": "cv06032025 = 7928.37",
+      "value": 7928.37,
+      "kind": "def",
+      "name": "cv06032025"
+    },
+    {
+      "id": 652,
+      "detail": "cv07032025 = 7931.24",
+      "value": 7931.24,
+      "kind": "def",
+      "name": "cv07032025"
+    },
+    {
+      "id": 653,
+      "detail": "cv08032025 = 7931.24",
+      "value": 7931.24,
+      "kind": "def",
+      "name": "cv08032025"
+    },
+    {
+      "id": 654,
+      "detail": "cv09032025 = 7931.24",
+      "value": 7931.24,
+      "kind": "def",
+      "name": "cv09032025"
+    },
+    {
+      "id": 655,
+      "detail": "cv11032025 = 7925.09",
+      "value": 7925.09,
+      "kind": "def",
+      "name": "cv11032025"
+    },
+    {
+      "id": 656,
+      "detail": "cv10032025 = 7933.07",
+      "value": 7933.07,
+      "kind": "def",
+      "name": "cv10032025"
+    },
+    {
+      "id": 657,
+      "detail": "cv12032025 = 7940.33",
+      "value": 7940.33,
+      "kind": "def",
+      "name": "cv12032025"
+    },
+    {
+      "id": 658,
+      "detail": "cv13032025 = 7950.7",
+      "value": 7950.7,
+      "kind": "def",
+      "name": "cv13032025"
+    },
+    {
+      "id": 659,
+      "detail": "cv14032025 = 7975.55",
+      "value": 7975.55,
+      "kind": "def",
+      "name": "cv14032025"
+    },
+    {
+      "id": 660,
+      "detail": "cv17032025 = 7989.4",
+      "value": 7989.4,
+      "kind": "def",
+      "name": "cv17032025"
+    },
+    {
+      "id": 661,
+      "detail": "cv18032025 = 7994.8",
+      "value": 7994.8,
+      "kind": "def",
+      "name": "cv18032025"
+    },
+    {
+      "id": 662,
+      "detail": "cv19032025 = 8000.76",
+      "value": 8000.76,
+      "kind": "def",
+      "name": "cv19032025"
+    },
+    {
+      "id": 663,
+      "detail": "cv15032025 = 7975.55",
+      "value": 7975.55,
+      "kind": "def",
+      "name": "cv15032025"
+    },
+    {
+      "id": 664,
+      "detail": "cv16032025 = 7975.55",
+      "value": 7975.55,
+      "kind": "def",
+      "name": "cv16032025"
+    },
+    {
+      "id": 665,
+      "detail": "cv20032025 = 7977.19",
+      "value": 7977.19,
+      "kind": "def",
+      "name": "cv20032025"
+    },
+    {
+      "id": 666,
+      "detail": "cv21032025 = 7993.19",
+      "value": 7993.19,
+      "kind": "def",
+      "name": "cv21032025"
+    },
+    {
+      "id": 667,
+      "detail": "cv25032025 = 8018.76",
+      "value": 8018.76,
+      "kind": "def",
+      "name": "cv25032025"
+    },
+    {
+      "id": 668,
+      "detail": "cv26032025 = 8014.73",
+      "value": 8014.73,
+      "kind": "def",
+      "name": "cv26032025"
+    },
+    {
+      "id": 669,
+      "detail": "cv27032025 = 7967.73",
+      "value": 7967.73,
+      "kind": "def",
+      "name": "cv27032025"
+    },
+    {
+      "id": 670,
+      "detail": "cv28032025 = 7992.47",
+      "value": 7992.47,
+      "kind": "def",
+      "name": "cv28032025"
+    },
+    {
+      "id": 671,
+      "detail": "cv22032025 = 7993.19",
+      "value": 7993.19,
+      "kind": "def",
+      "name": "cv22032025"
+    },
+    {
+      "id": 672,
+      "detail": "cv23032025 = 7993.19",
+      "value": 7993.19,
+      "kind": "def",
+      "name": "cv23032025"
+    },
+    {
+      "id": 673,
+      "detail": "cv24032025 = 8006.62",
+      "value": 8006.62,
+      "kind": "def",
+      "name": "cv24032025"
+    },
+    {
+      "id": 674,
+      "detail": "cv31032025 = 7983.79",
+      "value": 7983.79,
+      "kind": "def",
+      "name": "cv31032025"
+    },
+    {
+      "id": 675,
+      "detail": "cv01042025 = 8013.2",
+      "value": 8013.2,
+      "kind": "def",
+      "name": "cv01042025"
+    },
+    {
+      "id": 676,
+      "detail": "cv02042025 = 8031.17",
+      "value": 8031.17,
+      "kind": "def",
+      "name": "cv02042025"
+    },
+    {
+      "id": 677,
+      "detail": "cv03042025 = 8023.49",
+      "value": 8023.49,
+      "kind": "def",
+      "name": "cv03042025"
+    },
+    {
+      "id": 678,
+      "detail": "cv29032025 = 7992.47",
+      "value": 7992.47,
+      "kind": "def",
+      "name": "cv29032025"
+    },
+    {
+      "id": 679,
+      "detail": "cv30032025 = 7992.47",
+      "value": 7992.47,
+      "kind": "def",
+      "name": "cv30032025"
+    },
+    {
+      "id": 680,
+      "detail": "cv04042025 = 8009.4",
+      "value": 8009.4,
+      "kind": "def",
+      "name": "cv04042025"
+    },
+    {
+      "id": 681,
+      "detail": "cv07042025 = 8028.11",
+      "value": 8028.11,
+      "kind": "def",
+      "name": "cv07042025"
+    },
+    {
+      "id": 682,
+      "detail": "cv08042025 = 8005.92",
+      "value": 8005.92,
+      "kind": "def",
+      "name": "cv08042025"
+    },
+    {
+      "id": 683,
+      "detail": "cv09042025 = 8016.67",
+      "value": 8016.67,
+      "kind": "def",
+      "name": "cv09042025"
+    },
+    {
+      "id": 684,
+      "detail": "cv10042025 = 8003.34",
+      "value": 8003.34,
+      "kind": "def",
+      "name": "cv10042025"
+    },
+    {
+      "id": 685,
+      "detail": "cv11042025 = 8007.36",
+      "value": 8007.36,
+      "kind": "def",
+      "name": "cv11042025"
+    },
+    {
+      "id": 686,
+      "detail": "cv05042025 = 8009.4",
+      "value": 8009.4,
+      "kind": "def",
+      "name": "cv05042025"
+    },
+    {
+      "id": 687,
+      "detail": "cv06042025 = 8009.4",
+      "value": 8009.4,
+      "kind": "def",
+      "name": "cv06042025"
+    },
+    {
+      "id": 688,
+      "detail": "cv14042025 = 7997.25",
+      "value": 7997.25,
+      "kind": "def",
+      "name": "cv14042025"
+    },
+    {
+      "id": 689,
+      "detail": "cv15042025 = 8004.29",
+      "value": 8004.29,
+      "kind": "def",
+      "name": "cv15042025"
+    },
+    {
+      "id": 690,
+      "detail": "cv12042025 = 8007.36",
+      "value": 8007.36,
+      "kind": "def",
+      "name": "cv12042025"
+    },
+    {
+      "id": 691,
+      "detail": "cv13042025 = 8007.36",
+      "value": 8007.36,
+      "kind": "def",
+      "name": "cv13042025"
+    },
+    {
+      "id": 692,
+      "detail": "cv21042025 = 8008.32",
+      "value": 8008.32,
+      "kind": "def",
+      "name": "cv21042025"
+    },
+    {
+      "id": 693,
+      "detail": "cv22042025 = 8007.57",
+      "value": 8007.57,
+      "kind": "def",
+      "name": "cv22042025"
+    },
+    {
+      "id": 694,
+      "detail": "cv23042025 = 8005.41",
+      "value": 8005.41,
+      "kind": "def",
+      "name": "cv23042025"
+    },
+    {
+      "id": 695,
+      "detail": "cv24042025 = 8004.47",
+      "value": 8004.47,
+      "kind": "def",
+      "name": "cv24042025"
+    },
+    {
+      "id": 696,
+      "detail": "cv25042025 = 8013.98",
+      "value": 8013.98,
+      "kind": "def",
+      "name": "cv25042025"
+    },
+    {
+      "id": 697,
+      "detail": "cv16042025 = 8011.82",
+      "value": 8011.82,
+      "kind": "def",
+      "name": "cv16042025"
+    },
+    {
+      "id": 698,
+      "detail": "cv17042025 = 8011.82",
+      "value": 8011.82,
+      "kind": "def",
+      "name": "cv17042025"
+    },
+    {
+      "id": 699,
+      "detail": "cv18042025 = 8011.82",
+      "value": 8011.82,
+      "kind": "def",
+      "name": "cv18042025"
+    },
+    {
+      "id": 700,
+      "detail": "cv19042025 = 8011.82",
+      "value": 8011.82,
+      "kind": "def",
+      "name": "cv19042025"
+    },
+    {
+      "id": 701,
+      "detail": "cv20042025 = 8011.82",
+      "value": 8011.82,
+      "kind": "def",
+      "name": "cv20042025"
+    },
+    {
+      "id": 702,
+      "detail": "cv27042025 = 8013.98",
+      "value": 8013.98,
+      "kind": "def",
+      "name": "cv27042025"
+    },
+    {
+      "id": 703,
+      "detail": "cv28042025 = 8017.22",
+      "value": 8017.22,
+      "kind": "def",
+      "name": "cv28042025"
+    },
+    {
+      "id": 704,
+      "detail": "cv29042025 = 8014.15",
+      "value": 8014.15,
+      "kind": "def",
+      "name": "cv29042025"
+    },
+    {
+      "id": 705,
+      "detail": "cv30042025 = 8007.75",
+      "value": 8007.75,
+      "kind": "def",
+      "name": "cv30042025"
+    },
+    {
+      "id": 706,
+      "detail": "cv26042025 = 8013.98",
+      "value": 8013.98,
+      "kind": "def",
+      "name": "cv26042025"
+    },
+    {
+      "id": 707,
+      "detail": "cv02052025 = 8000.91",
+      "value": 8000.91,
+      "kind": "def",
+      "name": "cv02052025"
+    },
+    {
+      "id": 708,
+      "detail": "cv01052025 = 8007.75",
+      "value": 8007.75,
+      "kind": "def",
+      "name": "cv01052025"
+    },
+    {
+      "id": 709,
+      "detail": "cv05052025 = 8014.01",
+      "value": 8014.01,
+      "kind": "def",
+      "name": "cv05052025"
+    },
+    {
+      "id": 710,
+      "detail": "cv06052025 = 7997.78",
+      "value": 7997.78,
+      "kind": "def",
+      "name": "cv06052025"
+    },
+    {
+      "id": 711,
+      "detail": "cv07052025 = 7990.71",
+      "value": 7990.71,
+      "kind": "def",
+      "name": "cv07052025"
+    },
+    {
+      "id": 712,
+      "detail": "cv08052025 = 7999.75",
+      "value": 7999.75,
+      "kind": "def",
+      "name": "cv08052025"
+    },
+    {
+      "id": 713,
+      "detail": "cv09052025 = 7997.34",
+      "value": 7997.34,
+      "kind": "def",
+      "name": "cv09052025"
+    },
+    {
+      "id": 714,
+      "detail": "cv03052025 = 8000.91",
+      "value": 8000.91,
+      "kind": "def",
+      "name": "cv03052025"
+    },
+    {
+      "id": 715,
+      "detail": "cv04052025 = 8000.91",
+      "value": 8000.91,
+      "kind": "def",
+      "name": "cv04052025"
+    },
+    {
+      "id": 716,
+      "detail": "cv12052025 = 7988.68",
+      "value": 7988.68,
+      "kind": "def",
+      "name": "cv12052025"
+    },
+    {
+      "id": 717,
+      "detail": "cv13052025 = 7986.95",
+      "value": 7986.95,
+      "kind": "def",
+      "name": "cv13052025"
+    },
+    {
+      "id": 718,
+      "detail": "cv10052025 = 7997.34",
+      "value": 7997.34,
+      "kind": "def",
+      "name": "cv10052025"
+    },
+    {
+      "id": 719,
+      "detail": "cv11052025 = 7997.34",
+      "value": 7997.34,
+      "kind": "def",
+      "name": "cv11052025"
+    },
+    {
+      "id": 720,
+      "detail": "cv16052025 = 7991.91",
+      "value": 7991.91,
+      "kind": "def",
+      "name": "cv16052025"
+    },
+    {
+      "id": 721,
+      "detail": "cv14052025 = 7986.95",
+      "value": 7986.95,
+      "kind": "def",
+      "name": "cv14052025"
+    },
+    {
+      "id": 722,
+      "detail": "cv15052025 = 7986.95",
+      "value": 7986.95,
+      "kind": "def",
+      "name": "cv15052025"
+    },
+    {
+      "id": 723,
+      "detail": "cv19052025 = 7987.31",
+      "value": 7987.31,
+      "kind": "def",
+      "name": "cv19052025"
+    },
+    {
+      "id": 724,
+      "detail": "cv20052025 = 7991.98",
+      "value": 7991.98,
+      "kind": "def",
+      "name": "cv20052025"
+    },
+    {
+      "id": 725,
+      "detail": "cv21052025 = 7977.11",
+      "value": 7977.11,
+      "kind": "def",
+      "name": "cv21052025"
+    },
+    {
+      "id": 726,
+      "detail": "cv22052025 = 7980.34",
+      "value": 7980.34,
+      "kind": "def",
+      "name": "cv22052025"
+    },
+    {
+      "id": 727,
+      "detail": "cv23052025 = 7990.13",
+      "value": 7990.13,
+      "kind": "def",
+      "name": "cv23052025"
+    },
+    {
+      "id": 728,
+      "detail": "cv17052025 = 7991.91",
+      "value": 7991.91,
+      "kind": "def",
+      "name": "cv17052025"
+    },
+    {
+      "id": 729,
+      "detail": "cv18052025 = 7991.91",
+      "value": 7991.91,
+      "kind": "def",
+      "name": "cv18052025"
+    },
+    {
+      "id": 730,
+      "detail": "cv26052025 = 7995.26",
+      "value": 7995.26,
+      "kind": "def",
+      "name": "cv26052025"
+    },
+    {
+      "id": 731,
+      "detail": "cv27052025 = 8000.53",
+      "value": 8000.53,
+      "kind": "def",
+      "name": "cv27052025"
+    },
+    {
+      "id": 732,
+      "detail": "cv28052025 = 7995.7",
+      "value": 7995.7,
+      "kind": "def",
+      "name": "cv28052025"
+    },
+    {
+      "id": 733,
+      "detail": "cv29052025 = 7979.7",
+      "value": 7979.7,
+      "kind": "def",
+      "name": "cv29052025"
+    },
+    {
+      "id": 734,
+      "detail": "cv30052025 = 7956.93",
+      "value": 7956.93,
+      "kind": "def",
+      "name": "cv30052025"
+    },
+    {
+      "id": 735,
+      "detail": "cv24052025 = 7990.13",
+      "value": 7990.13,
+      "kind": "def",
+      "name": "cv24052025"
+    },
+    {
+      "id": 736,
+      "detail": "cv25052025 = 7990.13",
+      "value": 7990.13,
+      "kind": "def",
+      "name": "cv25052025"
+    },
+    {
+      "id": 737,
+      "detail": "cv02062025 = 7994.87",
+      "value": 7994.87,
+      "kind": "def",
+      "name": "cv02062025"
+    },
+    {
+      "id": 738,
+      "detail": "cv03062025 = 7990.71",
+      "value": 7990.71,
+      "kind": "def",
+      "name": "cv03062025"
+    },
+    {
+      "id": 739,
+      "detail": "cv31052025 = 7956.93",
+      "value": 7956.93,
+      "kind": "def",
+      "name": "cv31052025"
+    },
+    {
+      "id": 740,
+      "detail": "cv01062025 = 7956.93",
+      "value": 7956.93,
+      "kind": "def",
+      "name": "cv01062025"
+    },
+    {
+      "id": 741,
+      "detail": "cv04062025 = 7970.34",
+      "value": 7970.34,
+      "kind": "def",
+      "name": "cv04062025"
+    },
+    {
+      "id": 742,
+      "detail": "cv05062025 = 7962.05",
+      "value": 7962.05,
+      "kind": "def",
+      "name": "cv05062025"
+    },
+    {
+      "id": 743,
+      "detail": "cv06062025 = 7960.6",
+      "value": 7960.6,
+      "kind": "def",
+      "name": "cv06062025"
+    },
+    {
+      "id": 744,
+      "detail": "cv09062025 = 7954.02",
+      "value": 7954.02,
+      "kind": "def",
+      "name": "cv09062025"
+    },
+    {
+      "id": 745,
+      "detail": "cv10062025 = 7969.02",
+      "value": 7969.02,
+      "kind": "def",
+      "name": "cv10062025"
+    },
+    {
+      "id": 746,
+      "detail": "cv11062025 = 7979.32",
+      "value": 7979.32,
+      "kind": "def",
+      "name": "cv11062025"
+    },
+    {
+      "id": 747,
+      "detail": "cv12062025 = 7961.63",
+      "value": 7961.63,
+      "kind": "def",
+      "name": "cv12062025"
+    },
+    {
+      "id": 748,
+      "detail": "cv13062025 = 7960.25",
+      "value": 7960.25,
+      "kind": "def",
+      "name": "cv13062025"
+    },
+    {
+      "id": 749,
+      "detail": "cv07062025 = 7960.6",
+      "value": 7960.6,
+      "kind": "def",
+      "name": "cv07062025"
+    },
+    {
+      "id": 750,
+      "detail": "cv08062025 = 7960.6",
+      "value": 7960.6,
+      "kind": "def",
+      "name": "cv08062025"
+    },
+    {
+      "id": 751,
+      "detail": "cv17062025 = 7978.83",
+      "value": 7978.83,
+      "kind": "def",
+      "name": "cv17062025"
+    },
+    {
+      "id": 752,
+      "detail": "cv18062025 = 7978.19",
+      "value": 7978.19,
+      "kind": "def",
+      "name": "cv18062025"
+    },
+    {
+      "id": 753,
+      "detail": "cv19062025 = 7984.57",
+      "value": 7984.57,
+      "kind": "def",
+      "name": "cv19062025"
+    },
+    {
+      "id": 754,
+      "detail": "cv20062025 = 7966.1",
+      "value": 7966.1,
+      "kind": "def",
+      "name": "cv20062025"
+    },
+    {
+      "id": 755,
+      "detail": "cv14062025 = 7960.25",
+      "value": 7960.25,
+      "kind": "def",
+      "name": "cv14062025"
+    },
+    {
+      "id": 756,
+      "detail": "cv15062025 = 7960.25",
+      "value": 7960.25,
+      "kind": "def",
+      "name": "cv15062025"
+    },
+    {
+      "id": 757,
+      "detail": "cv16062025 = 7960.25",
+      "value": 7960.25,
+      "kind": "def",
+      "name": "cv16062025"
+    },
+    {
+      "id": 758,
+      "detail": "cv23062025 = 7976.16",
+      "value": 7976.16,
+      "kind": "def",
+      "name": "cv23062025"
+    },
+    {
+      "id": 759,
+      "detail": "cv24062025 = 7981.23",
+      "value": 7981.23,
+      "kind": "def",
+      "name": "cv24062025"
+    },
+    {
+      "id": 760,
+      "detail": "cv25062025 = 7964.1",
+      "value": 7964.1,
+      "kind": "def",
+      "name": "cv25062025"
+    },
+    {
+      "id": 761,
+      "detail": "cv26062025 = 7951.67",
+      "value": 7951.67,
+      "kind": "def",
+      "name": "cv26062025"
+    },
+    {
+      "id": 762,
+      "detail": "cv27062025 = 7905.6",
+      "value": 7905.6,
+      "kind": "def",
+      "name": "cv27062025"
+    },
+    {
+      "id": 763,
+      "detail": "cv21062025 = 7966.1",
+      "value": 7966.1,
+      "kind": "def",
+      "name": "cv21062025"
+    },
+    {
+      "id": 764,
+      "detail": "cv22062025 = 7966.1",
+      "value": 7966.1,
+      "kind": "def",
+      "name": "cv22062025"
+    },
+    {
+      "id": 765,
+      "detail": "cv30062025 = 7807.41",
+      "value": 7807.41,
+      "kind": "def",
+      "name": "cv30062025"
+    },
+    {
+      "id": 766,
+      "detail": "cv28062025 = 7905.6",
+      "value": 7905.6,
+      "kind": "def",
+      "name": "cv28062025"
+    },
+    {
+      "id": 767,
+      "detail": "cv29062025 = 7905.6",
+      "value": 7905.6,
+      "kind": "def",
+      "name": "cv29062025"
+    },
+    {
+      "id": 768,
+      "detail": "cv01072025 = 7714.64",
+      "value": 7714.64,
+      "kind": "def",
+      "name": "cv01072025"
+    },
+    {
+      "id": 769,
+      "detail": "cv02072025 = 7719.64",
+      "value": 7719.64,
+      "kind": "def",
+      "name": "cv02072025"
+    },
+    {
+      "id": 770,
+      "detail": "cv03072025 = 7802.7",
+      "value": 7802.7,
+      "kind": "def",
+      "name": "cv03072025"
+    },
+    {
+      "id": 771,
+      "detail": "cv04072025 = 7714.43",
+      "value": 7714.43,
+      "kind": "def",
+      "name": "cv04072025"
+    },
+    {
+      "id": 772,
+      "detail": "cv07072025 = 7722.59",
+      "value": 7722.59,
+      "kind": "def",
+      "name": "cv07072025"
+    },
+    {
+      "id": 773,
+      "detail": "cv08072025 = 7705.18",
+      "value": 7705.18,
+      "kind": "def",
+      "name": "cv08072025"
+    },
+    {
+      "id": 774,
+      "detail": "cv09072025 = 7695.53",
+      "value": 7695.53,
+      "kind": "def",
+      "name": "cv09072025"
+    },
+    {
+      "id": 775,
+      "detail": "cv10072025 = 7630.89",
+      "value": 7630.89,
+      "kind": "def",
+      "name": "cv10072025"
+    },
+    {
+      "id": 776,
+      "detail": "cv11072025 = 7612.92",
+      "value": 7612.92,
+      "kind": "def",
+      "name": "cv11072025"
+    },
+    {
+      "id": 777,
+      "detail": "cv05072025 = 7714.43",
+      "value": 7714.43,
+      "kind": "def",
+      "name": "cv05072025"
+    },
+    {
+      "id": 778,
+      "detail": "cv06072025 = 7714.43",
+      "value": 7714.43,
+      "kind": "def",
+      "name": "cv06072025"
+    },
+    {
+      "id": 779,
+      "detail": "cv14072025 = 7620.18",
+      "value": 7620.18,
+      "kind": "def",
+      "name": "cv14072025"
+    },
+    {
+      "id": 780,
+      "detail": "cv15072025 = 7591.53",
+      "value": 7591.53,
+      "kind": "def",
+      "name": "cv15072025"
+    },
+    {
+      "id": 781,
+      "detail": "cv12072025 = 7612.92",
+      "value": 7612.92,
+      "kind": "def",
+      "name": "cv12072025"
+    },
+    {
+      "id": 782,
+      "detail": "cv13072025 = 7612.92",
+      "value": 7612.92,
+      "kind": "def",
+      "name": "cv13072025"
+    },
+    {
+      "id": 783,
+      "detail": "cv16072025 = 7587.15",
+      "value": 7587.15,
+      "kind": "def",
+      "name": "cv16072025"
+    },
+    {
+      "id": 784,
+      "detail": "cv18072025 = 7446.12",
+      "value": 7446.12,
+      "kind": "def",
+      "name": "cv18072025"
+    },
+    {
+      "id": 785,
+      "detail": "cv17072025 = 7523.02",
+      "value": 7523.02,
+      "kind": "def",
+      "name": "cv17072025"
+    },
+    {
+      "id": 786,
+      "detail": "cv21072025 = 7391.06",
+      "value": 7391.06,
+      "kind": "def",
+      "name": "cv21072025"
+    },
+    {
+      "id": 787,
+      "detail": "cv22072025 = 7434.95",
+      "value": 7434.95,
+      "kind": "def",
+      "name": "cv22072025"
+    },
+    {
+      "id": 788,
+      "detail": "cv23072025 = 7492.08",
+      "value": 7492.08,
+      "kind": "def",
+      "name": "cv23072025"
+    },
+    {
+      "id": 789,
+      "detail": "cv24072025 = 7463.21",
+      "value": 7463.21,
+      "kind": "def",
+      "name": "cv24072025"
+    },
+    {
+      "id": 790,
+      "detail": "cv25072025 = 7452.27",
+      "value": 7452.27,
+      "kind": "def",
+      "name": "cv25072025"
+    },
+    {
+      "id": 791,
+      "detail": "cv19072025 = 7446.12",
+      "value": 7446.12,
+      "kind": "def",
+      "name": "cv19072025"
+    },
+    {
+      "id": 792,
+      "detail": "cv20072025 = 7446.12",
+      "value": 7446.12,
+      "kind": "def",
+      "name": "cv20072025"
+    },
+    {
+      "id": 793,
+      "detail": "cv26072025 = 7452.27",
+      "value": 7452.27,
+      "kind": "def",
+      "name": "cv26072025"
+    },
+    {
+      "id": 794,
+      "detail": "cv27072025 = 7452.27",
+      "value": 7452.27,
+      "kind": "def",
+      "name": "cv27072025"
+    },
+    {
+      "id": 795,
+      "detail": "cv28072025 = 7390.06",
+      "value": 7390.06,
+      "kind": "def",
+      "name": "cv28072025"
+    },
+    {
+      "id": 796,
+      "detail": "cv29072025 = 7387.83",
+      "value": 7387.83,
+      "kind": "def",
+      "name": "cv29072025"
+    },
+    {
+      "id": 797,
+      "detail": "cv30072025 = 7400.64",
+      "value": 7400.64,
+      "kind": "def",
+      "name": "cv30072025"
+    },
+    {
+      "id": 798,
+      "detail": "cv31072025 = 7405.11",
+      "value": 7405.11,
+      "kind": "def",
+      "name": "cv31072025"
+    },
+    {
+      "id": 799,
+      "detail": "cv01082025 = 7416.33",
+      "value": 7416.33,
+      "kind": "def",
+      "name": "cv01082025"
+    },
+    {
+      "id": 800,
+      "detail": "cv02082025 = 7416.33",
+      "value": 7416.33,
+      "kind": "def",
+      "name": "cv02082025"
+    },
+    {
+      "id": 801,
+      "detail": "cv03082025 = 7416.33",
+      "value": 7416.33,
+      "kind": "def",
+      "name": "cv03082025"
+    },
+    {
+      "id": 802,
+      "detail": "cv04082025 = 7382.58",
+      "value": 7382.58,
+      "kind": "def",
+      "name": "cv04082025"
+    },
+    {
+      "id": 803,
+      "detail": "cv05082025 = 7357.34",
+      "value": 7357.34,
+      "kind": "def",
+      "name": "cv05082025"
+    },
+    {
+      "id": 804,
+      "detail": "cv06082025 = 7339.61",
+      "value": 7339.61,
+      "kind": "def",
+      "name": "cv06082025"
+    },
+    {
+      "id": 805,
+      "detail": "cv07082025 = 7301.03",
+      "value": 7301.03,
+      "kind": "def",
+      "name": "cv07082025"
+    },
+    {
+      "id": 806,
+      "detail": "cv08082025 = 7268.16",
+      "value": 7268.16,
+      "kind": "def",
+      "name": "cv08082025"
+    },
+    {
+      "id": 807,
+      "detail": "cv11082025 = 7275.65",
+      "value": 7275.65,
+      "kind": "def",
+      "name": "cv11082025"
+    },
+    {
+      "id": 808,
+      "detail": "cv12082025 = 7267.05",
+      "value": 7267.05,
+      "kind": "def",
+      "name": "cv12082025"
+    },
+    {
+      "id": 809,
+      "detail": "cv13082025 = 7237.76",
+      "value": 7237.76,
+      "kind": "def",
+      "name": "cv13082025"
+    },
+    {
+      "id": 810,
+      "detail": "cv09082025 = 7268.16",
+      "value": 7268.16,
+      "kind": "def",
+      "name": "cv09082025"
+    },
+    {
+      "id": 811,
+      "detail": "cv10082025 = 7268.16",
+      "value": 7268.16,
+      "kind": "def",
+      "name": "cv10082025"
+    },
+    {
+      "id": 812,
+      "detail": "cv18082025 = 7204.75",
+      "value": 7204.75,
+      "kind": "def",
+      "name": "cv18082025"
+    },
+    {
+      "id": 813,
+      "detail": "cv19082025 = 7302.54",
+      "value": 7302.54,
+      "kind": "def",
+      "name": "cv19082025"
+    },
+    {
+      "id": 814,
+      "detail": "cv20082025 = 7363.35",
+      "value": 7363.35,
+      "kind": "def",
+      "name": "cv20082025"
+    },
+    {
+      "id": 815,
+      "detail": "cv21082025 = 7410.68",
+      "value": 7410.68,
+      "kind": "def",
+      "name": "cv21082025"
+    },
+    {
+      "id": 816,
+      "detail": "cv22082025 = 7403.44",
+      "value": 7403.44,
+      "kind": "def",
+      "name": "cv22082025"
+    },
+    {
+      "id": 817,
+      "detail": "cv14082025 = 7183.31",
+      "value": 7183.31,
+      "kind": "def",
+      "name": "cv14082025"
+    },
+    {
+      "id": 818,
+      "detail": "cv15082025 = 7183.31",
+      "value": 7183.31,
+      "kind": "def",
+      "name": "cv15082025"
+    },
+    {
+      "id": 819,
+      "detail": "cv16082025 = 7183.31",
+      "value": 7183.31,
+      "kind": "def",
+      "name": "cv16082025"
+    },
+    {
+      "id": 820,
+      "detail": "cv17082025 = 7183.31",
+      "value": 7183.31,
+      "kind": "def",
+      "name": "cv17082025"
+    },
+    {
+      "id": 821,
+      "detail": "cv25082025 = 7387.6",
+      "value": 7387.6,
+      "kind": "def",
+      "name": "cv25082025"
+    },
+    {
+      "id": 822,
+      "detail": "cv26082025 = 7316.64",
+      "value": 7316.64,
+      "kind": "def",
+      "name": "cv26082025"
+    },
+    {
+      "id": 823,
+      "detail": "cv27082025 = 7307.15",
+      "value": 7307.15,
+      "kind": "def",
+      "name": "cv27082025"
+    },
+    {
+      "id": 824,
+      "detail": "cv28082025 = 7356.76",
+      "value": 7356.76,
+      "kind": "def",
+      "name": "cv28082025"
+    },
+    {
+      "id": 825,
+      "detail": "cv29082025 = 7329.94",
+      "value": 7329.94,
+      "kind": "def",
+      "name": "cv29082025"
+    },
+    {
+      "id": 826,
+      "detail": "cv23082025 = 7403.44",
+      "value": 7403.44,
+      "kind": "def",
+      "name": "cv23082025"
+    },
+    {
+      "id": 827,
+      "detail": "cv24082025 = 7403.44",
+      "value": 7403.44,
+      "kind": "def",
+      "name": "cv24082025"
+    },
+    {
+      "id": 828,
+      "detail": "cv01092025 = 7305.57",
+      "value": 7305.57,
+      "kind": "def",
+      "name": "cv01092025"
+    },
+    {
+      "id": 829,
+      "detail": "cv30082025 = 7329.94",
+      "value": 7329.94,
+      "kind": "def",
+      "name": "cv30082025"
+    },
+    {
+      "id": 830,
+      "detail": "cv31082025 = 7329.94",
+      "value": 7329.94,
+      "kind": "def",
+      "name": "cv31082025"
+    },
+    {
+      "id": 831,
+      "detail": "cv02092025 = 7315.93",
+      "value": 7315.93,
+      "kind": "def",
+      "name": "cv02092025"
+    },
+    {
+      "id": 832,
+      "detail": "cv03092025 = 7301.01",
+      "value": 7301.01,
+      "kind": "def",
+      "name": "cv03092025"
+    },
+    {
+      "id": 833,
+      "detail": "cv04092025 = 7240.01",
+      "value": 7240.01,
+      "kind": "def",
+      "name": "cv04092025"
+    },
+    {
+      "id": 834,
+      "detail": "cv08092025 = 7139.13",
+      "value": 7139.13,
+      "kind": "def",
+      "name": "cv08092025"
+    },
+    {
+      "id": 835,
+      "detail": "cv09092025 = 7185.66",
+      "value": 7185.66,
+      "kind": "def",
+      "name": "cv09092025"
+    },
+    {
+      "id": 836,
+      "detail": "cv10092025 = 7186.37",
+      "value": 7186.37,
+      "kind": "def",
+      "name": "cv10092025"
+    },
+    {
+      "id": 837,
+      "detail": "cv11092025 = 7166.02",
+      "value": 7166.02,
+      "kind": "def",
+      "name": "cv11092025"
+    },
+    {
+      "id": 838,
+      "detail": "cv12092025 = 7201.77",
+      "value": 7201.77,
+      "kind": "def",
+      "name": "cv12092025"
+    },
+    {
+      "id": 839,
+      "detail": "cv05092025 = 7240.01",
+      "value": 7240.01,
+      "kind": "def",
+      "name": "cv05092025"
+    },
+    {
+      "id": 840,
+      "detail": "cv06092025 = 7240.01",
+      "value": 7240.01,
+      "kind": "def",
+      "name": "cv06092025"
+    },
+    {
+      "id": 841,
+      "detail": "cv07092025 = 7240.01",
+      "value": 7240.01,
+      "kind": "def",
+      "name": "cv07092025"
+    },
+    {
+      "id": 842,
+      "detail": "cv15092025 = 7232.43",
+      "value": 7232.43,
+      "kind": "def",
+      "name": "cv15092025"
+    },
+    {
+      "id": 843,
+      "detail": "cv16092025 = 7165.39",
+      "value": 7165.39,
+      "kind": "def",
+      "name": "cv16092025"
+    },
+    {
+      "id": 844,
+      "detail": "cv17092025 = 7170.63",
+      "value": 7170.63,
+      "kind": "def",
+      "name": "cv17092025"
+    },
+    {
+      "id": 845,
+      "detail": "cv18092025 = 7185.4",
+      "value": 7185.4,
+      "kind": "def",
+      "name": "cv18092025"
+    },
+    {
+      "id": 846,
+      "detail": "cv13092025 = 7201.77",
+      "value": 7201.77,
+      "kind": "def",
+      "name": "cv13092025"
+    },
+    {
+      "id": 847,
+      "detail": "cv14092025 = 7201.77",
+      "value": 7201.77,
+      "kind": "def",
+      "name": "cv14092025"
+    },
+    {
+      "id": 848,
+      "detail": "cv22092025 = 7101.25",
+      "value": 7101.25,
+      "kind": "def",
+      "name": "cv22092025"
+    },
+    {
+      "id": 849,
+      "detail": "cv19092025 = 7173.32",
+      "value": 7173.32,
+      "kind": "def",
+      "name": "cv19092025"
+    },
+    {
+      "id": 850,
+      "detail": "cv20092025 = 7173.32",
+      "value": 7173.32,
+      "kind": "def",
+      "name": "cv20092025"
+    },
+    {
+      "id": 851,
+      "detail": "cv21092025 = 7173.32",
+      "value": 7173.32,
+      "kind": "def",
+      "name": "cv21092025"
+    },
+    {
+      "id": 852,
+      "detail": "cv24092025 = 7066.03",
+      "value": 7066.03,
+      "kind": "def",
+      "name": "cv24092025"
+    },
+    {
+      "id": 853,
+      "detail": "cv23092025 = 7063.7",
+      "value": 7063.7,
+      "kind": "def",
+      "name": "cv23092025"
+    },
+    {
+      "id": 854,
+      "detail": "cv26092025 = 7061.56",
+      "value": 7061.56,
+      "kind": "def",
+      "name": "cv26092025"
+    },
+    {
+      "id": 855,
+      "detail": "cv25092025 = 7083.04",
+      "value": 7083.04,
+      "kind": "def",
+      "name": "cv25092025"
+    },
+    {
+      "id": 856,
+      "detail": "cv27092025 = 7061.56",
+      "value": 7061.56,
+      "kind": "def",
+      "name": "cv27092025"
+    },
+    {
+      "id": 857,
+      "detail": "cv28092025 = 7061.56",
+      "value": 7061.56,
+      "kind": "def",
+      "name": "cv28092025"
+    },
+    {
+      "id": 858,
+      "detail": "cv29092025 = 7061.56",
+      "value": 7061.56,
+      "kind": "def",
+      "name": "cv29092025"
+    },
+    {
+      "id": 859,
+      "detail": "cv30092025 = 6970.65",
+      "value": 6970.65,
+      "kind": "def",
+      "name": "cv30092025"
+    },
+    {
+      "id": 860,
+      "detail": "cv01102025 = 7014.15",
+      "value": 7014.15,
+      "kind": "def",
+      "name": "cv01102025"
+    },
+    {
+      "id": 861,
+      "detail": "cv02102025 = 7008.56",
+      "value": 7008.56,
+      "kind": "def",
+      "name": "cv02102025"
+    },
+    {
+      "id": 862,
+      "detail": "cv03102025 = 7056.82",
+      "value": 7056.82,
+      "kind": "def",
+      "name": "cv03102025"
+    },
+    {
+      "id": 863,
+      "detail": "cv06102025 = 7018.45",
+      "value": 7018.45,
+      "kind": "def",
+      "name": "cv06102025"
+    },
+    {
+      "id": 864,
+      "detail": "cv07102025 = 6986.66",
+      "value": 6986.66,
+      "kind": "def",
+      "name": "cv07102025"
+    },
+    {
+      "id": 865,
+      "detail": "cv08102025 = 7008.66",
+      "value": 7008.66,
+      "kind": "def",
+      "name": "cv08102025"
+    },
+    {
+      "id": 866,
+      "detail": "cv09102025 = 7023.77",
+      "value": 7023.77,
+      "kind": "def",
+      "name": "cv09102025"
+    },
+    {
+      "id": 867,
+      "detail": "cv10102025 = 7049.41",
+      "value": 7049.41,
+      "kind": "def",
+      "name": "cv10102025"
+    },
+    {
+      "id": 868,
+      "detail": "cv04102025 = 7056.82",
+      "value": 7056.82,
+      "kind": "def",
+      "name": "cv04102025"
+    },
+    {
+      "id": 869,
+      "detail": "cv05102025 = 7056.82",
+      "value": 7056.82,
+      "kind": "def",
+      "name": "cv05102025"
+    },
+    {
+      "id": 870,
+      "detail": "cv13102025 = 7049.24",
+      "value": 7049.24,
+      "kind": "def",
+      "name": "cv13102025"
+    },
+    {
+      "id": 871,
+      "detail": "cv14102025 = 7063.73",
+      "value": 7063.73,
+      "kind": "def",
+      "name": "cv14102025"
+    },
+    {
+      "id": 872,
+      "detail": "cv15102025 = 7075.59",
+      "value": 7075.59,
+      "kind": "def",
+      "name": "cv15102025"
+    },
+    {
+      "id": 873,
+      "detail": "cv16102025 = 7104.51",
+      "value": 7104.51,
+      "kind": "def",
+      "name": "cv16102025"
+    },
+    {
+      "id": 874,
+      "detail": "cv17102025 = 7089.74",
+      "value": 7089.74,
+      "kind": "def",
+      "name": "cv17102025"
+    },
+    {
+      "id": 875,
+      "detail": "cv11102025 = 7049.41",
+      "value": 7049.41,
+      "kind": "def",
+      "name": "cv11102025"
+    },
+    {
+      "id": 876,
+      "detail": "cv12102025 = 7049.41",
+      "value": 7049.41,
+      "kind": "def",
+      "name": "cv12102025"
+    },
+    {
+      "id": 877,
+      "detail": "cv20102025 = 7068.72",
+      "value": 7068.72,
+      "kind": "def",
+      "name": "cv20102025"
+    },
+    {
+      "id": 878,
+      "detail": "cv21102025 = 7091.9",
+      "value": 7091.9,
+      "kind": "def",
+      "name": "cv21102025"
+    },
+    {
+      "id": 879,
+      "detail": "cv18102025 = 7089.74",
+      "value": 7089.74,
+      "kind": "def",
+      "name": "cv18102025"
+    },
+    {
+      "id": 880,
+      "detail": "cv19102025 = 7089.74",
+      "value": 7089.74,
+      "kind": "def",
+      "name": "cv19102025"
+    },
+    {
+      "id": 881,
+      "detail": "cv22102025 = 7104.27",
+      "value": 7104.27,
+      "kind": "def",
+      "name": "cv22102025"
+    },
+    {
+      "id": 882,
+      "detail": "cv23102025 = 7081.05",
+      "value": 7081.05,
+      "kind": "def",
+      "name": "cv23102025"
+    },
+    {
+      "id": 883,
+      "detail": "cv24102025 = 7086.39",
+      "value": 7086.39,
+      "kind": "def",
+      "name": "cv24102025"
+    },
+    {
+      "id": 884,
+      "detail": "cv27102025 = 7094.93",
+      "value": 7094.93,
+      "kind": "def",
+      "name": "cv27102025"
+    },
+    {
+      "id": 885,
+      "detail": "cv28102025 = 7105.29",
+      "value": 7105.29,
+      "kind": "def",
+      "name": "cv28102025"
+    },
+    {
+      "id": 886,
+      "detail": "cv25102025 = 7086.39",
+      "value": 7086.39,
+      "kind": "def",
+      "name": "cv25102025"
+    },
+    {
+      "id": 887,
+      "detail": "cv26102025 = 7086.39",
+      "value": 7086.39,
+      "kind": "def",
+      "name": "cv26102025"
+    },
+    {
+      "id": 888,
+      "detail": "cv30102025 = 7080.43",
+      "value": 7080.43,
+      "kind": "def",
+      "name": "cv30102025"
+    },
+    {
+      "id": 889,
+      "detail": "cv31102025 = 7102.35",
+      "value": 7102.35,
+      "kind": "def",
+      "name": "cv31102025"
+    },
+    {
+      "id": 890,
+      "detail": "cv29102025 = 7091.8",
+      "value": 7091.8,
+      "kind": "def",
+      "name": "cv29102025"
+    },
+    {
+      "id": 891,
+      "detail": "cv01112025 = 7102.35",
+      "value": 7102.35,
+      "kind": "def",
+      "name": "cv01112025"
+    },
+    {
+      "id": 892,
+      "detail": "cv02112025 = 7102.35",
+      "value": 7102.35,
+      "kind": "def",
+      "name": "cv02112025"
+    },
+    {
+      "id": 893,
+      "detail": "cv03112025 = 7088.44",
+      "value": 7088.44,
+      "kind": "def",
+      "name": "cv03112025"
+    },
+    {
+      "id": 894,
+      "detail": "cv05112025 = 7088.23",
+      "value": 7088.23,
+      "kind": "def",
+      "name": "cv05112025"
+    },
+    {
+      "id": 895,
+      "detail": "cv06112025 = 7080.51",
+      "value": 7080.51,
+      "kind": "def",
+      "name": "cv06112025"
+    },
+    {
+      "id": 896,
+      "detail": "cv07112025 = 7086.68",
+      "value": 7086.68,
+      "kind": "def",
+      "name": "cv07112025"
+    },
+    {
+      "id": 897,
+      "detail": "cv04112025 = 7081.87",
+      "value": 7081.87,
+      "kind": "def",
+      "name": "cv04112025"
+    },
+    {
+      "id": 898,
+      "detail": "cv10112025 = 7073.84",
+      "value": 7073.84,
+      "kind": "def",
+      "name": "cv10112025"
+    },
+    {
+      "id": 899,
+      "detail": "cv11112025 = 7060.17",
+      "value": 7060.17,
+      "kind": "def",
+      "name": "cv11112025"
+    },
+    {
+      "id": 900,
+      "detail": "cv12112025 = 7049.5",
+      "value": 7049.5,
+      "kind": "def",
+      "name": "cv12112025"
+    },
+    {
+      "id": 901,
+      "detail": "cv08112025 = 7086.68",
+      "value": 7086.68,
+      "kind": "def",
+      "name": "cv08112025"
+    },
+    {
+      "id": 902,
+      "detail": "cv09112025 = 7086.68",
+      "value": 7086.68,
+      "kind": "def",
+      "name": "cv09112025"
+    },
+    {
+      "id": 903,
+      "detail": "cv14112025 = 7045.99",
+      "value": 7045.99,
+      "kind": "def",
+      "name": "cv14112025"
+    },
+    {
+      "id": 904,
+      "detail": "cv13112025 = 7051.22",
+      "value": 7051.22,
+      "kind": "def",
+      "name": "cv13112025"
+    },
+    {
+      "id": 905,
+      "detail": "cv18112025 = 7062.49",
+      "value": 7062.49,
+      "kind": "def",
+      "name": "cv18112025"
+    },
+    {
+      "id": 906,
+      "detail": "cv19112025 = 7019.77",
+      "value": 7019.77,
+      "kind": "def",
+      "name": "cv19112025"
+    },
+    {
+      "id": 907,
+      "detail": "cv20112025 = 7015.62",
+      "value": 7015.62,
+      "kind": "def",
+      "name": "cv20112025"
+    },
+    {
+      "id": 908,
+      "detail": "cv21112025 = 6997.27",
+      "value": 6997.27,
+      "kind": "def",
+      "name": "cv21112025"
+    },
+    {
+      "id": 909,
+      "detail": "cv15112025 = 7045.99",
+      "value": 7045.99,
+      "kind": "def",
+      "name": "cv15112025"
+    },
+    {
+      "id": 910,
+      "detail": "cv16112025 = 7045.99",
+      "value": 7045.99,
+      "kind": "def",
+      "name": "cv16112025"
+    },
+    {
+      "id": 911,
+      "detail": "cv17112025 = 7048.13",
+      "value": 7048.13,
+      "kind": "def",
+      "name": "cv17112025"
+    },
+    {
+      "id": 912,
+      "detail": "cv24112025 = 7013.89",
+      "value": 7013.89,
+      "kind": "def",
+      "name": "cv24112025"
+    },
+    {
+      "id": 913,
+      "detail": "cv22112025 = 6997.27",
+      "value": 6997.27,
+      "kind": "def",
+      "name": "cv22112025"
+    },
+    {
+      "id": 914,
+      "detail": "cv23112025 = 6997.27",
+      "value": 6997.27,
+      "kind": "def",
+      "name": "cv23112025"
+    },
+    {
+      "id": 915,
+      "detail": "cv25112025 = 6997.18",
+      "value": 6997.18,
+      "kind": "def",
+      "name": "cv25112025"
+    },
+    {
+      "id": 916,
+      "detail": "cv26112025 = 6983.76",
+      "value": 6983.76,
+      "kind": "def",
+      "name": "cv26112025"
+    },
+    {
+      "id": 917,
+      "detail": "cv28112025 = 6996.01",
+      "value": 6996.01,
+      "kind": "def",
+      "name": "cv28112025"
+    },
+    {
+      "id": 918,
+      "detail": "cv27112025 = 7010.99",
+      "value": 7010.99,
+      "kind": "def",
+      "name": "cv27112025"
+    },
+    {
+      "id": 919,
+      "detail": "cv01122025 = 6947.68",
+      "value": 6947.68,
+      "kind": "def",
+      "name": "cv01122025"
+    },
+    {
+      "id": 920,
+      "detail": "cv30112025 = 6996.01",
+      "value": 6996.01,
+      "kind": "def",
+      "name": "cv30112025"
+    },
+    {
+      "id": 921,
+      "detail": "cv29112025 = 6996.01",
+      "value": 6996.01,
+      "kind": "def",
+      "name": "cv29112025"
+    },
+    {
+      "id": 922,
+      "detail": "cv02122025 = 6880.27",
+      "value": 6880.27,
+      "kind": "def",
+      "name": "cv02122025"
+    },
+    {
+      "id": 923,
+      "detail": "cv03122025 = 6867.2",
+      "value": 6867.2,
+      "kind": "def",
+      "name": "cv03122025"
+    },
+    {
+      "id": 924,
+      "detail": "cv04122025 = 6880.59",
+      "value": 6880.59,
+      "kind": "def",
+      "name": "cv04122025"
+    },
+    {
+      "id": 925,
+      "detail": "cv05122025 = 6856.63",
+      "value": 6856.63,
+      "kind": "def",
+      "name": "cv05122025"
+    },
+    {
+      "id": 926,
+      "detail": "cv09122025 = 6820.61",
+      "value": 6820.61,
+      "kind": "def",
+      "name": "cv09122025"
+    },
+    {
+      "id": 927,
+      "detail": "cv10122025 = 6750.98",
+      "value": 6750.98,
+      "kind": "def",
+      "name": "cv10122025"
+    },
+    {
+      "id": 928,
+      "detail": "cv11122025 = 6733.53",
+      "value": 6733.53,
+      "kind": "def",
+      "name": "cv11122025"
+    },
+    {
+      "id": 929,
+      "detail": "cv12122025 = 6572.63",
+      "value": 6572.63,
+      "kind": "def",
+      "name": "cv12122025"
+    },
+    {
+      "id": 930,
+      "detail": "cv06122025 = 6856.63",
+      "value": 6856.63,
+      "kind": "def",
+      "name": "cv06122025"
+    },
+    {
+      "id": 931,
+      "detail": "cv07122025 = 6856.63",
+      "value": 6856.63,
+      "kind": "def",
+      "name": "cv07122025"
+    },
+    {
+      "id": 932,
+      "detail": "cv08122025 = 6856.63",
+      "value": 6856.63,
+      "kind": "def",
+      "name": "cv08122025"
+    },
+    {
+      "id": 933,
+      "detail": "cv15122025 = 6431.99",
+      "value": 6431.99,
+      "kind": "def",
+      "name": "cv15122025"
+    },
+    {
+      "id": 934,
+      "detail": "cv16122025 = 6632.2",
+      "value": 6632.2,
+      "kind": "def",
+      "name": "cv16122025"
+    },
+    {
+      "id": 935,
+      "detail": "cv17122025 = 6682",
+      "value": 6682.0,
+      "kind": "def",
+      "name": "cv17122025"
+    },
+    {
+      "id": 936,
+      "detail": "cv18122025 = 6712.57",
+      "value": 6712.57,
+      "kind": "def",
+      "name": "cv18122025"
+    },
+    {
+      "id": 937,
+      "detail": "cv19122025 = 6758.79",
+      "value": 6758.79,
+      "kind": "def",
+      "name": "cv19122025"
+    },
+    {
+      "id": 938,
+      "detail": "cv13122025 = 6572.63",
+      "value": 6572.63,
+      "kind": "def",
+      "name": "cv13122025"
+    },
+    {
+      "id": 939,
+      "detail": "cv14122025 = 6572.63",
+      "value": 6572.63,
+      "kind": "def",
+      "name": "cv14122025"
+    },
+    {
+      "id": 940,
+      "detail": "cv22122025 = 6816.73",
+      "value": 6816.73,
+      "kind": "def",
+      "name": "cv22122025"
+    },
+    {
+      "id": 941,
+      "detail": "cv23122025 = 6779.73",
+      "value": 6779.73,
+      "kind": "def",
+      "name": "cv23122025"
+    },
+    {
+      "id": 942,
+      "detail": "cv20122025 = 6758.79",
+      "value": 6758.79,
+      "kind": "def",
+      "name": "cv20122025"
+    },
+    {
+      "id": 943,
+      "detail": "cv21122025 = 6758.79",
+      "value": 6758.79,
+      "kind": "def",
+      "name": "cv21122025"
+    },
+    {
+      "id": 944,
+      "detail": "cv29122025 = 6575.18",
+      "value": 6575.18,
+      "kind": "def",
+      "name": "cv29122025"
+    },
+    {
+      "id": 945,
+      "detail": "cv30122025 = 6585.55",
+      "value": 6585.55,
+      "kind": "def",
+      "name": "cv30122025"
+    },
+    {
+      "id": 946,
+      "detail": "cv24122025 = 6642.46",
+      "value": 6642.46,
+      "kind": "def",
+      "name": "cv24122025"
+    },
+    {
+      "id": 947,
+      "detail": "cv25122025 = 6642.46",
+      "value": 6642.46,
+      "kind": "def",
+      "name": "cv25122025"
+    },
+    {
+      "id": 948,
+      "detail": "cv26122025 = 6642.46",
+      "value": 6642.46,
+      "kind": "def",
+      "name": "cv26122025"
+    },
+    {
+      "id": 949,
+      "detail": "cv27122025 = 6642.46",
+      "value": 6642.46,
+      "kind": "def",
+      "name": "cv27122025"
+    },
+    {
+      "id": 950,
+      "detail": "cv28122025 = 6642.46",
+      "value": 6642.46,
+      "kind": "def",
+      "name": "cv28122025"
+    },
+    {
+      "id": 951,
+      "detail": "cv02012026 = 6738.95",
+      "value": 6738.95,
+      "kind": "def",
+      "name": "cv02012026"
+    },
+    {
+      "id": 952,
+      "detail": "cv01012026 = 6585.55",
+      "value": 6585.55,
+      "kind": "def",
+      "name": "cv01012026"
+    },
+    {
+      "id": 953,
+      "detail": "cv31122025 = 6585.55",
+      "value": 6585.55,
+      "kind": "def",
+      "name": "cv31122025"
+    },
+    {
+      "id": 954,
+      "detail": "cv05012026 = 6758.35",
+      "value": 6758.35,
+      "kind": "def",
+      "name": "cv05012026"
+    },
+    {
+      "id": 955,
+      "detail": "cv06012026 = 6628.89",
+      "value": 6628.89,
+      "kind": "def",
+      "name": "cv06012026"
+    },
+    {
+      "id": 956,
+      "detail": "cv07012026 = 6500.46",
+      "value": 6500.46,
+      "kind": "def",
+      "name": "cv07012026"
+    },
+    {
+      "id": 957,
+      "detail": "cv08012026 = 6548.92",
+      "value": 6548.92,
+      "kind": "def",
+      "name": "cv08012026"
+    },
+    {
+      "id": 958,
+      "detail": "cv09012026 = 6620.94",
+      "value": 6620.94,
+      "kind": "def",
+      "name": "cv09012026"
+    },
+    {
+      "id": 959,
+      "detail": "cv03012026 = 6738.95",
+      "value": 6738.95,
+      "kind": "def",
+      "name": "cv03012026"
+    },
+    {
+      "id": 960,
+      "detail": "cv04012026 = 6738.95",
+      "value": 6738.95,
+      "kind": "def",
+      "name": "cv04012026"
+    },
+    {
+      "id": 961,
+      "detail": "cv12012026 = 6779.88",
+      "value": 6779.88,
+      "kind": "def",
+      "name": "cv12012026"
+    },
+    {
+      "id": 962,
+      "detail": "cv13012026 = 6790.87",
+      "value": 6790.87,
+      "kind": "def",
+      "name": "cv13012026"
+    },
+    {
+      "id": 963,
+      "detail": "cv14012026 = 6755.94",
+      "value": 6755.94,
+      "kind": "def",
+      "name": "cv14012026"
+    },
+    {
+      "id": 964,
+      "detail": "cv15012026 = 6717.15",
+      "value": 6717.15,
+      "kind": "def",
+      "name": "cv15012026"
+    },
+    {
+      "id": 965,
+      "detail": "cv16012026 = 6677.14",
+      "value": 6677.14,
+      "kind": "def",
+      "name": "cv16012026"
+    },
+    {
+      "id": 966,
+      "detail": "cv10012026 = 6620.94",
+      "value": 6620.94,
+      "kind": "def",
+      "name": "cv10012026"
+    },
+    {
+      "id": 967,
+      "detail": "cv11012026 = 6620.94",
+      "value": 6620.94,
+      "kind": "def",
+      "name": "cv11012026"
+    },
+    {
+      "id": 968,
+      "detail": "cv19012026 = 6682.03",
+      "value": 6682.03,
+      "kind": "def",
+      "name": "cv19012026"
+    },
+    {
+      "id": 969,
+      "detail": "cv20012026 = 6698.15",
+      "value": 6698.15,
+      "kind": "def",
+      "name": "cv20012026"
+    },
+    {
+      "id": 970,
+      "detail": "cv21012026 = 6747.41",
+      "value": 6747.41,
+      "kind": "def",
+      "name": "cv21012026"
+    },
+    {
+      "id": 971,
+      "detail": "cv22012026 = 6690.45",
+      "value": 6690.45,
+      "kind": "def",
+      "name": "cv22012026"
+    },
+    {
+      "id": 972,
+      "detail": "cv23012026 = 6726.75",
+      "value": 6726.75,
+      "kind": "def",
+      "name": "cv23012026"
+    },
+    {
+      "id": 973,
+      "detail": "cv17012026 = 6677.14",
+      "value": 6677.14,
+      "kind": "def",
+      "name": "cv17012026"
+    },
+    {
+      "id": 974,
+      "detail": "cv18012026 = 6677.14",
+      "value": 6677.14,
+      "kind": "def",
+      "name": "cv18012026"
+    },
+    {
+      "id": 975,
+      "detail": "cv26012026 = 6709.26",
+      "value": 6709.26,
+      "kind": "def",
+      "name": "cv26012026"
+    },
+    {
+      "id": 976,
+      "detail": "cv27012026 = 6715.8",
+      "value": 6715.8,
+      "kind": "def",
+      "name": "cv27012026"
+    },
+    {
+      "id": 977,
+      "detail": "cv28012026 = 6715.19",
+      "value": 6715.19,
+      "kind": "def",
+      "name": "cv28012026"
+    },
+    {
+      "id": 978,
+      "detail": "cv29012026 = 6706.19",
+      "value": 6706.19,
+      "kind": "def",
+      "name": "cv29012026"
+    },
+    {
+      "id": 979,
+      "detail": "cv30012026 = 6656.54",
+      "value": 6656.54,
+      "kind": "def",
+      "name": "cv30012026"
+    },
+    {
+      "id": 980,
+      "detail": "cv24012026 = 6726.75",
+      "value": 6726.75,
+      "kind": "def",
+      "name": "cv24012026"
+    },
+    {
+      "id": 981,
+      "detail": "cv25012026 = 6726.75",
+      "value": 6726.75,
+      "kind": "def",
+      "name": "cv25012026"
+    },
+    {
+      "id": 982,
+      "detail": "cv03022026 = 6621.27",
+      "value": 6621.27,
+      "kind": "def",
+      "name": "cv03022026"
+    },
+    {
+      "id": 983,
+      "detail": "cv31012026 = 6656.54",
+      "value": 6656.54,
+      "kind": "def",
+      "name": "cv31012026"
+    },
+    {
+      "id": 984,
+      "detail": "cv01022026 = 6656.54",
+      "value": 6656.54,
+      "kind": "def",
+      "name": "cv01022026"
+    },
+    {
+      "id": 985,
+      "detail": "cv02022026 = 6646.68",
+      "value": 6646.68,
+      "kind": "def",
+      "name": "cv02022026"
+    },
+    {
+      "id": 986,
+      "detail": "cv05022026 = 6614.08",
+      "value": 6614.08,
+      "kind": "def",
+      "name": "cv05022026"
+    },
+    {
+      "id": 987,
+      "detail": "cv06022026 = 6596.67",
+      "value": 6596.67,
+      "kind": "def",
+      "name": "cv06022026"
+    },
+    {
+      "id": 988,
+      "detail": "cv04022026 = 6604.59",
+      "value": 6604.59,
+      "kind": "def",
+      "name": "cv04022026"
+    },
+    {
+      "id": 989,
+      "detail": "cv09022026 = 6585.18",
+      "value": 6585.18,
+      "kind": "def",
+      "name": "cv09022026"
+    },
+    {
+      "id": 990,
+      "detail": "cv07022026 = 6596.67",
+      "value": 6596.67,
+      "kind": "def",
+      "name": "cv07022026"
+    },
+    {
+      "id": 991,
+      "detail": "cv08022026 = 6596.67",
+      "value": 6596.67,
+      "kind": "def",
+      "name": "cv08022026"
+    },
+    {
+      "id": 992,
+      "detail": "cv11022026 = 6593.49",
+      "value": 6593.49,
+      "kind": "def",
+      "name": "cv11022026"
+    },
+    {
+      "id": 993,
+      "detail": "cv12022026 = 6562.23",
+      "value": 6562.23,
+      "kind": "def",
+      "name": "cv12022026"
+    },
+    {
+      "id": 994,
+      "detail": "cv10022026 = 6611.33",
+      "value": 6611.33,
+      "kind": "def",
+      "name": "cv10022026"
+    },
+    {
+      "id": 995,
+      "detail": "cv13022026 = 6540.11",
+      "value": 6540.11,
+      "kind": "def",
+      "name": "cv13022026"
+    },
+    {
+      "id": 996,
+      "detail": "cv16022026 = 6451.69",
+      "value": 6451.69,
+      "kind": "def",
+      "name": "cv16022026"
+    },
+    {
+      "id": 997,
+      "detail": "cv17022026 = 6485.73",
+      "value": 6485.73,
+      "kind": "def",
+      "name": "cv17022026"
+    },
+    {
+      "id": 998,
+      "detail": "cv18022026 = 6488.38",
+      "value": 6488.38,
+      "kind": "def",
+      "name": "cv18022026"
+    },
+    {
+      "id": 999,
+      "detail": "cv19022026 = 6470.47",
+      "value": 6470.47,
+      "kind": "def",
+      "name": "cv19022026"
+    },
+    {
+      "id": 1000,
+      "detail": "cv20022026 = 6471.18",
+      "value": 6471.18,
+      "kind": "def",
+      "name": "cv20022026"
+    },
+    {
+      "id": 1001,
+      "detail": "cv14022026 = 6540.11",
+      "value": 6540.11,
+      "kind": "def",
+      "name": "cv14022026"
+    },
+    {
+      "id": 1002,
+      "detail": "cv15022026 = 6540.11",
+      "value": 6540.11,
+      "kind": "def",
+      "name": "cv15022026"
+    },
+    {
+      "id": 1003,
+      "detail": "cv23022026 = 6456.38",
+      "value": 6456.38,
+      "kind": "def",
+      "name": "cv23022026"
+    },
+    {
+      "id": 1004,
+      "detail": "cv24022026 = 6446.58",
+      "value": 6446.58,
+      "kind": "def",
+      "name": "cv24022026"
+    },
+    {
+      "id": 1005,
+      "detail": "cv25022026 = 6458.25",
+      "value": 6458.25,
+      "kind": "def",
+      "name": "cv25022026"
+    },
+    {
+      "id": 1006,
+      "detail": "cv21022026 = 6471.18",
+      "value": 6471.18,
+      "kind": "def",
+      "name": "cv21022026"
+    },
+    {
+      "id": 1007,
+      "detail": "cv22022026 = 6471.18",
+      "value": 6471.18,
+      "kind": "def",
+      "name": "cv22022026"
+    },
+    {
+      "id": 1008,
+      "detail": "cv26022026 = 6456.85",
+      "value": 6456.85,
+      "kind": "def",
+      "name": "cv26022026"
+    },
+    {
+      "id": 1009,
+      "detail": "cv27022026 = 6460.2",
+      "value": 6460.2,
+      "kind": "def",
+      "name": "cv27022026"
+    },
+    {
+      "id": 1010,
+      "detail": "cv03032026 = 6525.41",
+      "value": 6525.41,
+      "kind": "def",
+      "name": "cv03032026"
+    },
+    {
+      "id": 1011,
+      "detail": "cv04032026 = 6552.42",
+      "value": 6552.42,
+      "kind": "def",
+      "name": "cv04032026"
+    },
+    {
+      "id": 1012,
+      "detail": "cv05032026 = 6545.24",
+      "value": 6545.24,
+      "kind": "def",
+      "name": "cv05032026"
+    },
+    {
+      "id": 1013,
+      "detail": "cv28022026 = 6460.2",
+      "value": 6460.2,
+      "kind": "def",
+      "name": "cv28022026"
+    },
+    {
+      "id": 1014,
+      "detail": "cv06032026 = 6443.22",
+      "value": 6443.22,
+      "kind": "def",
+      "name": "cv06032026"
+    },
+    {
+      "id": 1015,
+      "detail": "cv01032026 = 6460.2",
+      "value": 6460.2,
+      "kind": "def",
+      "name": "cv01032026"
+    },
+    {
+      "id": 1016,
+      "detail": "cv02032026 = 6460.2",
+      "value": 6460.2,
+      "kind": "def",
+      "name": "cv02032026"
+    },
+    {
+      "id": 1017,
+      "detail": "cv10032026 = 6495.55",
+      "value": 6495.55,
+      "kind": "def",
+      "name": "cv10032026"
+    },
+    {
+      "id": 1018,
+      "detail": "cv11032026 = 6478.68",
+      "value": 6478.68,
+      "kind": "def",
+      "name": "cv11032026"
+    },
+    {
+      "id": 1019,
+      "detail": "cv12032026 = 6457.22",
+      "value": 6457.22,
+      "kind": "def",
+      "name": "cv12032026"
+    },
+    {
+      "id": 1020,
+      "detail": "cv07032026 = 6443.22",
+      "value": 6443.22,
+      "kind": "def",
+      "name": "cv07032026"
+    },
+    {
+      "id": 1021,
+      "detail": "cv08032026 = 6443.22",
+      "value": 6443.22,
+      "kind": "def",
+      "name": "cv08032026"
+    },
+    {
+      "id": 1022,
+      "detail": "cv09032026 = 6518.06",
+      "value": 6518.06,
+      "kind": "def",
+      "name": "cv09032026"
+    },
+    {
+      "id": 1023,
+      "detail": "cv16032026 = 6492.7",
+      "value": 6492.7,
+      "kind": "def",
+      "name": "cv16032026"
+    },
+    {
+      "id": 1024,
+      "detail": "cv17032026 = 6466.47",
+      "value": 6466.47,
+      "kind": "def",
+      "name": "cv17032026"
+    },
+    {
+      "id": 1025,
+      "detail": "cv18032026 = 6502.38",
+      "value": 6502.38,
+      "kind": "def",
+      "name": "cv18032026"
+    },
+    {
+      "id": 1026,
+      "detail": "cv19032026 = 6542.41",
+      "value": 6542.41,
+      "kind": "def",
+      "name": "cv19032026"
+    },
+    {
+      "id": 1027,
+      "detail": "cv20032026 = 6537.75",
+      "value": 6537.75,
+      "kind": "def",
+      "name": "cv20032026"
+    },
+    {
+      "id": 1028,
+      "detail": "cv13032026 = 6494.56",
+      "value": 6494.56,
+      "kind": "def",
+      "name": "cv13032026"
+    },
+    {
+      "id": 1029,
+      "detail": "cv14032026 = 6494.56",
+      "value": 6494.56,
+      "kind": "def",
+      "name": "cv14032026"
+    },
+    {
+      "id": 1030,
+      "detail": "cv15032026 = 6494.56",
+      "value": 6494.56,
+      "kind": "def",
+      "name": "cv15032026"
+    },
+    {
+      "id": 1031,
+      "detail": "cv23032026 = 6545.19",
+      "value": 6545.19,
+      "kind": "def",
+      "name": "cv23032026"
+    },
+    {
+      "id": 1032,
+      "detail": "cv24032026 = 6508.23",
+      "value": 6508.23,
+      "kind": "def",
+      "name": "cv24032026"
+    },
+    {
+      "id": 1033,
+      "detail": "cv25032026 = 6556.2",
+      "value": 6556.2,
+      "kind": "def",
+      "name": "cv25032026"
+    },
+    {
+      "id": 1034,
+      "detail": "cv21032026 = 6537.75",
+      "value": 6537.75,
+      "kind": "def",
+      "name": "cv21032026"
+    },
+    {
+      "id": 1035,
+      "detail": "cv22032026 = 6537.75",
+      "value": 6537.75,
+      "kind": "def",
+      "name": "cv22032026"
+    },
+    {
+      "id": 1036,
+      "detail": "cv26032026 = 6542.58",
+      "value": 6542.58,
+      "kind": "def",
+      "name": "cv26032026"
+    },
+    {
+      "id": 1037,
+      "detail": "cv27032026 = 6529.08",
+      "value": 6529.08,
+      "kind": "def",
+      "name": "cv27032026"
+    },
+    {
+      "id": 1038,
+      "detail": "cv31032026 = 6509.67",
+      "value": 6509.67,
+      "kind": "def",
+      "name": "cv31032026"
+    },
+    {
+      "id": 1039,
+      "detail": "cv30032026 = 6483.47",
+      "value": 6483.47,
+      "kind": "def",
+      "name": "cv30032026"
+    },
+    {
+      "id": 1040,
+      "detail": "cv28032026 = 6529.08",
+      "value": 6529.08,
+      "kind": "def",
+      "name": "cv28032026"
+    },
+    {
+      "id": 1041,
+      "detail": "cv29032026 = 6529.08",
+      "value": 6529.08,
+      "kind": "def",
+      "name": "cv29032026"
+    },
+    {
+      "id": 1042,
+      "detail": "cv06042026 = 6488.65",
+      "value": 6488.65,
+      "kind": "def",
+      "name": "cv06042026"
+    },
+    {
+      "id": 1043,
+      "detail": "cv07042026 = 6487.66",
+      "value": 6487.66,
+      "kind": "def",
+      "name": "cv07042026"
+    },
+    {
+      "id": 1044,
+      "detail": "cv08042026 = 6470.64",
+      "value": 6470.64,
+      "kind": "def",
+      "name": "cv08042026"
+    },
+    {
+      "id": 1045,
+      "detail": "cv09042026 = 6468.29",
+      "value": 6468.29,
+      "kind": "def",
+      "name": "cv09042026"
+    },
+    {
+      "id": 1046,
+      "detail": "cv10042026 = 6422",
+      "value": 6422.0,
+      "kind": "def",
+      "name": "cv10042026"
+    },
+    {
+      "id": 1047,
+      "detail": "cv01042026 = 6489.25",
+      "value": 6489.25,
+      "kind": "def",
+      "name": "cv01042026"
+    },
+    {
+      "id": 1048,
+      "detail": "cv02042026 = 6489.25",
+      "value": 6489.25,
+      "kind": "def",
+      "name": "cv02042026"
+    },
+    {
+      "id": 1049,
+      "detail": "cv03042026 = 6489.25",
+      "value": 6489.25,
+      "kind": "def",
+      "name": "cv03042026"
+    },
+    {
+      "id": 1050,
+      "detail": "cv04042026 = 6489.25",
+      "value": 6489.25,
+      "kind": "def",
+      "name": "cv04042026"
+    },
+    {
+      "id": 1051,
+      "detail": "cv05042026 = 6489.25",
+      "value": 6489.25,
+      "kind": "def",
+      "name": "cv05042026"
+    },
+    {
+      "id": 1052,
+      "detail": "cv13042026 = 6402.7",
+      "value": 6402.7,
+      "kind": "def",
+      "name": "cv13042026"
+    },
+    {
+      "id": 1053,
+      "detail": "cv14042026 = 6397.59",
+      "value": 6397.59,
+      "kind": "def",
+      "name": "cv14042026"
+    },
+    {
+      "id": 1054,
+      "detail": "cv15042026 = 6384.55",
+      "value": 6384.55,
+      "kind": "def",
+      "name": "cv15042026"
+    },
+    {
+      "id": 1055,
+      "detail": "cv16042026 = 6372.26",
+      "value": 6372.26,
+      "kind": "def",
+      "name": "cv16042026"
+    },
+    {
+      "id": 1056,
+      "detail": "cv17042026 = 6379.57",
+      "value": 6379.57,
+      "kind": "def",
+      "name": "cv17042026"
+    },
+    {
+      "id": 1057,
+      "detail": "cv11042026 = 6422",
+      "value": 6422.0,
+      "kind": "def",
+      "name": "cv11042026"
+    },
+    {
+      "id": 1058,
+      "detail": "cv12042026 = 6422",
+      "value": 6422.0,
+      "kind": "def",
+      "name": "cv12042026"
+    },
+    {
+      "id": 1059,
+      "detail": "cv18042026 = 6379.57",
+      "value": 6379.57,
+      "kind": "def",
+      "name": "cv18042026"
+    },
+    {
+      "id": 1060,
+      "detail": "cv19042026 = 6379.57",
+      "value": 6379.57,
+      "kind": "def",
+      "name": "cv19042026"
+    },
+    {
+      "id": 1061,
+      "detail": "cv20042026 = 6363.42",
+      "value": 6363.42,
+      "kind": "def",
+      "name": "cv20042026"
+    },
+    {
+      "id": 1062,
+      "detail": "cv21042026 = 6304.26",
+      "value": 6304.26,
+      "kind": "def",
+      "name": "cv21042026"
+    },
+    {
+      "id": 1063,
+      "detail": "cv22042026 = 6338.06",
+      "value": 6338.06,
+      "kind": "def",
+      "name": "cv22042026"
+    },
+    {
+      "id": 1064,
+      "detail": "cv23042026 = 6347.16",
+      "value": 6347.16,
+      "kind": "def",
+      "name": "cv23042026"
+    },
+    {
+      "id": 1065,
+      "detail": "cv24042026 = 6300.48",
+      "value": 6300.48,
+      "kind": "def",
+      "name": "cv24042026"
+    },
+    {
+      "id": 1066,
+      "detail": "cv25042026 = 6300.48",
+      "value": 6300.48,
+      "kind": "def",
+      "name": "cv25042026"
+    },
+    {
+      "id": 1067,
+      "detail": "cv26042026 = 6300.48",
+      "value": 6300.48,
+      "kind": "def",
+      "name": "cv26042026"
+    },
+    {
+      "id": 1068,
+      "detail": "cv29042026 = 6164.24",
+      "value": 6164.24,
+      "kind": "def",
+      "name": "cv29042026"
+    },
+    {
+      "id": 1069,
+      "detail": "cv27042026 = 6285.1",
+      "value": 6285.1,
+      "kind": "def",
+      "name": "cv27042026"
+    },
+    {
+      "id": 1070,
+      "detail": "cv28042026 = 6232.46",
+      "value": 6232.46,
+      "kind": "def",
+      "name": "cv28042026"
+    },
+    {
+      "id": 1071,
+      "detail": "cv30042026 = 6007.39",
+      "value": 6007.39,
+      "kind": "def",
+      "name": "cv30042026"
+    },
+    {
+      "id": 1072,
+      "detail": "cv04052026 = 6071.57",
+      "value": 6071.57,
+      "kind": "def",
+      "name": "cv04052026"
+    },
+    {
+      "id": 1073,
+      "detail": "cv05052026 = 6235.5",
+      "value": 6235.5,
+      "kind": "def",
+      "name": "cv05052026"
+    },
+    {
+      "id": 1074,
+      "detail": "cv01052026 = 6007.39",
+      "value": 6007.39,
+      "kind": "def",
+      "name": "cv01052026"
+    },
+    {
+      "id": 1075,
+      "detail": "cv02052026 = 6007.39",
+      "value": 6007.39,
+      "kind": "def",
+      "name": "cv02052026"
+    },
+    {
+      "id": 1076,
+      "detail": "cv03052026 = 6007.39",
+      "value": 6007.39,
+      "kind": "def",
+      "name": "cv03052026"
+    },
+    {
+      "id": 1077,
+      "detail": "cv06052026 = 6258.82",
+      "value": 6258.82,
+      "kind": "def",
+      "name": "cv06052026"
+    },
+    {
+      "id": 1078,
+      "detail": "cv07052026 = 6178.77",
+      "value": 6178.77,
+      "kind": "def",
+      "name": "cv07052026"
+    },
+    {
+      "id": 1079,
+      "detail": "cv08052026 = 6153.2",
+      "value": 6153.2,
+      "kind": "def",
+      "name": "cv08052026"
+    },
+    {
+      "id": 1080,
+      "detail": "cv11052026 = 6112.01",
+      "value": 6112.01,
+      "kind": "def",
+      "name": "cv11052026"
+    },
+    {
+      "id": 1081,
+      "detail": "cv09052026 = 6153.2",
+      "value": 6153.2,
+      "kind": "def",
+      "name": "cv09052026"
+    },
+    {
+      "id": 1082,
+      "detail": "cv10052026 = 6153.2",
+      "value": 6153.2,
+      "kind": "def",
+      "name": "cv10052026"
+    },
+    {
+      "id": 1083,
+      "detail": "cv13052026 = 6100.41",
+      "value": 6100.41,
+      "kind": "def",
+      "name": "cv13052026"
+    },
+    {
+      "id": 1084,
+      "detail": "cv12052026 = 6123.34",
+      "value": 6123.34,
+      "kind": "def",
+      "name": "cv12052026"
+    },
+    {
+      "id": 1085,
+      "detail": "cv18052026 = 6129.95",
+      "value": 6129.95,
+      "kind": "def",
+      "name": "cv18052026"
+    },
+    {
+      "id": 1086,
+      "detail": "cv19052026 = 6169.09",
+      "value": 6169.09,
+      "kind": "def",
+      "name": "cv19052026"
+    },
+    {
+      "id": 1087,
+      "detail": "cv14052026 = 6100.41",
+      "value": 6100.41,
+      "kind": "def",
+      "name": "cv14052026"
+    },
+    {
+      "id": 1088,
+      "detail": "cv15052026 = 6100.41",
+      "value": 6100.41,
+      "kind": "def",
+      "name": "cv15052026"
+    },
+    {
+      "id": 1089,
+      "detail": "cv16052026 = 6100.41",
+      "value": 6100.41,
+      "kind": "def",
+      "name": "cv16052026"
+    },
+    {
+      "id": 1090,
+      "detail": "cv17052026 = 6100.41",
+      "value": 6100.41,
+      "kind": "def",
+      "name": "cv17052026"
+    },
+    {
+      "id": 1091,
+      "detail": "cv20052026 = 6178.5",
+      "value": 6178.5,
+      "kind": "def",
+      "name": "cv20052026"
+    },
+    {
+      "id": 1092,
+      "detail": "cv21052026 = 6088.43",
+      "value": 6088.43,
+      "kind": "def",
+      "name": "cv21052026"
+    },
+    {
+      "id": 1093,
+      "detail": "cv22052026 = 6201.32",
+      "value": 6201.32,
+      "kind": "def",
+      "name": "cv22052026"
+    },
+    {
+      "id": 1094,
+      "detail": "cv25052026 = 6138.03",
+      "value": 6138.03,
+      "kind": "def",
+      "name": "cv25052026"
+    },
+    {
+      "id": 1095,
+      "detail": "cv23052026 = 6201.32",
+      "value": 6201.32,
+      "kind": "def",
+      "name": "cv23052026"
+    },
+    {
+      "id": 1096,
+      "detail": "cv24052026 = 6201.32",
+      "value": 6201.32,
+      "kind": "def",
+      "name": "cv24052026"
+    },
+    {
+      "id": 1097,
+      "detail": "cv26052026 = 6144.42",
+      "value": 6144.42,
+      "kind": "def",
+      "name": "cv26052026"
+    },
+    {
+      "id": 1098,
+      "detail": "cv27052026 = 6078.84",
+      "value": 6078.84,
+      "kind": "def",
+      "name": "cv27052026"
+    },
+    {
+      "id": 1099,
+      "detail": "cv28052026 = 6036.14",
+      "value": 6036.14,
+      "kind": "def",
+      "name": "cv28052026"
+    },
+    {
+      "id": 1100,
+      "detail": "cv01062026 = 6078.01",
+      "value": 6078.01,
+      "kind": "def",
+      "name": "cv01062026"
+    },
+    {
+      "id": 1101,
+      "detail": "cv29052026 = 6025.92",
+      "value": 6025.92,
+      "kind": "def",
+      "name": "cv29052026"
+    },
+    {
+      "id": 1102,
+      "detail": "cv30052026 = 6025.92",
+      "value": 6025.92,
+      "kind": "def",
+      "name": "cv30052026"
+    },
+    {
+      "id": 1103,
+      "detail": "cv31052026 = 6025.92",
+      "value": 6025.92,
+      "kind": "def",
+      "name": "cv31052026"
+    },
+    {
+      "id": 1104,
+      "detail": "cv02062026 = 6121.88",
+      "value": 6121.88,
+      "kind": "def",
+      "name": "cv02062026"
+    },
+    {
+      "id": 1105,
+      "detail": "cv03062026 = 6099.23",
+      "value": 6099.23,
+      "kind": "def",
+      "name": "cv03062026"
+    },
+    {
+      "id": 1106,
+      "detail": "cv04062026 = 6117.81",
+      "value": 6117.81,
+      "kind": "def",
+      "name": "cv04062026"
+    },
+    {
+      "id": 1107,
+      "detail": "cv05062026 = 6159.77",
+      "value": 6159.77,
+      "kind": "def",
+      "name": "cv05062026"
+    },
+    {
+      "id": 1108,
+      "detail": "cv08062026 = 6168.28",
+      "value": 6168.28,
+      "kind": "def",
+      "name": "cv08062026"
+    },
+    {
+      "id": 1109,
+      "detail": "cv06062026 = 6159.77",
+      "value": 6159.77,
+      "kind": "def",
+      "name": "cv06062026"
+    },
+    {
+      "id": 1110,
+      "detail": "cv07062026 = 6159.77",
+      "value": 6159.77,
+      "kind": "def",
+      "name": "cv07062026"
+    },
+    {
+      "id": 1111,
+      "detail": "cv09062026 = 6181.38",
+      "value": 6181.38,
+      "kind": "def",
+      "name": "cv09062026"
+    },
+    {
+      "id": 1112,
+      "detail": "cv10062026 = 6157.16",
+      "value": 6157.16,
+      "kind": "def",
+      "name": "cv10062026"
+    },
+    {
+      "id": 1113,
+      "detail": "cv11062026 = 6124.67",
+      "value": 6124.67,
+      "kind": "def",
+      "name": "cv11062026"
+    },
+    {
+      "id": 1114,
+      "detail": "cv15062026 = 6098.76",
+      "value": 6098.76,
+      "kind": "def",
+      "name": "cv15062026"
+    },
+    {
+      "id": 1115,
+      "detail": "cv16062026 = 6121.86",
+      "value": 6121.86,
+      "kind": "def",
+      "name": "cv16062026"
+    },
+    {
+      "id": 1116,
+      "detail": "cv12062026 = 6124.67",
+      "value": 6124.67,
+      "kind": "def",
+      "name": "cv12062026"
+    },
+    {
+      "id": 1117,
+      "detail": "cv13062026 = 6124.67",
+      "value": 6124.67,
+      "kind": "def",
+      "name": "cv13062026"
+    },
+    {
+      "id": 1118,
+      "detail": "cv14062026 = 6124.67",
+      "value": 6124.67,
+      "kind": "def",
+      "name": "cv14062026"
+    },
+    {
+      "id": 1119,
+      "detail": "cv17062026 = 6092.83",
+      "value": 6092.83,
+      "kind": "def",
+      "name": "cv17062026"
+    },
+    {
+      "id": 1120,
+      "detail": "cv18062026 = 6153.57",
+      "value": 6153.57,
+      "kind": "def",
+      "name": "cv18062026"
+    },
+    {
+      "id": 1121,
+      "detail": "cv19062026 = 6098.59",
+      "value": 6098.59,
+      "kind": "def",
+      "name": "cv19062026"
+    },
+    {
+      "id": 1122,
+      "detail": "cv23062026 = 6109.74",
+      "value": 6109.74,
+      "kind": "def",
+      "name": "cv23062026"
+    },
+    {
+      "id": 1123,
+      "detail": "cv20062026 = 6098.59",
+      "value": 6098.59,
+      "kind": "def",
+      "name": "cv20062026"
+    },
+    {
+      "id": 1124,
+      "detail": "cv21062026 = 6098.59",
+      "value": 6098.59,
+      "kind": "def",
+      "name": "cv21062026"
+    },
+    {
+      "id": 1125,
+      "detail": "cv22062026 = 6098.59",
+      "value": 6098.59,
+      "kind": "def",
+      "name": "cv22062026"
+    },
+    {
+      "id": 1126,
+      "detail": "cv24062026 = 6112.85",
+      "value": 6112.85,
+      "kind": "def",
+      "name": "cv24062026"
+    },
+    {
+      "id": 1127,
+      "detail": "cv26062026 = 6094.86",
+      "value": 6094.86,
+      "kind": "def",
+      "name": "cv26062026"
+    },
+    {
+      "id": 1128,
+      "detail": "cv25062026 = 6111.28",
+      "value": 6111.28,
+      "kind": "def",
+      "name": "cv25062026"
+    },
+    {
+      "id": 1129,
+      "detail": "cv29062026 = 6092.98",
+      "value": 6092.98,
+      "kind": "def",
+      "name": "cv29062026"
+    },
+    {
+      "id": 1130,
+      "detail": "cv27062026 = 6094.86",
+      "value": 6094.86,
+      "kind": "def",
+      "name": "cv27062026"
+    },
+    {
+      "id": 1131,
+      "detail": "cv28062026 = 6094.86",
+      "value": 6094.86,
+      "kind": "def",
+      "name": "cv28062026"
+    },
+    {
+      "id": 1132,
+      "detail": "cv30062026 = 6092.98",
+      "value": 6092.98,
+      "kind": "def",
+      "name": "cv30062026"
+    },
+    {
+      "id": 1133,
+      "detail": "cv01072026 = 6083.33",
+      "value": 6083.33,
+      "kind": "def",
+      "name": "cv01072026"
+    },
+    {
+      "id": 1134,
+      "detail": "cv02072026 = 6080.99",
+      "value": 6080.99,
+      "kind": "def",
+      "name": "cv02072026"
+    },
+    {
+      "id": 1135,
+      "detail": "cv03072026 = 6070.11",
+      "value": 6070.11,
+      "kind": "def",
+      "name": "cv03072026"
+    },
+    {
+      "id": 1136,
+      "detail": "cv06072026 = 6097.05",
+      "value": 6097.05,
+      "kind": "def",
+      "name": "cv06072026"
+    },
+    {
+      "id": 1137,
+      "detail": "cv07072026 = 6081.89",
+      "value": 6081.89,
+      "kind": "def",
+      "name": "cv07072026"
+    },
+    {
+      "id": 1138,
+      "detail": "cv08072026 = 6086.42",
+      "value": 6086.42,
+      "kind": "def",
+      "name": "cv08072026"
+    },
+    {
+      "id": 1139,
+      "detail": "cv09072026 = 6085.34",
+      "value": 6085.34,
+      "kind": "def",
+      "name": "cv09072026"
+    },
+    {
+      "id": 1140,
+      "detail": "cv10072026 = 6073.3",
+      "value": 6073.3,
+      "kind": "def",
+      "name": "cv10072026"
+    },
+    {
+      "id": 1141,
+      "detail": "cv04072026 = 6070.11",
+      "value": 6070.11,
+      "kind": "def",
+      "name": "cv04072026"
+    },
+    {
+      "id": 1142,
+      "detail": "cv05072026 = 6070.11",
+      "value": 6070.11,
+      "kind": "def",
+      "name": "cv05072026"
+    },
+    {
+      "id": 1143,
+      "detail": "cv13072026 = 6071.52",
+      "value": 6071.52,
+      "kind": "def",
+      "name": "cv13072026"
+    },
+    {
+      "id": 1144,
+      "detail": "cv14072026 = 6069.74",
+      "value": 6069.74,
+      "kind": "def",
+      "name": "cv14072026"
+    },
+    {
+      "id": 1145,
+      "detail": "cv15072026 = 6072.1",
+      "value": 6072.1,
+      "kind": "def",
+      "name": "cv15072026"
+    },
+    {
+      "id": 1146,
+      "detail": "cv16072026 = 6063",
+      "value": 6063.0,
+      "kind": "def",
+      "name": "cv16072026"
+    },
+    {
+      "id": 1147,
+      "detail": "cv17072026 = 6064.13",
+      "value": 6064.13,
+      "kind": "def",
+      "name": "cv17072026"
+    },
+    {
+      "id": 1148,
+      "detail": "cv11072026 = 6073.3",
+      "value": 6073.3,
+      "kind": "def",
+      "name": "cv11072026"
+    },
+    {
+      "id": 1149,
+      "detail": "cv12072026 = 6073.3",
+      "value": 6073.3,
+      "kind": "def",
+      "name": "cv12072026"
+    },
+    {
+      "id": 1150,
+      "detail": "cv20072026 = 6069.09",
+      "value": 6069.09,
+      "kind": "def",
+      "name": "cv20072026"
+    },
+    {
+      "id": 1151,
+      "detail": "cv21072026 = 6063.23",
+      "value": 6063.23,
+      "kind": "def",
+      "name": "cv21072026"
+    },
+    {
+      "id": 1152,
+      "detail": "cv18072026 = 6064.13",
+      "value": 6064.13,
+      "kind": "def",
+      "name": "cv18072026"
+    },
+    {
+      "id": 1153,
+      "detail": "cv19072026 = 6064.13",
+      "value": 6064.13,
+      "kind": "def",
+      "name": "cv19072026"
+    },
+    {
+      "id": 1154,
+      "detail": "cv22072026 = 6058.18",
+      "value": 6058.18,
+      "kind": "def",
+      "name": "cv22072026"
+    },
+    {
+      "id": 1155,
+      "detail": "cv23072026 = 6049.46",
+      "value": 6049.46,
+      "kind": "def",
+      "name": "cv23072026"
+    },
+    {
+      "id": 1156,
+      "detail": "cv24072026 = 6050.6",
+      "value": 6050.6,
+      "kind": "def",
+      "name": "cv24072026"
+    },
+    {
+      "id": 1157,
+      "detail": "cv27072026 = 6025.87",
+      "value": 6025.87,
+      "kind": "def",
+      "name": "cv27072026"
+    },
+    {
+      "id": 1158,
+      "detail": "cv28072026 = 6009.18",
+      "value": 6009.18,
+      "kind": "def",
+      "name": "cv28072026"
+    },
+    {
+      "id": 1159,
+      "detail": "cv29072026 = 5988.62",
+      "value": 5988.62,
+      "kind": "def",
+      "name": "cv29072026"
+    },
+    {
+      "id": 1160,
+      "detail": "cv25072026 = 6050.6",
+      "value": 6050.6,
+      "kind": "def",
+      "name": "cv25072026"
+    },
+    {
+      "id": 1161,
+      "detail": "cv26072026 = 6050.6",
+      "value": 6050.6,
+      "kind": "def",
+      "name": "cv26072026"
+    },
+    {
+      "id": 1162,
+      "detail": "cv30072026 = 5973.46",
+      "value": 5973.46,
+      "kind": "def",
+      "name": "cv30072026"
+    },
+    {
+      "id": 1163,
+      "detail": "cv31072026 = 5970.96",
+      "value": 5970.96,
+      "kind": "def",
+      "name": "cv31072026"
+    },
+    {
+      "id": 1164,
+      "detail": "cv03082026 = 5993.15",
+      "value": 5993.15,
+      "kind": "def",
+      "name": "cv03082026"
+    },
+    {
+      "id": 1165,
+      "detail": "cv01082026 = 5970.96",
+      "value": 5970.96,
+      "kind": "def",
+      "name": "cv01082026"
+    },
+    {
+      "id": 1166,
+      "detail": "cv02082026 = 5970.96",
+      "value": 5970.96,
+      "kind": "def",
+      "name": "cv02082026"
     }
   ],
   "history": [
-    "definir_precio_sobre_porcentaje(32000, 30)",
-    "gravada10(41600)",
-    "120000+291200+36400",
-    "447600/11",
-    "-5555",
-    "280000/6388.65",
-    "32000/1.1",
-    "38660026*2",
-    "cc31122025*2400",
-    "cc31122024*2400",
-    "cc31012025*2400",
-    "cc31012025*2400",
-    "7871.13*2400",
-    "cc31122024*2400",
-    "cc31012025*2400",
-    "10000*cc31122024",
-    "cc31122024*10000",
-    "800*cc31122024 - (13249661)",
-    "(800*cc31122024) - (800*6506.53)",
-    "3200*cc31122024",
-    "833333*9",
-    "(100000*cc31012026)-650653000",
-    "(100000*cc31012026)-(100000*cc28022026)",
-    "cc31012026",
-    "cc28022026",
-    "(100000*cc31012026)-(100000*cc28022026)",
-    "(100000*cc31032026)-(100000*cc28022026)",
-    "(65065300)-(10000*cc31012026)",
-    "(10000*cc31012026)-(10000*cc28022026)",
-    "(10000*cc28022026)-(10000*cc31032026)",
-    "(10000*cc31032026)",
-    "35532650+35532650",
-    "32532650*2",
-    "32532650*2",
-    "cc31012026 * 1000",
-    "cc31032026 * 1000",
-    "cce31032026 * 1000",
-    "(7728.55) * 100 - (7900.88 * 100)",
-    "(7728.55) * 100",
-    "7900.88 * 100",
-    "790088-772855",
-    "cce31032026 * 1000",
-    "cce31032026 * 100",
-    "cce31032026 * 1000",
-    "iva_diferenciado5(100000000)",
-    "monto = 100000000",
-    "monto * (30%*5%)",
-    "monto / (30%*5%)",
-    "monto / (30%*5% *70%)",
-    "monto / (30%*5%)*70%",
-    "30%*5%",
-    "monto / ((30%*5%)+1)*70%",
-    "exenta_iva_diferenciado5(100000000)",
-    "gravada_iva_diferenciado5(100000000)",
-    "exenta_iva_diferenciado5(10000000000)",
-    "exenta_iva_diferenciado5(1000000000)",
-    "exenta_iva_diferenciado5(100000000)",
-    "1000000000 - exenta_iva_diferenciado5(100000000)",
-    "100000000 - exenta_iva_diferenciado5(100000000)",
-    "exenta_iva_diferenciado10(100000000)",
-    "exenta_iva_diferenciado10(100000000) - 100000000",
-    "gravada10(32038834)",
-    "iva10(32038834)"
+    "iva10"
   ],
   "decimals": 2,
-  "palette": "Azul"
+  "palette": "Windows 11",
+  "topmost": false,
+  "transparency": 1,
+  "onboarding_completed": true
 }
