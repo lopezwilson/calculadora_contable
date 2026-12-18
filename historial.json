@@ -17,10 +17,22 @@
     "ipr(10000000)",
     "800000",
     "800000",
-    "ipr(5555)"
+    "ipr(5555)",
+    "5",
+    "-5",
+    "-5",
+    "-5",
+    "-5",
+    "-5",
+    "10",
+    "10",
+    "25",
+    "-25",
+    "-5"
   ],
-  "decimals": 0,
+  "decimals": 7,
   "palette": "Ámbar",
   "topmost": true,
-  "transparency": 2
+  "transparency": 0,
+  "onboarding_completed": true
 }

@@ -600,6 +600,19 @@ class CalculatorApp:
         self.history_idx = -1
         self.formula_search_window = None
         self.parameter_window = None
+        self.guide_window = None
+        self.guide_step = 0
+        self._guide_highlighted = None
+        self._guide_result_row = None
+        self._guide_saved_root_pos = None
+        self._guide_ui = None
+        self._guide_examples = (
+            "monto = 110000",
+            "IVA10 = monto / 11",
+            "IVA10(110000)",
+            "1500 + 250",
+        )
+        self.onboarding_completed = False
         self.decimals = 2
         self.palette_name = "Windows 11"
         self.topmost_var = tk.BooleanVar(value=False)
@@ -643,6 +656,14 @@ class CalculatorApp:
             font=("Segoe UI", 12),
         )
         self.topmost_check.pack(side=tk.RIGHT, padx=(0, 18), pady=19)
+        self._ctk_button(
+            self.header,
+            "Primeros pasos",
+            self.open_first_steps,
+            kind="secondary",
+            width=130,
+            height=32,
+        ).pack(side=tk.RIGHT, padx=(0, 8), pady=13)
 
         self.notebook = ctk.CTkTabview(
             root,
@@ -775,6 +796,9 @@ class CalculatorApp:
         res_scroll.pack(side=tk.RIGHT, fill=tk.Y)
         self.res_tree.tag_configure("odd", background="#f9f9f9")
         self.res_tree.tag_configure("even", background=SURFACE)
+        self.res_tree.tag_configure(
+            "guide_highlight", background="#ffcdd2", foreground="#b71c1c"
+        )
         self.res_tree.bind("<Configure>", self._adjust_tree_font)
         self.res_tree.bind("<Button-1>", self.copy_row_amount)
         self.res_tree.bind("<Motion>", self._copy_cursor)
@@ -791,6 +815,7 @@ class CalculatorApp:
             def_tab, "Definir nueva fórmula", font=("Segoe UI", 16, "bold")
         ).pack(anchor=tk.W, padx=14, pady=(10, 0))
         entry = self._ctk_entry(def_tab, textvariable=self.entry_text, height=38, font_size=14)
+        self.def_entry = entry
         entry.pack(fill=tk.X, padx=14, pady=(8, 8))
         entry.bind("<Return>", lambda e: self.add_formula())
 
@@ -832,7 +857,7 @@ class CalculatorApp:
 
         self._muted_label(
             def_tab,
-            "Ej: ips = salario * 9% | aguinaldo = salario / 12 | calc = lambda monto: monto/11",
+            "Ej: IVA10 = monto / 11 | IVA5 = monto / 21 | aguinaldo = salario / 12",
         ).pack(anchor=tk.W, padx=14, pady=(10, 0))
         self._muted_label(
             def_tab,
@@ -912,6 +937,8 @@ class CalculatorApp:
         )
         self.load_defs()
         self.load_history()
+        if not self.onboarding_completed:
+            self.root.after(350, self.open_first_steps)
 
     # ---- Helpers CustomTkinter (registrados para recolorear por paleta) ----
     def _ctk_lists(self):
@@ -1110,6 +1137,9 @@ class CalculatorApp:
             "palette": self.palette_name,
             "topmost": bool(self.topmost_var.get()),
             "transparency": int(round(getattr(self, "transparency", 0.0))),
+            "onboarding_completed": bool(
+                getattr(self, "onboarding_completed", False)
+            ),
         }
         try:
             with open(self.history_path, "w", encoding="utf-8") as fh:
@@ -1147,9 +1177,14 @@ class CalculatorApp:
                 transparency = 0.0
             self.transparency = max(0.0, min(80.0, transparency))
             self.transparency_var.set(self.transparency)
+            if "onboarding_completed" in data:
+                self.onboarding_completed = bool(data.get("onboarding_completed"))
+            else:
+                self.onboarding_completed = bool(entries)
         else:
             entries = data
             self.calc_history = [e["detail"] for e in entries if e.get("kind") == "calc"]
+            self.onboarding_completed = bool(entries)
         rows = {}
         row_names = {}
         amount_ids = []
@@ -1807,6 +1842,9 @@ class CalculatorApp:
                 )
             except Exception:
                 pass
+        highlighted = getattr(self, "_guide_highlighted", None)
+        if highlighted is not None:
+            self._style_guide_widget(highlighted, True)
         slider = getattr(self, "transparency_scale", None)
         if slider is not None:
             try:
@@ -1835,6 +1873,9 @@ class CalculatorApp:
         self.status.configure(bg=colors["status_bg"], fg=colors["fg"])
         self.res_tree.tag_configure("odd", background=colors["odd"])
         self.res_tree.tag_configure("even", background=colors["even"])
+        self.res_tree.tag_configure(
+            "guide_highlight", background="#ffcdd2", foreground="#b71c1c"
+        )
         self.def_tree.tag_configure("odd", background=colors["odd"])
         self.def_tree.tag_configure("even", background=colors["even"])
         if refresh:
@@ -1885,6 +1926,470 @@ class CalculatorApp:
         if idx > 0:
             self.history_idx = idx - 1
             self._fill_history(self.calc_history[self.history_idx])
+
+    def open_first_steps(self, _event=None):
+        """Muestra una guía paso a paso para usuarios nuevos."""
+        if self.guide_window is not None:
+            try:
+                self.guide_window.focus_force()
+                self.guide_window.lift()
+                return "break"
+            except tk.TclError:
+                self.guide_window = None
+
+        steps = (
+            (
+                "Bienvenido a Calculadora de Fórmulas",
+                "Resultados",
+                None,
+                None,
+                "Esta herramienta sirve para definir fórmulas contables o de "
+                "uso diario y aplicar cálculos rápidamente.\n\n"
+                "Tiene dos pestañas principales: Definición (donde creás las "
+                "fórmulas) y Resultados (donde calculás y ves los montos).\n\n"
+                "Esta guía te acompaña paso a paso: cuando corresponda, el "
+                "campo a usar queda resaltado y con un valor de ejemplo ya "
+                "cargado. Podés cerrarla cuando quieras y volver a abrirla con "
+                "el botón «Primeros pasos».",
+            ),
+            (
+                "Paso 1: Definir un valor o fórmula",
+                "Definición",
+                "def_entry",
+                "monto = 110000",
+                "En la pestaña Definición escribí una fórmula con el formato:\n"
+                "nombre = expresión o valor\n\n"
+                "El campo resaltado ya tiene el ejemplo «monto = 110000». "
+                "Presioná Enter para agregarlo: se creará una fila con ese "
+                "valor en la pestaña Resultados.\n\n"
+                "Otros ejemplos: total = 1500 + 250 | IVA5 = monto / 21",
+            ),
+            (
+                "Paso 2: Fórmulas con parámetros",
+                "Definición",
+                "def_entry",
+                "IVA10 = monto / 11",
+                "La fórmula IVA10 = monto / 11 recibe el parámetro monto. El "
+                "campo resaltado la muestra lista para agregar: presioná Enter "
+                "si todavía no la agregaste.\n\n"
+                "Luego usala desde Calcular escribiendo, por ejemplo, "
+                "IVA10(110000).\n\n"
+                "Desde esta pestaña podés buscar y ordenar fórmulas, importar "
+                "desde Excel, importar/exportar respaldos y descargar una "
+                "plantilla.",
+            ),
+            (
+                "Paso 3: Calcular y agregar filas",
+                "Resultados",
+                "calc_combo",
+                "IVA10(110000)",
+                "En la pestaña Resultados escribí en Calcular:\n"
+                "• Un número o expresión: 1500 + 250\n"
+                "• Una llamada con parámetros: IVA10(110000)\n\n"
+                "El campo resaltado ya tiene el ejemplo «IVA10(110000)». "
+                "Asegurate de haber definido IVA10 en el paso anterior y "
+                "presioná Enter o el botón «=». La fila y el monto resultante "
+                "quedarán resaltados en la tabla y también se mostrarán acá "
+                "abajo.\n\n"
+                "Con las flechas ↑ y ↓ del teclado podés recorrer el historial "
+                "de cálculos.",
+            ),
+            (
+                "Paso 4: Leer y organizar los resultados",
+                "Resultados",
+                None,
+                None,
+                "Cada fila muestra:\n"
+                "• Debe: montos positivos\n"
+                "• Haber: montos negativos\n"
+                "• Saldo: el importe resultante\n\n"
+                "Abajo se muestran los totales Debe, Haber y Saldo. Podés "
+                "cambiar el orden (más nuevo o más viejo), la cantidad de "
+                "decimales y la paleta de colores.\n\n"
+                "Hacé clic en ⧉ para copiar el Saldo de una fila.",
+            ),
+            (
+                "Paso 5: Editar la lista de resultados",
+                "Resultados",
+                None,
+                None,
+                "Podés seleccionar una o varias filas (con Ctrl o Shift) y "
+                "presionar Suprimir/Delete para eliminarlas.\n\n"
+                "El botón «Limpiar montos» borra todas las filas de cálculo y "
+                "oculta las fórmulas de la tabla sin eliminar sus definiciones.\n\n"
+                "Todo se guarda automáticamente para la próxima vez que abras "
+                "la calculadora.",
+            ),
+            (
+                "Paso 6: Atajos y opciones de ventana",
+                "Resultados",
+                None,
+                None,
+                "• Ctrl+K abre la búsqueda rápida de fórmulas.\n"
+                "• «Siempre visible» mantiene la ventana por encima de otros "
+                "programas.\n"
+                "• El control de transparencia permite dejar la ventana más "
+                "discreta.\n\n"
+                "¡Listo! Ya conocés lo esencial. Podés practicar ahora mismo o "
+                "cerrar la guía y volver cuando quieras con «Primeros pasos».",
+            ),
+        )
+
+        window = ctk.CTkToplevel(self.root)
+        self.guide_window = window
+        window.title("Primeros pasos")
+        width, height = 460, 500
+        try:
+            self.root.update_idletasks()
+            rx = self.root.winfo_rootx()
+            ry = self.root.winfo_rooty()
+            rw = self.root.winfo_width()
+            rh = self.root.winfo_height()
+            sw = window.winfo_screenwidth()
+            sh = window.winfo_screenheight()
+            gap = 12
+            self._guide_saved_root_pos = None
+            if rx + rw + gap + width + 10 <= sw:
+                x = rx + rw + gap
+                y = ry + max(0, (rh - height) // 2)
+            elif rx - gap - width >= 10:
+                x = rx - gap - width
+                y = ry + max(0, (rh - height) // 2)
+            elif rw + gap + width + 20 <= sw:
+                new_rx = 10
+                new_ry = max(10, ry)
+                self._guide_saved_root_pos = (rx, ry)
+                self.root.geometry(f"+{new_rx}+{new_ry}")
+                x = new_rx + rw + gap
+                y = new_ry + max(0, (rh - height) // 2)
+            else:
+                x = rx + 10
+                y = ry + rh - height - 20
+            x = max(10, min(x, sw - width - 10))
+            y = max(10, min(y, sh - height - 50))
+            window.geometry(f"{width}x{height}+{x}+{y}")
+        except Exception:
+            window.geometry(f"{width}x{height}")
+        window.minsize(400, 370)
+        window.transient(self.root)
+        window.protocol("WM_DELETE_WINDOW", self.close_first_steps)
+
+        body = ctk.CTkFrame(window, fg_color="transparent")
+        body.pack(fill=tk.BOTH, expand=True, padx=20, pady=18)
+        step_label = self._muted_label(body, "")
+        step_label.pack(anchor=tk.W)
+        title_label = self._fg_label(body, "", font=("Segoe UI", 16, "bold"))
+        title_label.pack(anchor=tk.W, pady=(2, 0))
+        body_label = self._fg_label(
+            body,
+            "",
+            font=("Segoe UI", 12),
+            justify="left",
+            anchor="w",
+            wraplength=400,
+        )
+        body_label.pack(anchor=tk.W, fill=tk.BOTH, expand=True, pady=(8, 10))
+
+        result_card = ctk.CTkFrame(body, fg_color="#ffcdd2", corner_radius=8)
+        result_title = ctk.CTkLabel(
+            result_card,
+            text="",
+            text_color="#b71c1c",
+            font=("Segoe UI", 11, "bold"),
+            anchor="w",
+        )
+        result_title.pack(fill=tk.X, padx=10, pady=(8, 2))
+        result_grid = ctk.CTkFrame(result_card, fg_color="transparent")
+        result_grid.pack(fill=tk.X, padx=10, pady=(0, 8))
+        result_grid.grid_columnconfigure(0, weight=2)
+        for col in (1, 2, 3):
+            result_grid.grid_columnconfigure(col, weight=1)
+        headers = ("Detalle", "Debe", "Haber", "Saldo")
+        for col, header in enumerate(headers):
+            ctk.CTkLabel(
+                result_grid,
+                text=header,
+                text_color="#b71c1c",
+                font=("Segoe UI", 10, "bold"),
+                anchor="w" if col == 0 else "e",
+            ).grid(row=0, column=col, sticky="ew", padx=(0, 6) if col < 3 else 0)
+        result_cells = {}
+        for col, key in enumerate(("detail", "debe", "haber", "saldo")):
+            cell = ctk.CTkLabel(
+                result_grid,
+                text="",
+                text_color="#b71c1c",
+                font=("Segoe UI", 11, "bold"),
+                anchor="w" if col == 0 else "e",
+            )
+            cell.grid(row=1, column=col, sticky="ew", padx=(0, 6) if col < 3 else 0)
+            result_cells[key] = cell
+
+        footer = ctk.CTkFrame(body, fg_color="transparent")
+        footer.pack(fill=tk.X, pady=(8, 0))
+        self._ctk_button(
+            footer,
+            "Omitir",
+            self.close_first_steps,
+            kind="secondary",
+            width=90,
+            height=34,
+        ).pack(side=tk.LEFT)
+        next_button = self._ctk_button(
+            footer, "Siguiente", self._guide_next, width=120, height=34
+        )
+        next_button.pack(side=tk.RIGHT)
+        prev_button = self._ctk_button(
+            footer,
+            "Anterior",
+            self._guide_prev,
+            kind="secondary",
+            width=110,
+            height=34,
+        )
+        prev_button.pack(side=tk.RIGHT, padx=(0, 8))
+
+        self._guide_ui = {
+            "steps": steps,
+            "step_label": step_label,
+            "title_label": title_label,
+            "body_label": body_label,
+            "result_card": result_card,
+            "result_title": result_title,
+            "result_cells": result_cells,
+            "footer": footer,
+            "prev_button": prev_button,
+            "next_button": next_button,
+        }
+        window.bind("<Escape>", self.close_first_steps)
+        window.bind("<Left>", lambda e: self._guide_prev())
+        window.bind("<Right>", lambda e: self._guide_next())
+        self.guide_step = 0
+        self._show_guide_step(0)
+        try:
+            window.lift()
+            window.focus_force()
+        except tk.TclError:
+            pass
+        return "break"
+
+    def _show_guide_step(self, index):
+        guide_ui = getattr(self, "_guide_ui", None)
+        window = self.guide_window
+        if guide_ui is None or window is None:
+            return
+        steps = guide_ui["steps"]
+        index = max(0, min(index, len(steps) - 1))
+        previous_step = self.guide_step
+        self.guide_step = index
+        title, tab, focus_attr, example, text = steps[index]
+        try:
+            guide_ui["step_label"].configure(
+                text=f"Paso {index + 1} de {len(steps)}"
+            )
+            guide_ui["title_label"].configure(text=title)
+            guide_ui["body_label"].configure(text=text)
+            guide_ui["prev_button"].configure(
+                state="normal" if index > 0 else "disabled"
+            )
+            guide_ui["next_button"].configure(
+                text="Finalizar" if index == len(steps) - 1 else "Siguiente"
+            )
+        except Exception:
+            return
+        if tab:
+            try:
+                self.notebook.set(tab)
+            except Exception:
+                pass
+        self._refresh_guide_result_card()
+        target = getattr(self, focus_attr, None) if focus_attr else None
+        previous = getattr(self, "_guide_highlighted", None)
+        if previous is not None and previous is not target:
+            self._style_guide_widget(previous, False)
+            self._guide_highlighted = None
+        if target is not None:
+            if example:
+                self._set_guide_example(target, example)
+            self._style_guide_widget(target, True)
+            self._guide_highlighted = target
+            self._focus_guide_widget(target)
+        else:
+            self._guide_highlighted = None
+        if (
+            self._guide_result_row is not None
+            and (previous_step <= 3) != (index <= 3)
+        ):
+            self.refresh()
+
+    def _style_guide_widget(self, widget, active):
+        """Resalta (o restaura) el campo enfocado por la guía."""
+        colors = PALETTES[self.palette_name]
+        try:
+            if widget is getattr(self, "calc_combo", None):
+                if active:
+                    widget.configure(
+                        border_color="#d32f2f",
+                        border_width=3,
+                        fg_color="#ffebee",
+                        button_color="#ffebee",
+                        button_hover_color="#ffcdd2",
+                    )
+                else:
+                    widget.configure(
+                        border_color=colors["border"],
+                        border_width=1,
+                        fg_color=colors["surface"],
+                        button_color=colors["surface"],
+                        button_hover_color=colors.get("hover", "#f3f2f1"),
+                    )
+            else:
+                if active:
+                    widget.configure(
+                        border_color="#d32f2f",
+                        border_width=3,
+                        fg_color="#ffebee",
+                    )
+                else:
+                    widget.configure(
+                        border_color=colors["border"],
+                        border_width=1,
+                        fg_color=colors["surface"],
+                    )
+        except Exception:
+            pass
+
+    def _guide_variable(self, target):
+        if target is getattr(self, "calc_combo", None):
+            return self.calc_text
+        return self.entry_text
+
+    def _set_guide_example(self, target, example):
+        """Carga el valor de ejemplo solo si el campo está vacío o en ejemplo."""
+        variable = self._guide_variable(target)
+        try:
+            current = variable.get().strip()
+        except Exception:
+            current = ""
+        if current == "" or current in self._guide_examples:
+            variable.set(example)
+
+    def _focus_guide_widget(self, widget):
+        entry = widget
+        if widget is getattr(self, "calc_combo", None):
+            entry = self._combo_entry() or widget
+        inner = getattr(entry, "_entry", None)
+        if inner is not None:
+            entry = inner
+        try:
+            entry.focus_set()
+        except Exception:
+            try:
+                widget.focus_set()
+            except Exception:
+                pass
+        try:
+            entry.selection_range(0, tk.END)
+            entry.icursor(tk.END)
+        except Exception:
+            pass
+
+    def _guide_prev(self):
+        self._show_guide_step(self.guide_step - 1)
+        return "break"
+
+    def _guide_next(self):
+        guide_ui = getattr(self, "_guide_ui", None)
+        if guide_ui is None:
+            return "break"
+        if self.guide_step >= len(guide_ui["steps"]) - 1:
+            self.close_first_steps()
+        else:
+            self._show_guide_step(self.guide_step + 1)
+        return "break"
+
+    def _refresh_guide_result_card(self):
+        """Muestra la vista previa de la fila que se inserta en Resultados."""
+        guide_ui = getattr(self, "_guide_ui", None)
+        if guide_ui is None or self.guide_window is None:
+            return
+        card = guide_ui.get("result_card")
+        title = guide_ui.get("result_title")
+        cells = guide_ui.get("result_cells")
+        footer = guide_ui.get("footer")
+        if card is None or title is None or not cells or footer is None:
+            return
+        row_id = self._guide_result_row
+        if row_id in self.rows and self.guide_step == 3:
+            detail, value = self.rows[row_id]
+            title_text = "Resultado insertado en la tabla de Resultados:"
+        elif self.guide_step == 3:
+            detail = "IVA10(110000)"
+            value = 110000 / 11
+            title_text = "Ejemplo de fila que se insertará en Resultados:"
+        else:
+            try:
+                card.pack_forget()
+            except Exception:
+                pass
+            return
+        debe, haber, saldo = split_debe_haber_saldo(value, self.decimals)
+        try:
+            title.configure(text=title_text)
+            cells["detail"].configure(text=detail)
+            cells["debe"].configure(text=debe)
+            cells["haber"].configure(text=haber)
+            cells["saldo"].configure(text=saldo)
+            card.pack(fill=tk.X, pady=(0, 8), before=footer)
+        except Exception:
+            pass
+
+    def _is_guide_result_example(self, text):
+        """True si el texto coincide con el ejemplo de cálculo de la guía."""
+        guide_ui = getattr(self, "_guide_ui", None)
+        if self.guide_window is None or guide_ui is None:
+            return False
+        steps = guide_ui.get("steps", ())
+        if not (0 <= self.guide_step < len(steps)):
+            return False
+        example = steps[self.guide_step][3]
+        if not example:
+            return False
+        normalize = lambda s: re.sub(r"\s+", "", s).casefold()
+        return normalize(text) == normalize(example)
+
+    def _clear_guide_result_highlight(self):
+        if self._guide_result_row is None:
+            return False
+        self._guide_result_row = None
+        return True
+
+    def close_first_steps(self, _event=None):
+        highlighted = getattr(self, "_guide_highlighted", None)
+        if highlighted is not None:
+            self._style_guide_widget(highlighted, False)
+            self._guide_highlighted = None
+        if self.guide_window is not None:
+            try:
+                self.guide_window.destroy()
+            except tk.TclError:
+                pass
+        self.guide_window = None
+        self._guide_ui = None
+        saved_pos = getattr(self, "_guide_saved_root_pos", None)
+        self._guide_saved_root_pos = None
+        if saved_pos is not None:
+            try:
+                self.root.geometry(f"+{saved_pos[0]}+{saved_pos[1]}")
+            except Exception:
+                pass
+        had_result_highlight = self._clear_guide_result_highlight()
+        if had_result_highlight:
+            self.refresh()
+        if not self.onboarding_completed:
+            self.onboarding_completed = True
+            self.save_history()
+        return "break"
 
     def open_formula_search(self, _event=None):
         try:
@@ -2133,11 +2638,20 @@ class CalculatorApp:
             self.status.config(text="Error: resultado demasiado grande", foreground="red")
             return
         if isinstance(value, (int, float)):
-            self.amount_ids.append(self.add_row(text, value))
+            row_id = self.add_row(text, value)
+            self.amount_ids.append(row_id)
+            if self._is_guide_result_example(text):
+                self._guide_result_row = row_id
             self.calc_history.append(text)
             self._sync_history()
             self.calc_text.set("")
             self.refresh()
+            if self._guide_result_row == row_id:
+                try:
+                    self.res_tree.see(str(row_id))
+                except Exception:
+                    pass
+                self._refresh_guide_result_card()
             self.save_history()
             self.status.config(text=f"= {format_number(value, self.decimals)}", foreground=SUCCESS)
         else:
@@ -2240,12 +2754,20 @@ class CalculatorApp:
             detail, value = self.rows[row_id]
             tag = "odd" if idx % 2 else "even"
             debe, haber, saldo = split_debe_haber_saldo(value, self.decimals)
+            guide_highlight_visible = (
+                self.guide_window is None or self.guide_step <= 3
+            )
+            row_tag = (
+                "guide_highlight"
+                if row_id == self._guide_result_row and guide_highlight_visible
+                else tag
+            )
             self.res_tree.insert(
                 "",
                 tk.END,
                 iid=str(row_id),
                 values=(detail, debe, haber, saldo, "⧉"),
-                tags=(tag,),
+                tags=(row_tag,),
             )
         total_debe = sum(
             value for _detail, value in self.rows.values() if value > 0
@@ -2285,6 +2807,8 @@ class CalculatorApp:
                 pass
         if not selected_ids:
             return "break"
+        if self._guide_result_row in selected_ids:
+            self._guide_result_row = None
         for row_id in selected_ids:
             self.rows.pop(row_id, None)
             self.amount_ids = [rid for rid in self.amount_ids if rid != row_id]
@@ -2297,6 +2821,7 @@ class CalculatorApp:
         return "break"
 
     def clear_amounts(self):
+        self._guide_result_row = None
         for row_id in self.amount_ids:
             self.rows.pop(row_id, None)
         self.amount_ids.clear()
