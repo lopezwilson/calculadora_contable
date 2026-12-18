@@ -1,5 +1,48 @@
 {
-  "entries": [],
+  "entries": [
+    {
+      "id": 0,
+      "detail": "dolar_venta * 1000",
+      "value": 6320480.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 1,
+      "detail": "dolar_compra * 500",
+      "value": 3156010.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 2,
+      "detail": "dolar_venta31012026 *1000",
+      "value": 6656540.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 3,
+      "detail": "dolar_compra01022026 * 1",
+      "value": 6642.19,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 4,
+      "detail": "dolar_compra01022026 * 1000",
+      "value": 6642190.0,
+      "kind": "calc",
+      "name": null
+    },
+    {
+      "id": 5,
+      "detail": "real_compra31012026 * 5000",
+      "value": 6354450.000000001,
+      "kind": "calc",
+      "name": null
+    }
+  ],
   "history": [
     "555*44/5",
     "-5",
@@ -28,11 +71,46 @@
     "10",
     "25",
     "-25",
-    "-5"
+    "-5",
+    "dolar_venta * 1000",
+    "dolar_compra * 500",
+    "dolar_venta31012026 *1000",
+    "dolar_compra01022026 * 1",
+    "dolar_compra01022026 * 1000",
+    "real_compra31012026 * 5000"
   ],
-  "decimals": 7,
-  "palette": "Ámbar",
-  "topmost": true,
+  "decimals": 0,
+  "palette": "Verde",
+  "topmost": false,
   "transparency": 0,
-  "onboarding_completed": true
+  "onboarding_completed": true,
+  "quote": {
+    "date": "2026-02-01",
+    "rates": {
+      "usd": {
+        "purchase": 6642.19,
+        "sale": 6656.54
+      },
+      "brl": {
+        "purchase": 1270.89,
+        "sale": 1273.98
+      },
+      "arp": {
+        "purchase": 4.59,
+        "sale": 4.6
+      },
+      "jpy": {
+        "purchase": 42.95,
+        "sale": 43.05
+      },
+      "eur": {
+        "purchase": 7900.88,
+        "sale": 7918.62
+      },
+      "gbp": {
+        "purchase": 9118.4,
+        "sale": 9139.42
+      }
+    }
+  }
 }

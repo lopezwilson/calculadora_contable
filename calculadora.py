@@ -1,9 +1,14 @@
+import datetime
 import json
 import math
 import os
+import queue
 import re
+import threading
 import tkinter as tk
 import unicodedata
+import urllib.error
+import urllib.request
 from collections import namedtuple
 from tkinter import filedialog, messagebox, ttk
 
@@ -374,6 +379,187 @@ def display_formula(name, formula):
     return f"{name} = {formula.body}"
 
 
+# Cotizaciones históricas (sistemasaguila/cotizaciones-set, servidas por
+# jsDelivr). Cada fecha tiene su propio JSON con compra/venta por moneda.
+QUOTE_URL = (
+    "https://cdn.jsdelivr.net/gh/sistemasaguila/cotizaciones-set@main/"
+    "data/{year:04d}/{month:02d}/{day:02d}/rates.json"
+)
+QUOTE_CURRENCIES = (
+    ("usd", "Dólar", "dolar"),
+    ("brl", "Real", "real"),
+    ("arp", "Peso argentino", "peso_argentino"),
+    ("jpy", "Yen", "yen"),
+    ("eur", "Euro", "euro"),
+    ("gbp", "Libra", "libra"),
+)
+QUOTE_LABELS = {code: label for code, label, _prefix in QUOTE_CURRENCIES}
+QUOTE_VARIABLE_PREFIXES = {
+    code: prefix for code, _label, prefix in QUOTE_CURRENCIES
+}
+QUOTE_PREFIX_TO_CODE = {
+    prefix: code for code, _label, prefix in QUOTE_CURRENCIES
+}
+QUOTE_TOKEN_RE = re.compile(
+    r"(?<!\w)("
+    + "|".join(
+        re.escape(prefix)
+        for prefix in sorted(
+            set(QUOTE_PREFIX_TO_CODE), key=len, reverse=True
+        )
+    )
+    + r")_(compra|venta)(\d{8})(?!\w)"
+)
+
+
+def parse_quote_date(text):
+    """Interpreta una fecha DD/MM/AAAA o AAAA-MM-DD y devuelve date."""
+    value = str(text or "").strip()
+    if not value:
+        raise ValueError("Error: ingresá una fecha (DD/MM/AAAA).")
+    for fmt in ("%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(value, fmt).date()
+        except ValueError:
+            continue
+    raise ValueError(
+        "Error: fecha inválida. Usá el formato DD/MM/AAAA (ej. 01/12/2026)."
+    )
+
+
+def clean_quote_rates(raw):
+    """Normaliza el mapa de monedas de la API a {codigo: {purchase, sale}}."""
+    if not isinstance(raw, dict):
+        return {}
+    ordered = [code for code, *_rest in QUOTE_CURRENCIES if code in raw]
+    ordered += [code for code in raw if code not in ordered]
+    rates = {}
+    for code in ordered:
+        info = raw.get(code)
+        if not isinstance(info, dict):
+            continue
+        try:
+            purchase = float(info["purchase"])
+            sale = float(info["sale"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not (math.isfinite(purchase) and math.isfinite(sale)):
+            continue
+        rates[str(code)] = {"purchase": purchase, "sale": sale}
+    return rates
+
+
+def quote_variables(rates):
+    """Convierte la cotización en variables usables por la calculadora.
+
+    Por ejemplo usd -> dolar_compra / dolar_venta.
+    """
+    variables = {}
+    for code, info in rates.items():
+        prefix = QUOTE_VARIABLE_PREFIXES.get(code, str(code))
+        if not re.fullmatch(NAME_RE, prefix):
+            continue
+        try:
+            purchase = float(info["purchase"])
+            sale = float(info["sale"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        variables[f"{prefix}_compra"] = purchase
+        variables[f"{prefix}_venta"] = sale
+    return variables
+
+
+def find_quote_tokens(expression):
+    """Busca parámetros con fecha como dolar_compra31012026.
+
+    Devuelve una lista de diccionarios (sin duplicados) con el token, el
+    código de moneda, el campo de la API (purchase/sale) y la fecha. Lanza
+    ValueError si el sufijo de 8 dígitos no es una fecha DDMMAAAA válida.
+    """
+    tokens = []
+    seen = set()
+    for match in QUOTE_TOKEN_RE.finditer(str(expression or "")):
+        token = match.group(0)
+        if token in seen:
+            continue
+        seen.add(token)
+        prefix, kind, digits = match.group(1), match.group(2), match.group(3)
+        try:
+            quote_date = datetime.date(
+                int(digits[4:8]), int(digits[2:4]), int(digits[0:2])
+            )
+        except ValueError:
+            raise ValueError(
+                f"Error: fecha inválida en '{token}'. Usá el formato "
+                "moneda_compra/venta + DDMMAAAA (ej. dolar_venta31012026)."
+            ) from None
+        code = QUOTE_PREFIX_TO_CODE.get(prefix)
+        if code is None:
+            continue
+        tokens.append(
+            {
+                "token": token,
+                "code": code,
+                "field": "purchase" if kind == "compra" else "sale",
+                "date": quote_date,
+            }
+        )
+    return tokens
+
+
+def fetch_quote(quote_date):
+    """Consulta en la API la cotización del día indicado.
+
+    Devuelve {moneda: {"purchase": float, "sale": float}} o lanza una
+    excepción con un mensaje en español apto para mostrar en la interfaz.
+    """
+    url = QUOTE_URL.format(
+        year=quote_date.year, month=quote_date.month, day=quote_date.day
+    )
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "CalculadoraContable/1.0"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            raw = response.read()
+    except urllib.error.HTTPError as exc:
+        code = exc.code
+        try:
+            exc.close()
+        except Exception:
+            pass
+        if code == 404:
+            raise LookupError(
+                f"No hay cotización publicada para el "
+                f"{quote_date.strftime('%d/%m/%Y')}."
+            ) from None
+        raise RuntimeError(
+            f"Error al consultar la cotización (HTTP {code})."
+        ) from None
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        reason = getattr(exc, "reason", exc)
+        raise RuntimeError(
+            f"No se pudo conectar con el servidor de cotizaciones: {reason}"
+        ) from None
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        raise ValueError("La respuesta de la cotización no es válida.") from None
+    if not isinstance(payload, dict):
+        raise ValueError("La respuesta de la cotización no es válida.")
+    day_data = payload.get(quote_date.isoformat())
+    if day_data is None:
+        day_data = next(
+            (value for value in payload.values() if isinstance(value, dict)), None
+        )
+    if not isinstance(day_data, dict):
+        raise ValueError("La respuesta no contiene cotizaciones para esa fecha.")
+    rates = clean_quote_rates(day_data)
+    if not rates:
+        raise ValueError("La respuesta no contiene cotizaciones válidas.")
+    return rates
+
+
 # Estilo Fluent claro moderno (Windows 11), como la Calculadora nativa
 # de Windows en modo claro. Las paletas comparten superficies claras y
 # se diferencian por el color de acento (como la personalización de
@@ -615,6 +801,12 @@ class CalculatorApp:
         self.onboarding_completed = False
         self.decimals = 2
         self.palette_name = "Windows 11"
+        self.quote_date = None
+        self.quote_rates = {}
+        self.quote_variables = {}
+        self.quote_cache = {}
+        self._quote_loading = False
+        self._calc_loading = False
         self.topmost_var = tk.BooleanVar(value=False)
         self.transparency = 0.0
         self.transparency_var = tk.DoubleVar(value=0.0)
@@ -622,6 +814,9 @@ class CalculatorApp:
         self._total_font_size = 15
         self._total_width = 0
         self.entry_text = tk.StringVar()
+        self.quote_date_var = tk.StringVar(
+            value=datetime.date.today().strftime("%d/%m/%Y")
+        )
         self.def_search_var = tk.StringVar()
         self.def_sort_var = tk.StringVar(value="Orden de creación")
         self._ctk_lists()
@@ -705,6 +900,11 @@ class CalculatorApp:
         self._ctk_button(
             calc_row, "Limpiar montos", self.clear_amounts, kind="danger", width=130, height=38
         ).pack(side=tk.LEFT, padx=(8, 0))
+        self._muted_label(
+            res_tab,
+            "Cotización por fecha: 1000 * dolar_venta31012026 (DDMMAAAA) · "
+            "Ver formatos en Cotización.",
+        ).pack(anchor=tk.W, padx=14, pady=(0, 4))
 
         order_row = ctk.CTkFrame(res_tab, fg_color="transparent")
         order_row.pack(fill=tk.X, padx=14, pady=(0, 8))
@@ -896,6 +1096,83 @@ class CalculatorApp:
         self.def_tree.bind("<<TreeviewSelect>>", lambda e: self.load_selected())
         self.def_tree.tag_configure("odd", background="#f9f9f9")
         self.def_tree.tag_configure("even", background=SURFACE)
+
+        # ---- Pestaña: Cotización ----
+        quote_tab = self.notebook.add("Cotización")
+        self.quote_tab = quote_tab
+        self._fg_label(
+            quote_tab, "Consultar cotización", font=("Segoe UI", 16, "bold")
+        ).pack(anchor=tk.W, padx=14, pady=(10, 0))
+        quote_row = ctk.CTkFrame(quote_tab, fg_color="transparent")
+        quote_row.pack(fill=tk.X, padx=14, pady=(8, 4))
+        self._muted_label(quote_row, "Fecha:").pack(side=tk.LEFT)
+        self.quote_date_entry = self._ctk_entry(
+            quote_row,
+            textvariable=self.quote_date_var,
+            height=36,
+            font_size=13,
+            width=130,
+        )
+        self.quote_date_entry.pack(side=tk.LEFT, padx=(8, 0))
+        self.quote_date_entry.bind("<Return>", lambda e: self.query_quote())
+        self.quote_button = self._ctk_button(
+            quote_row, "Consultar", self.query_quote, width=110, height=36
+        )
+        self.quote_button.pack(side=tk.LEFT, padx=(8, 0))
+        self._muted_label(quote_row, "DD/MM/AAAA o AAAA-MM-DD").pack(
+            side=tk.LEFT, padx=(10, 0)
+        )
+        self.quote_info_label = self._muted_label(
+            quote_tab,
+            "Sin cotización cargada. Elegí una fecha y pulsá Consultar.",
+        )
+        self.quote_info_label.pack(anchor=tk.W, padx=14, pady=(2, 6))
+        quote_body = ctk.CTkFrame(quote_tab, fg_color="transparent")
+        quote_body.pack(fill=tk.BOTH, expand=True, padx=14, pady=(0, 6))
+        self.quote_tree = ttk.Treeview(
+            quote_body,
+            columns=("moneda", "compra", "venta"),
+            show="headings",
+            height=4,
+            selectmode="browse",
+        )
+        self.quote_tree.heading("moneda", text="Moneda")
+        self.quote_tree.column(
+            "moneda", width=220, minwidth=120, stretch=True, anchor=tk.W
+        )
+        self.quote_tree.heading("compra", text="Compra")
+        self.quote_tree.column(
+            "compra", width=150, minwidth=90, stretch=False, anchor=tk.E
+        )
+        self.quote_tree.heading("venta", text="Venta")
+        self.quote_tree.column(
+            "venta", width=150, minwidth=90, stretch=False, anchor=tk.E
+        )
+        quote_scroll = ttk.Scrollbar(
+            quote_body, orient=tk.VERTICAL, command=self.quote_tree.yview
+        )
+        self.quote_tree.configure(yscrollcommand=quote_scroll.set)
+        self.quote_tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        quote_scroll.pack(side=tk.RIGHT, fill=tk.Y)
+        self.quote_tree.tag_configure("odd", background="#f9f9f9")
+        self.quote_tree.tag_configure("even", background=SURFACE)
+        quote_help = ctk.CTkFrame(quote_tab, fg_color="transparent")
+        quote_help.pack(fill=tk.X, padx=14, pady=(0, 10))
+        self._muted_label(
+            quote_help,
+            "En Resultados: 1000 * dolar_venta31012026 (moneda_compra/venta "
+            "+ DDMMAAAA). Sin fecha: dolar_venta.",
+        ).pack(anchor=tk.W)
+        for line in (
+            "Dólar: dolar_compra31012026 / dolar_venta31012026",
+            "Real: real_compra31012026 / real_venta31012026",
+            "Peso argentino: peso_argentino_compra31012026 / "
+            "peso_argentino_venta31012026",
+            "Yen: yen_compra31012026 / yen_venta31012026",
+            "Euro: euro_compra31012026 / euro_venta31012026",
+            "Libra: libra_compra31012026 / libra_venta31012026",
+        ):
+            self._muted_label(quote_help, line).pack(anchor=tk.W)
 
         # Barra de estado y totales Debe/Haber/Saldo: empaquetados abajo
         # (side=BOTTOM) y fuera del tabview, asi se ven siempre (ambas
@@ -1130,6 +1407,7 @@ class CalculatorApp:
                     "name": name,
                 }
             )
+        quote_date = getattr(self, "quote_date", None)
         data = {
             "entries": entries,
             "history": self.calc_history,
@@ -1140,6 +1418,10 @@ class CalculatorApp:
             "onboarding_completed": bool(
                 getattr(self, "onboarding_completed", False)
             ),
+            "quote": {
+                "date": quote_date.isoformat() if quote_date is not None else None,
+                "rates": getattr(self, "quote_rates", {}),
+            },
         }
         try:
             with open(self.history_path, "w", encoding="utf-8") as fh:
@@ -1155,6 +1437,7 @@ class CalculatorApp:
                 data = json.load(fh)
         except (OSError, ValueError):
             return
+        saved_quote = data.get("quote") if isinstance(data, dict) else None
         if isinstance(data, dict):
             entries = data.get("entries", [])
             self.calc_history = [
@@ -1219,6 +1502,16 @@ class CalculatorApp:
             and name in env
             and isinstance(env[name], (int, float))
         }
+        if isinstance(saved_quote, dict):
+            try:
+                quote_date = datetime.date.fromisoformat(
+                    str(saved_quote.get("date"))
+                )
+            except (TypeError, ValueError):
+                quote_date = None
+            rates = clean_quote_rates(saved_quote.get("rates"))
+            if quote_date is not None and rates:
+                self.apply_quote(quote_date, rates, persist=False)
         self.apply_palette(persist=False, refresh=False)
         self.apply_topmost(persist=False)
         self.apply_transparency(persist=False)
@@ -1878,6 +2171,10 @@ class CalculatorApp:
         )
         self.def_tree.tag_configure("odd", background=colors["odd"])
         self.def_tree.tag_configure("even", background=colors["even"])
+        quote_tree = getattr(self, "quote_tree", None)
+        if quote_tree is not None:
+            quote_tree.tag_configure("odd", background=colors["odd"])
+            quote_tree.tag_configure("even", background=colors["even"])
         if refresh:
             self.refresh()
         if persist:
@@ -2534,8 +2831,14 @@ class CalculatorApp:
         window = ctk.CTkToplevel(self.root)
         self.parameter_window = window
         window.title(f"Parámetros de {name}")
-        window.geometry("420x280")
-        window.minsize(360, 220)
+        try:
+            screen_height = self.root.winfo_screenheight()
+        except Exception:
+            screen_height = 800
+        max_height = max(360, min(640, screen_height - 140))
+        window_height = min(max_height, 230 + max(1, len(params)) * 64)
+        window.geometry(f"480x{window_height}")
+        window.minsize(400, 260)
         window.transient(self.root)
         window.protocol("WM_DELETE_WINDOW", self.close_parameter_form)
 
@@ -2548,30 +2851,78 @@ class CalculatorApp:
         ).pack(anchor=tk.W)
         self._muted_label(
             body,
-            "Completá todos los parámetros para ejecutar el cálculo.",
-        ).pack(anchor=tk.W, pady=(4, 12))
+            "Completá todos los parámetros para ejecutar el cálculo. "
+            "Enter pasa al siguiente; Esc cancela.",
+        ).pack(anchor=tk.W, pady=(4, 8))
+
+        # Pie fijo: el error y los botones quedan siempre visibles aunque
+        # haya muchos parámetros y la lista tenga que desplazarse.
+        footer = ctk.CTkFrame(body, fg_color="transparent")
+        footer.pack(side=tk.BOTTOM, fill=tk.X, pady=(8, 0))
+        error_label = ctk.CTkLabel(footer, text="", text_color=DANGER)
+        error_label.pack(anchor=tk.W)
+        buttons_row = ctk.CTkFrame(footer, fg_color="transparent")
+        buttons_row.pack(fill=tk.X, pady=(8, 0))
+        self._ctk_button(
+            buttons_row,
+            "Calcular",
+            lambda: submit(),
+            width=120,
+            height=38,
+        ).pack(side=tk.RIGHT)
+        self._ctk_button(
+            buttons_row,
+            "Cancelar",
+            self.close_parameter_form,
+            kind="secondary",
+            width=110,
+            height=38,
+        ).pack(side=tk.RIGHT, padx=(0, 8))
+
+        scroll_cls = getattr(ctk, "CTkScrollableFrame", None)
+        if scroll_cls is not None:
+            params_container = scroll_cls(body, fg_color="transparent")
+        else:
+            params_container = ctk.CTkFrame(body, fg_color="transparent")
+        params_container.pack(fill=tk.BOTH, expand=True, pady=(2, 0))
 
         values = {}
-        first_entry = None
+        entries = []
         for param in params:
-            row = ctk.CTkFrame(body, fg_color="transparent")
-            row.pack(fill=tk.X, pady=3)
-            self._fg_label(row, f"{param}:").pack(side=tk.LEFT, padx=(0, 8))
+            row = ctk.CTkFrame(params_container, fg_color="transparent")
+            row.pack(fill=tk.X, padx=4, pady=(0, 8))
+            self._fg_label(row, f"{param}:").pack(anchor=tk.W)
             value = tk.StringVar()
             values[param] = value
             entry = self._ctk_entry(row, textvariable=value, height=36, font_size=14)
-            entry.pack(side=tk.LEFT, fill=tk.X, expand=True)
-            if first_entry is None:
-                first_entry = entry
+            entry.pack(fill=tk.X, pady=(2, 0))
+            entries.append(entry)
 
-        error_label = ctk.CTkLabel(body, text="", text_color=DANGER)
-        error_label.pack(anchor=tk.W, pady=(6, 0))
+        def focus_next(index):
+            if index + 1 < len(entries):
+                entries[index + 1].focus_set()
+            else:
+                submit()
+            return "break"
+
+        for index, entry in enumerate(entries):
+            entry.bind("<Return>", lambda _event, idx=index: focus_next(idx))
 
         def submit(_event=None):
-            raw_values = [values[param].get().strip() for param in params]
-            if any(not value for value in raw_values):
-                error_label.configure(text="Completá todos los parámetros.")
+            if self.parameter_window is not window:
                 return "break"
+            raw_values = [values[param].get().strip() for param in params]
+            for idx, raw in enumerate(raw_values):
+                if not raw:
+                    error_label.configure(
+                        text=f"Completá el parámetro '{params[idx]}'."
+                    )
+                    try:
+                        entries[idx].focus_set()
+                    except Exception:
+                        pass
+                    return "break"
+            error_label.configure(text="")
             try:
                 env, _missing = compute_all(self.defs)
                 args = [eval_formula(value, env) for value in raw_values]
@@ -2592,14 +2943,13 @@ class CalculatorApp:
             self.root.after(50, self._focus_calc)
             return "break"
 
-        self._ctk_button(body, "Calcular", submit, width=120, height=38).pack(
-            anchor=tk.E, pady=(12, 0)
-        )
         window.bind("<Return>", submit)
+        window.bind("<Control-Return>", submit)
         window.bind("<Escape>", self.close_parameter_form)
         window.grab_set()
-        if first_entry is not None:
-            first_entry.focus_set()
+        if entries:
+            entries[0].focus_set()
+            window.after(100, lambda: entries[0].focus_set())
 
     def close_parameter_form(self, _event=None):
         if self.parameter_window is not None:
@@ -2618,18 +2968,250 @@ class CalculatorApp:
         except tk.TclError:
             pass
 
-    def do_calc(self):
-        text = self.calc_text.get().strip()
-        if not text:
+    def _refresh_quote_table(self):
+        tree = getattr(self, "quote_tree", None)
+        if tree is None:
             return
-        if "=" in text:
-            if self.add_definition(text):
-                self.calc_history.append(text)
-                self._sync_history()
-                self.calc_text.set("")
+        for item in tree.get_children():
+            tree.delete(item)
+        for idx, (code, info) in enumerate(self.quote_rates.items()):
+            label = QUOTE_LABELS.get(code, code.upper())
+            tag = "odd" if idx % 2 else "even"
+            tree.insert(
+                "",
+                tk.END,
+                values=(
+                    f"{label} ({code.upper()})",
+                    format_number(info["purchase"], 2),
+                    format_number(info["sale"], 2),
+                ),
+                tags=(tag,),
+            )
+
+    def apply_quote(self, quote_date, rates, persist=True):
+        """Activa una cotización y sus variables (dolar_compra, etc.)."""
+        rates = clean_quote_rates(rates)
+        if quote_date is None or not rates:
+            return False
+        self.quote_date = quote_date
+        self.quote_rates = rates
+        self.quote_variables = quote_variables(rates)
+        cache = getattr(self, "quote_cache", None)
+        if cache is None:
+            cache = self.quote_cache = {}
+        cache[quote_date.isoformat()] = rates
+        self.quote_date_var.set(quote_date.strftime("%d/%m/%Y"))
+        self._refresh_quote_table()
+        info_label = getattr(self, "quote_info_label", None)
+        if info_label is not None:
+            try:
+                info_label.configure(
+                    text=(
+                        f"Cotización del {quote_date.strftime('%d/%m/%Y')} "
+                        f"cargada ({len(rates)} moneda(s))."
+                    )
+                )
+            except Exception:
+                pass
+        if persist:
+            self.save_history()
+        return True
+
+    def _set_quote_loading(self, loading):
+        self._quote_loading = bool(loading)
+        button = getattr(self, "quote_button", None)
+        if button is not None:
+            try:
+                button.configure(
+                    state="disabled" if loading else "normal",
+                    text="Consultando..." if loading else "Consultar",
+                )
+            except Exception:
+                pass
+
+    def query_quote(self, _event=None):
+        if getattr(self, "_quote_loading", False):
             return
         try:
-            env, _missing = compute_all(self.defs)
+            quote_date = parse_quote_date(self.quote_date_var.get())
+        except ValueError as exc:
+            self.status.config(text=str(exc), foreground="red")
+            return
+        self._set_quote_loading(True)
+        self.status.config(
+            text=f"Consultando cotización del {quote_date.strftime('%d/%m/%Y')}...",
+            foreground=PALETTES[self.palette_name]["fg"],
+        )
+        results = queue.Queue()
+
+        def worker():
+            try:
+                rates = fetch_quote(quote_date)
+            except Exception as exc:
+                results.put((False, str(exc)))
+            else:
+                results.put((True, rates))
+
+        threading.Thread(target=worker, daemon=True).start()
+        self._poll_quote_result(quote_date, results)
+
+    def _poll_quote_result(self, quote_date, results):
+        try:
+            ok, payload = results.get_nowait()
+        except queue.Empty:
+            try:
+                self.root.after(
+                    80, lambda: self._poll_quote_result(quote_date, results)
+                )
+            except Exception:
+                self._set_quote_loading(False)
+            return
+        self._finish_quote_query(quote_date, ok, payload)
+
+    def _finish_quote_query(self, quote_date, ok, payload):
+        self._set_quote_loading(False)
+        if not ok:
+            self.status.config(text=str(payload), foreground="red")
+            return
+        if self.apply_quote(quote_date, payload, persist=True):
+            self.status.config(
+                text=(
+                    f"Cotización del {quote_date.strftime('%d/%m/%Y')} cargada. "
+                    "En Resultados probá: 1000 * dolar_venta"
+                ),
+                foreground=SUCCESS,
+            )
+        else:
+            self.status.config(
+                text="La respuesta no contiene cotizaciones válidas.",
+                foreground="red",
+            )
+
+    def _quote_rates_for_date(self, quote_date):
+        iso = quote_date.isoformat()
+        cache = getattr(self, "quote_cache", None) or {}
+        rates = cache.get(iso)
+        if rates:
+            return rates
+        if (
+            getattr(self, "quote_date", None) == quote_date
+            and getattr(self, "quote_rates", None)
+        ):
+            return self.quote_rates
+        return None
+
+    def _token_values_from_rates(self, quote_tokens, rates_by_iso):
+        values = {}
+        for token in quote_tokens:
+            iso = token["date"].isoformat()
+            rates = rates_by_iso.get(iso) or {}
+            info = rates.get(token["code"])
+            if not isinstance(info, dict) or token["field"] not in info:
+                label = QUOTE_LABELS.get(token["code"], token["code"].upper())
+                self.status.config(
+                    text=(
+                        f"La cotización del "
+                        f"{token['date'].strftime('%d/%m/%Y')} no incluye {label}."
+                    ),
+                    foreground="red",
+                )
+                return None
+            try:
+                values[token["token"]] = float(info[token["field"]])
+            except (TypeError, ValueError):
+                self.status.config(
+                    text=(
+                        f"Valor de cotización inválido para "
+                        f"'{token['token']}'."
+                    ),
+                    foreground="red",
+                )
+                return None
+        return values
+
+    def _calc_with_quote_tokens(self, text, env, quote_tokens):
+        cached_rates = {}
+        missing_dates = []
+        for token in quote_tokens:
+            quote_date = token["date"]
+            iso = quote_date.isoformat()
+            if iso in cached_rates or any(
+                pending == quote_date for pending in missing_dates
+            ):
+                continue
+            rates = self._quote_rates_for_date(quote_date)
+            if rates:
+                cached_rates[iso] = rates
+            else:
+                missing_dates.append(quote_date)
+        if not missing_dates:
+            token_values = self._token_values_from_rates(quote_tokens, cached_rates)
+            if token_values is None:
+                return
+            eval_env = dict(env)
+            eval_env.update(token_values)
+            self._evaluate_calc(text, eval_env)
+            return
+        self._calc_loading = True
+        dates_text = ", ".join(
+            quote_date.strftime("%d/%m/%Y") for quote_date in missing_dates
+        )
+        self.status.config(
+            text=f"Consultando cotización de {dates_text}...",
+            foreground=PALETTES[self.palette_name]["fg"],
+        )
+        results = queue.Queue()
+
+        def worker():
+            fetched = {}
+            try:
+                for quote_date in missing_dates:
+                    fetched[quote_date.isoformat()] = fetch_quote(quote_date)
+            except Exception as exc:
+                results.put((False, str(exc)))
+            else:
+                results.put((True, fetched))
+
+        threading.Thread(target=worker, daemon=True).start()
+        self._poll_quote_calc_result(
+            text, env, quote_tokens, cached_rates, results
+        )
+
+    def _poll_quote_calc_result(
+        self, text, env, quote_tokens, cached_rates, results
+    ):
+        try:
+            ok, payload = results.get_nowait()
+        except queue.Empty:
+            try:
+                self.root.after(
+                    80,
+                    lambda: self._poll_quote_calc_result(
+                        text, env, quote_tokens, cached_rates, results
+                    ),
+                )
+            except Exception:
+                self._calc_loading = False
+            return
+        self._calc_loading = False
+        if not ok:
+            self.status.config(text=str(payload), foreground="red")
+            return
+        cache = getattr(self, "quote_cache", None)
+        if cache is None:
+            cache = self.quote_cache = {}
+        cache.update(payload)
+        rates_by_iso = dict(cached_rates)
+        rates_by_iso.update(payload)
+        token_values = self._token_values_from_rates(quote_tokens, rates_by_iso)
+        if token_values is None:
+            return
+        eval_env = dict(env)
+        eval_env.update(token_values)
+        self._evaluate_calc(text, eval_env)
+
+    def _evaluate_calc(self, text, env):
+        try:
             value = eval_formula(text, env)
         except (ValueError, NameError, ZeroDivisionError, TypeError) as exc:
             self.status.config(text=str(exc), foreground="red")
@@ -2656,6 +3238,41 @@ class CalculatorApp:
             self.status.config(text=f"= {format_number(value, self.decimals)}", foreground=SUCCESS)
         else:
             self.status.config(text="Error: la expresión no devuelve un número", foreground="red")
+
+    def do_calc(self):
+        text = self.calc_text.get().strip()
+        if not text:
+            return
+        if getattr(self, "_calc_loading", False):
+            self.status.config(
+                text="Esperá a que termine la consulta de cotización en curso.",
+                foreground="red",
+            )
+            return
+        if "=" in text:
+            if self.add_definition(text):
+                self.calc_history.append(text)
+                self._sync_history()
+                self.calc_text.set("")
+            return
+        try:
+            quote_tokens = find_quote_tokens(text)
+        except ValueError as exc:
+            self.status.config(text=str(exc), foreground="red")
+            return
+        try:
+            env, _missing = compute_all(self.defs)
+            env.update(getattr(self, "quote_variables", {}) or {})
+        except (ValueError, NameError, ZeroDivisionError, TypeError) as exc:
+            self.status.config(text=str(exc), foreground="red")
+            return
+        except OverflowError:
+            self.status.config(text="Error: resultado demasiado grande", foreground="red")
+            return
+        if quote_tokens:
+            self._calc_with_quote_tokens(text, env, quote_tokens)
+            return
+        self._evaluate_calc(text, env)
 
     def delete_selected(self):
         selected = self.def_tree.selection()
