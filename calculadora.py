@@ -20,7 +20,7 @@ except Exception:  # pragma: no cover - dependencia de la GUI en Windows
 TOKEN_RE = re.compile(
     r"""
     \s*(?:
-        (?P<num>\d+(?:\.\d+)?)
+        (?P<num>\d+(?:\.\d+)*)
       | (?P<op>[+\-*/%^(),])
       | (?P<name>[A-Za-z_áéíóúñÁÉÍÓÚÑ][A-Za-z0-9_áéíóúñÁÉÍÓÚÑ]*)
       | (?P<unknown>\S)
@@ -28,6 +28,60 @@ TOKEN_RE = re.compile(
     """,
     re.VERBOSE,
 )
+
+
+def parse_number(text):
+    """Convierte un literal numérico con separadores locales a float.
+
+    Acepta punto como separador de miles (100.000.000 → 100000000),
+    coma como separador decimal (100,50 → 100.5) y ambos combinados
+    (100.000,50 → 100000.5). El formato decimal clásico con punto
+    (100.50) se mantiene cuando no parece agrupación de miles.
+    """
+    raw = str(text)
+    if not raw:
+        raise ValueError("Error: número inválido ''")
+    if "," in raw:
+        if raw.count(",") != 1:
+            raise ValueError(f"Error: número inválido '{raw}'")
+        integer_part, fractional_part = raw.split(",", 1)
+        if not fractional_part.isdigit() or not fractional_part:
+            raise ValueError(f"Error: número inválido '{raw}'")
+        if "." in integer_part:
+            groups = integer_part.split(".")
+            if (
+                len(groups) < 2
+                or not 1 <= len(groups[0]) <= 3
+                or groups[0] == "0"
+                or not all(len(group) == 3 and group.isdigit() for group in groups[1:])
+            ):
+                raise ValueError(f"Error: número inválido '{raw}'")
+            integer_digits = "".join(groups)
+        elif integer_part.isdigit() and integer_part:
+            integer_digits = integer_part
+        else:
+            raise ValueError(f"Error: número inválido '{raw}'")
+        return float(f"{integer_digits}.{fractional_part}")
+    parts = raw.split(".")
+    if not all(part.isdigit() and part for part in parts):
+        raise ValueError(f"Error: número inválido '{raw}'")
+    if len(parts) >= 3:
+        if not (
+            1 <= len(parts[0]) <= 3
+            and parts[0] != "0"
+            and all(len(part) == 3 for part in parts[1:])
+        ):
+            raise ValueError(f"Error: número inválido '{raw}'")
+        return float("".join(parts))
+    if len(parts) == 2:
+        if (
+            len(parts[1]) == 3
+            and 1 <= len(parts[0]) <= 3
+            and parts[0] != "0"
+        ):
+            return float(parts[0] + parts[1])
+        return float(raw)
+    return float(raw)
 
 FUNCS = {
     "abs": abs,
@@ -86,6 +140,7 @@ class Parser:
         self.tokens = tokens
         self.env = env
         self.pos = 0
+        self.allow_decimal_comma = True
 
     def peek(self):
         return self.tokens[self.pos] if self.pos < len(self.tokens) else None
@@ -156,9 +211,19 @@ class Parser:
         if tok is None:
             raise ValueError("Error: expresión incompleta")
         if tok["kind"] == "num":
-            return float(tok["text"])
+            number_text = tok["text"]
+            if self._decimal_comma_ahead():
+                self.next()
+                fractional = self.next()
+                number_text = f"{number_text},{fractional['text']}"
+            return parse_number(number_text)
         if tok["kind"] == "op" and tok["text"] == "(":
-            value = self.expr()
+            previous_allow = self.allow_decimal_comma
+            self.allow_decimal_comma = True
+            try:
+                value = self.expr()
+            finally:
+                self.allow_decimal_comma = previous_allow
             closing = self.next()
             if not closing or closing["kind"] != "op" or closing["text"] != ")":
                 raise ValueError("Error: falta paréntesis de cierre ')'")
@@ -170,7 +235,7 @@ class Parser:
                 if self.peek() and self.peek()["kind"] == "op" and self.peek()["text"] == "(":
                     if isinstance(value, UserFunction):
                         self.next()
-                        return value(*self.parse_args(text))
+                        return value(*self.parse_args(text, len(value.params)))
                     raise ValueError(f"Error: '{text}' no es una función")
                 return value
             if text in CONSTS:
@@ -179,23 +244,52 @@ class Parser:
                 opening = self.next()
                 if not opening or opening["kind"] != "op" or opening["text"] != "(":
                     raise ValueError(f"Error: falta '(' después de '{text}'")
-                args = self.parse_args(text)
+                args = self.parse_args(text, 2 if text == "round" else 1)
                 try:
                     return FUNCS[text](*args)
                 except TypeError:
                     raise ValueError(f"Error: número de argumentos inválido para '{text}'")
+            if text == "_":
+                raise NameError(
+                    "Error: todavía no hay un cálculo anterior para usar '_'"
+                )
             raise NameError(f"Error: variable '{text}' no definida")
         raise ValueError(f"Error: token inesperado '{tok['text']}'")
 
-    def parse_args(self, name):
-        args = []
-        if self.peek() and not (
-            self.peek()["kind"] == "op" and self.peek()["text"] == ")"
+    def _decimal_comma_ahead(self):
+        if not self.allow_decimal_comma:
+            return False
+        comma = self.peek()
+        if (
+            comma is None
+            or comma["kind"] != "op"
+            or comma["text"] != ","
+            or comma["space_before"]
         ):
-            args.append(self.expr())
-            while self.peek() and self.peek()["kind"] == "op" and self.peek()["text"] == ",":
-                self.next()
+            return False
+        if self.pos + 1 >= len(self.tokens):
+            return False
+        fractional = self.tokens[self.pos + 1]
+        return (
+            fractional["kind"] == "num"
+            and not fractional["space_before"]
+            and fractional["text"].isdigit()
+        )
+
+    def parse_args(self, name, expected_count=None):
+        args = []
+        previous_allow = self.allow_decimal_comma
+        self.allow_decimal_comma = expected_count == 1
+        try:
+            if self.peek() and not (
+                self.peek()["kind"] == "op" and self.peek()["text"] == ")"
+            ):
                 args.append(self.expr())
+                while self.peek() and self.peek()["kind"] == "op" and self.peek()["text"] == ",":
+                    self.next()
+                    args.append(self.expr())
+        finally:
+            self.allow_decimal_comma = previous_allow
         closing = self.next()
         if not closing or closing["kind"] != "op" or closing["text"] != ")":
             raise ValueError(f"Error: falta ')' en la función '{name}'")
@@ -208,6 +302,7 @@ def tokenize(text):
         if match.group("unknown"):
             raise ValueError(f"Error: carácter inválido '{match.group('unknown')}'")
         if match.group("num"):
+            parse_number(match.group("num"))
             kind, value = "num", match.group("num")
         elif match.group("op"):
             kind, value = "op", match.group("op")
@@ -784,6 +879,7 @@ class CalculatorApp:
         self.next_id = 0
         self.calc_history = []
         self.history_idx = -1
+        self.last_result = None
         self.formula_search_window = None
         self.parameter_window = None
         self.guide_window = None
@@ -1408,9 +1504,13 @@ class CalculatorApp:
                 }
             )
         quote_date = getattr(self, "quote_date", None)
+        last_result = getattr(self, "last_result", None)
+        if isinstance(last_result, bool) or not isinstance(last_result, (int, float)):
+            last_result = None
         data = {
             "entries": entries,
             "history": self.calc_history,
+            "last_result": last_result,
             "decimals": self.decimals,
             "palette": self.palette_name,
             "topmost": bool(self.topmost_var.get()),
@@ -1443,6 +1543,13 @@ class CalculatorApp:
             self.calc_history = [
                 str(h) for h in data.get("history", []) if isinstance(h, str)
             ]
+            saved_last = data.get("last_result")
+            if (
+                isinstance(saved_last, (int, float))
+                and not isinstance(saved_last, bool)
+                and math.isfinite(saved_last)
+            ):
+                self.last_result = saved_last
             try:
                 decimals = int(data.get("decimals", 2))
             except (TypeError, ValueError):
@@ -1783,7 +1890,7 @@ class CalculatorApp:
         new_defs = dict(self.defs)
         new_defs[name] = formula
         try:
-            compute_all(new_defs)
+            new_env, _new_missing = compute_all(new_defs)
         except (ValueError, NameError, ZeroDivisionError, TypeError) as exc:
             self.status.config(text=str(exc), foreground="red")
             return False
@@ -1792,6 +1899,13 @@ class CalculatorApp:
             return False
 
         self.defs[name] = formula
+        new_value = new_env.get(name)
+        if (
+            isinstance(new_value, (int, float))
+            and not isinstance(new_value, bool)
+            and not name == "_"
+        ):
+            self.last_result = new_value
         self.refresh()
         self.save_defs()
         self.save_history()
@@ -2944,6 +3058,7 @@ class CalculatorApp:
             error_label.configure(text="")
             try:
                 env, _missing = compute_all(self.defs)
+                env = self._env_with_last_result(env)
                 args = [eval_formula(value, env) for value in raw_values]
             except (ValueError, NameError, ZeroDivisionError, TypeError) as exc:
                 error_label.configure(text=str(exc))
@@ -3229,6 +3344,13 @@ class CalculatorApp:
         eval_env.update(token_values)
         self._evaluate_calc(text, eval_env)
 
+    def _env_with_last_result(self, env):
+        if self.last_result is None:
+            return env
+        result_env = dict(env)
+        result_env["_"] = self.last_result
+        return result_env
+
     def _evaluate_calc(self, text, env):
         try:
             value = eval_formula(text, env)
@@ -3239,6 +3361,7 @@ class CalculatorApp:
             self.status.config(text="Error: resultado demasiado grande", foreground="red")
             return
         if isinstance(value, (int, float)):
+            self.last_result = value
             row_id = self.add_row(text, value)
             self.amount_ids.append(row_id)
             if self._is_guide_result_example(text):
@@ -3282,6 +3405,7 @@ class CalculatorApp:
         try:
             env, _missing = compute_all(self.defs)
             env.update(getattr(self, "quote_variables", {}) or {})
+            env = self._env_with_last_result(env)
         except (ValueError, NameError, ZeroDivisionError, TypeError) as exc:
             self.status.config(text=str(exc), foreground="red")
             return
@@ -3316,6 +3440,7 @@ class CalculatorApp:
         self.hidden_defs.clear()
         self.calc_history.clear()
         self.history_idx = -1
+        self.last_result = None
         self.next_id = 0
         self._sync_history()
         self.refresh()
