@@ -2775,13 +2775,20 @@ class CalculatorApp:
             tree.selection_set(selected[0] if selected else children[0])
             return "break"
 
-        def insert_selected(_event=None):
-            selected = tree.selection()
-            if not selected:
+        def insert_selected(_event=None, use_first=False):
+            if use_first:
+                refresh_search()
                 children = tree.get_children()
                 if not children:
                     return "break"
                 selected = (children[0],)
+            else:
+                selected = tree.selection()
+                if not selected:
+                    children = tree.get_children()
+                    if not children:
+                        return "break"
+                    selected = (children[0],)
             name = tree.item(selected[0], "values")[0]
             formula = self.defs.get(name)
             if formula is not None:
@@ -2802,13 +2809,25 @@ class CalculatorApp:
 
         search_entry.bind("<KeyRelease>", refresh_search)
         search_entry.bind("<Down>", move_to_results)
-        search_entry.bind("<Return>", insert_selected)
+        search_entry.bind("<Return>", lambda _event: insert_selected(use_first=True))
         tree.bind("<Return>", insert_selected)
         tree.bind("<Double-1>", insert_selected)
         window.bind("<Escape>", self.close_formula_search)
         refresh_search()
-        search_entry.focus_set()
+
+        def focus_search_entry():
+            target = getattr(search_entry, "_entry", None) or search_entry
+            try:
+                target.focus_set()
+                target.focus_force()
+            except tk.TclError:
+                pass
+
         window.grab_set()
+        window.lift()
+        focus_search_entry()
+        window.after_idle(focus_search_entry)
+        window.after(100, focus_search_entry)
         return "break"
 
     def close_formula_search(self, _event=None):
