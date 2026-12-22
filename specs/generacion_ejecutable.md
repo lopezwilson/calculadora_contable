@@ -22,6 +22,14 @@ Desde `cmd.exe` o PowerShell, ubicado en la raíz del proyecto:
 pyinstaller --clean --noconfirm calculadora.spec
 ```
 
+Con `uv`, usando un entorno aislado con Python 3.13 (sin tocar el `.venv`
+del proyecto, que `.python-version` fija en 3.8):
+
+```bat
+uv python install 3.13
+uv run --no-project --python 3.13 --with customtkinter --with openpyxl --with pyinstaller python -m PyInstaller --clean --noconfirm calculadora.spec
+```
+
 Si `pyinstaller` no está en el `PATH`, ejecutarlo con el Python 3.13 que tiene las
 dependencias:
 

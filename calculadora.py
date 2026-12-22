@@ -448,6 +448,39 @@ def format_number(value, decimals=2):
     return "?"
 
 
+def number_to_formula_text(value):
+    """Convierte un número en un literal seguro para guardar en una fórmula.
+
+    Evita notación científica (el parser no la admite) y evita que un
+    decimal con exactamente 3 cifras se confunda con separador de miles.
+    """
+    value = float(value)
+    if value == 0:
+        return "0"
+    if value.is_integer():
+        return str(int(value))
+    text = repr(value)
+    if "e" in text.lower():
+        text = format(value, ".15f").rstrip("0").rstrip(".")
+    if not text:
+        return "0"
+    negative = text.startswith("-")
+    unsigned = text[1:] if negative else text
+    integer_part, dot, fractional_part = unsigned.partition(".")
+    if (
+        dot
+        and fractional_part.isdigit()
+        and len(fractional_part) == 3
+        and 1 <= len(integer_part) <= 3
+        and integer_part != "0"
+    ):
+        # "12.345" sería leído como 12345 (separador de miles); con un cero
+        # decimal extra sigue siendo 12.345 y el parser lo interpreta bien.
+        unsigned = f"{integer_part}.{fractional_part}0"
+        text = ("-" if negative else "") + unsigned
+    return text
+
+
 def split_debe_haber_saldo(value, decimals=2):
     """Reparte un valor con signo en Debe/Haber y su Saldo de fila.
 
@@ -883,6 +916,7 @@ class CalculatorApp:
         self.formula_search_window = None
         self.parameter_window = None
         self.guide_window = None
+        self._inline_edit = None
         self.guide_step = 0
         self._guide_highlighted = None
         self._guide_result_row = None
@@ -999,7 +1033,7 @@ class CalculatorApp:
         self._muted_label(
             res_tab,
             "Cotización por fecha: 1000 * dolar_venta31012026 (DDMMAAAA) · "
-            "Ver formatos en Cotización.",
+            "Ver formatos en Cotización. · F2 edita el valor de la variable seleccionada.",
         ).pack(anchor=tk.W, padx=14, pady=(0, 4))
 
         order_row = ctk.CTkFrame(res_tab, fg_color="transparent")
@@ -1100,6 +1134,7 @@ class CalculatorApp:
         self.res_tree.bind("<Motion>", self._copy_cursor)
         self.res_tree.bind("<Delete>", self.delete_selected_rows)
         self.res_tree.bind("<KP_Delete>", self.delete_selected_rows)
+        self.res_tree.bind("<F2>", self.edit_selected_variable)
 
         # La tarjeta de totales vive fuera de las pestanas (ver mas abajo,
         # antes de la barra de estado) para verse siempre.
@@ -1729,6 +1764,7 @@ class CalculatorApp:
                 raise ValueError("Las fórmulas importadas generan un resultado demasiado grande.")
 
             self.defs = new_defs
+            self.hidden_defs.difference_update(imported)
             self.refresh()
             self.save_defs()
             self.save_history()
@@ -1822,6 +1858,7 @@ class CalculatorApp:
                 raise ValueError("Las fórmulas importadas generan un resultado demasiado grande.")
 
             self.defs = new_defs
+            self.hidden_defs.difference_update(imported)
             self.refresh()
             self.save_defs()
             self.save_history()
@@ -1899,6 +1936,7 @@ class CalculatorApp:
             return False
 
         self.defs[name] = formula
+        self.hidden_defs.discard(name)
         new_value = new_env.get(name)
         if (
             isinstance(new_value, (int, float))
@@ -2035,6 +2073,10 @@ class CalculatorApp:
         if event is None:
             return
         try:
+            self.res_tree.focus_set()
+        except Exception:
+            pass
+        try:
             if self.res_tree.identify_column(event.x) != "#5":
                 return
             row_id = self.res_tree.identify_row(event.y)
@@ -2067,6 +2109,371 @@ class CalculatorApp:
             self.res_tree.configure(cursor="hand2" if over_copy else "")
         except Exception:
             pass
+
+    def _selected_variable_row(self):
+        try:
+            selected = self.res_tree.selection()
+        except Exception:
+            selected = ()
+        if not selected:
+            return None, None
+        try:
+            row_id = int(selected[0])
+        except (TypeError, ValueError):
+            return None, None
+        for name, rid in self.row_names.items():
+            if rid == row_id and name in self.defs:
+                return row_id, name
+        return row_id, None
+
+    @staticmethod
+    def _editable_variable_text(body, value=None):
+        text = str(body or "").strip()
+        try:
+            parse_number(text)
+            return text
+        except ValueError:
+            pass
+        if (
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and math.isfinite(value)
+        ):
+            return number_to_formula_text(value)
+        return text
+
+    def edit_selected_variable(self, _event=None):
+        """Abre edición en línea del valor de la variable de la fila (F2)."""
+        if getattr(self, "_inline_edit", None) is not None:
+            return "break"
+        row_id, name = self._selected_variable_row()
+        if row_id is None:
+            self.status.config(
+                text="Seleccioná la fila de una variable para editar su valor.",
+                foreground="red",
+            )
+            return "break"
+        if name is None:
+            self.status.config(
+                text="Solo se puede editar el valor de una variable definida.",
+                foreground="red",
+            )
+            return "break"
+        formula = self.defs.get(name)
+        if formula is None or formula.kind != "var":
+            self.status.config(
+                text=f"'{name}' no es una variable editable.", foreground="red"
+            )
+            return "break"
+        current_value = None
+        try:
+            env, _missing = compute_all(self.defs)
+            current_value = env.get(name)
+        except (ValueError, NameError, ZeroDivisionError, TypeError, OverflowError):
+            pass
+        initial = self._editable_variable_text(formula.body, current_value)
+        return self._open_inline_variable_editor(row_id, name, initial)
+
+    def _open_inline_variable_editor(self, row_id, name, initial):
+        iid = str(row_id)
+        try:
+            self.res_tree.see(iid)
+            self.res_tree.update_idletasks()
+            bbox = self.res_tree.bbox(iid, "detalle")
+        except Exception:
+            bbox = None
+        if not bbox:
+            self.status.config(
+                text=f"No se pudo abrir la edición de '{name}'.", foreground="red"
+            )
+            return "break"
+        x, y, width, height = bbox
+        colors = PALETTES[self.palette_name]
+        frame = tk.Frame(
+            self.res_tree,
+            bg=colors["surface"],
+            highlightbackground=colors["accent"],
+            highlightcolor=colors["accent"],
+            highlightthickness=1,
+            bd=0,
+        )
+        label = tk.Label(
+            frame,
+            text=f"{name} =",
+            bg=colors["surface"],
+            fg=colors["fg"],
+            font=("Segoe UI", 11),
+            padx=2,
+        )
+        label.pack(side=tk.LEFT, padx=(6, 2))
+        value_var = tk.StringVar(value=initial)
+        entry = tk.Entry(
+            frame,
+            textvariable=value_var,
+            relief=tk.FLAT,
+            bd=0,
+            bg=colors["surface"],
+            fg=colors["fg"],
+            insertbackground=colors["fg"],
+            font=("Segoe UI", 11),
+            highlightthickness=0,
+        )
+        entry.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(0, 6))
+        frame.place(x=x, y=y, width=width, height=height)
+        self._inline_edit = {
+            "row_id": row_id,
+            "name": name,
+            "frame": frame,
+            "entry": entry,
+            "var": value_var,
+        }
+        entry.bind("<Return>", self._commit_inline_variable_edit)
+        entry.bind("<KP_Enter>", self._commit_inline_variable_edit)
+        entry.bind("<Escape>", self._cancel_inline_variable_edit)
+        entry.bind("<FocusOut>", self._commit_inline_variable_edit)
+        self.status.config(
+            text=f"Editando '{name}': Enter guarda, Escape cancela.",
+            foreground=colors["fg"],
+        )
+        try:
+            entry.focus_force()
+            entry.select_range(0, tk.END)
+            entry.icursor(tk.END)
+        except Exception:
+            pass
+        return "break"
+
+    def _close_inline_variable_editor(self):
+        info = getattr(self, "_inline_edit", None)
+        self._inline_edit = None
+        if info is not None:
+            try:
+                info["frame"].destroy()
+            except Exception:
+                pass
+
+    def _commit_inline_variable_edit(self, _event=None):
+        info = getattr(self, "_inline_edit", None)
+        if info is None:
+            return "break"
+        name = info["name"]
+        row_id = info["row_id"]
+        text = info["var"].get()
+        if self._apply_variable_value(name, text, row_id):
+            self._close_inline_variable_editor()
+        else:
+            try:
+                entry = info["entry"]
+                entry.focus_set()
+                entry.select_range(0, tk.END)
+                entry.icursor(tk.END)
+            except Exception:
+                pass
+        return "break"
+
+    def _cancel_inline_variable_edit(self, _event=None):
+        self._close_inline_variable_editor()
+        self.status.config(
+            text="", foreground=PALETTES[self.palette_name]["fg"]
+        )
+        return "break"
+
+    def _recalculate_quote_values(self, quote_tokens):
+        rates_by_iso = {}
+        for token in quote_tokens:
+            token_date = token["date"]
+            iso = token_date.isoformat()
+            if iso in rates_by_iso:
+                continue
+            rates = self._quote_rates_for_date(token_date)
+            if not rates:
+                return None, (
+                    f"falta la cotización del {token_date.strftime('%d/%m/%Y')}"
+                )
+            rates_by_iso[iso] = rates
+        values = {}
+        for token in quote_tokens:
+            rates = rates_by_iso[token["date"].isoformat()]
+            info = rates.get(token["code"])
+            label = QUOTE_LABELS.get(token["code"], token["code"].upper())
+            if not isinstance(info, dict) or token["field"] not in info:
+                return None, (
+                    f"la cotización del "
+                    f"{token['date'].strftime('%d/%m/%Y')} no incluye {label}"
+                )
+            try:
+                values[token["token"]] = float(info[token["field"]])
+            except (TypeError, ValueError):
+                return None, (
+                    f"valor de cotización inválido para '{token['token']}'"
+                )
+        return values, None
+
+    def _recalculate_after_variable_edit(
+        self, edited_row_id, new_defs_env, edited_value
+    ):
+        """Recalcula las filas de cálculo posteriores a la variable editada."""
+        calc_env = dict(new_defs_env)
+        calc_env.update(getattr(self, "quote_variables", {}) or {})
+        name_by_id = {rid: name for name, rid in self.row_names.items()}
+        amount_ids = set(self.amount_ids)
+        running_last = edited_value
+        updated = 0
+        failures = []
+        for row_id in sorted(self.rows):
+            if row_id <= edited_row_id:
+                continue
+            detail, old_value = self.rows[row_id]
+            if row_id in amount_ids:
+                eval_env = dict(calc_env)
+                eval_env["_"] = running_last
+                try:
+                    quote_tokens = find_quote_tokens(detail)
+                except ValueError as exc:
+                    failures.append((detail, str(exc)))
+                    running_last = old_value
+                    continue
+                if quote_tokens:
+                    token_values, quote_error = self._recalculate_quote_values(
+                        quote_tokens
+                    )
+                    if token_values is None:
+                        failures.append((detail, quote_error))
+                        running_last = old_value
+                        continue
+                    eval_env.update(token_values)
+                try:
+                    new_value = eval_formula(detail, eval_env)
+                except (
+                    ValueError,
+                    NameError,
+                    ZeroDivisionError,
+                    TypeError,
+                ) as exc:
+                    failures.append((detail, str(exc)))
+                    running_last = old_value
+                    continue
+                except OverflowError:
+                    failures.append((detail, "resultado demasiado grande"))
+                    running_last = old_value
+                    continue
+                if (
+                    isinstance(new_value, bool)
+                    or not isinstance(new_value, (int, float))
+                    or not math.isfinite(new_value)
+                ):
+                    failures.append(
+                        (detail, "la expresión no devuelve un número válido")
+                    )
+                    running_last = old_value
+                    continue
+                self.rows[row_id] = (detail, new_value)
+                running_last = new_value
+                updated += 1
+            else:
+                name = name_by_id.get(row_id)
+                if name in new_defs_env:
+                    value = new_defs_env[name]
+                    if (
+                        isinstance(value, (int, float))
+                        and not isinstance(value, bool)
+                    ):
+                        running_last = value
+        self.last_result = running_last
+        return updated, failures
+
+    def _apply_variable_value(self, name, raw_text, row_id=None):
+        formula = self.defs.get(name)
+        if formula is None or formula.kind != "var":
+            self.status.config(
+                text=f"'{name}' no es una variable editable.", foreground="red"
+            )
+            return False
+        text = str(raw_text or "").strip()
+        if not text:
+            self.status.config(
+                text="Error: ingresa un valor numérico.", foreground="red"
+            )
+            return False
+        try:
+            value = eval_formula(text, {})
+        except (
+            ValueError,
+            NameError,
+            ZeroDivisionError,
+            TypeError,
+            OverflowError,
+        ) as exc:
+            self.status.config(text=str(exc), foreground="red")
+            return False
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+        ):
+            self.status.config(
+                text="Error: el valor debe ser un número.", foreground="red"
+            )
+            return False
+        new_body = number_to_formula_text(value)
+        new_defs = dict(self.defs)
+        new_defs[name] = Formula("var", [], new_body)
+        try:
+            new_env, _new_missing = compute_all(new_defs)
+        except (
+            ValueError,
+            NameError,
+            ZeroDivisionError,
+            TypeError,
+        ) as exc:
+            self.status.config(text=str(exc), foreground="red")
+            return False
+        except OverflowError:
+            self.status.config(
+                text="Error: resultado demasiado grande", foreground="red"
+            )
+            return False
+        self.defs = new_defs
+        new_value = new_env.get(name)
+        if (
+            row_id is None
+            and name in self.row_names
+        ):
+            row_id = self.row_names[name]
+        if row_id is not None:
+            updated, failures = self._recalculate_after_variable_edit(
+                row_id, new_env, new_value
+            )
+        else:
+            updated, failures = 0, []
+            self.last_result = new_value
+        self.refresh()
+        if row_id is not None:
+            try:
+                iid = str(row_id)
+                if self.res_tree.exists(iid):
+                    self.res_tree.selection_set(iid)
+                    self.res_tree.focus(iid)
+                    self.res_tree.see(iid)
+            except Exception:
+                pass
+        self.save_defs()
+        self.save_history()
+        message = (
+            f"'{name}' actualizado a {format_number(new_value, self.decimals)}."
+        )
+        if updated:
+            message += f" {updated} cálculo(s) recalculado(s)."
+        if failures:
+            first_detail, first_error = failures[0]
+            message += (
+                f" No se pudieron recalcular {len(failures)} cálculo(s): "
+                f"{first_error}"
+            )
+            self.status.config(text=message, foreground="orange")
+        else:
+            self.status.config(text=message, foreground=SUCCESS)
+        return True
 
     def apply_palette(self, _event=None, persist=True, refresh=True):
         # CTkComboBox pasa el valor elegido como primer argumento.
@@ -2594,10 +3001,12 @@ class CalculatorApp:
         previous_step = self.guide_step
         self.guide_step = index
         title, tab, focus_attr, example, text = steps[index]
+        if index == 0:
+            step_text = "Bienvenida"
+        else:
+            step_text = f"Paso {index} de {len(steps) - 1}"
         try:
-            guide_ui["step_label"].configure(
-                text=f"Paso {index + 1} de {len(steps)}"
-            )
+            guide_ui["step_label"].configure(text=step_text)
             guide_ui["title_label"].configure(text=title)
             guide_ui["body_label"].configure(text=text)
             guide_ui["prev_button"].configure(
